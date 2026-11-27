@@ -239,9 +239,10 @@ página aguenta uma entrega por vez.
     seco por item com clique; fecha no rosto no P&B, no "que essas inseguranças ocupem o espaço" e no "agende". Cortes
     nas pausas medidas na voz (`SEGMENTOS` no `montar_video.py`);
   - **o P&B começa na palavra que pesa**, não na frase anterior: aqui "acaba" (30,17 s), não "ou um dia de piscina";
-  - **mais efeitos:** um mergulho na piscina (Freesound CC0, via Openverse, sem conta), cliques na lista, whoosh em
-    cada transição, grave no P&B. **Som ambiente não:** o mar por baixo das praias ela pediu para tirar na 4ª versão
-    ("pode fazer ele sem os efeitos sonoros, som da praia"). Só tirar ou mudar som não pede render: `mixar.py` sobre o
+  - **mais efeitos = os de edição, não os de cena:** cliques na lista, whoosh em cada transição, grave no P&B ficaram.
+    O mar por baixo das praias e o mergulho na piscina (Freesound CC0, via Openverse) ela pediu para tirar (4ª e 5ª
+    versões: "pode fazer ele sem os efeitos sonoros, som da praia"; "pode tirar o mergulho também"). Nada de som
+    ambiente ou de "foley" ilustrando a cena nos vídeos dela. Só tirar ou mudar som não pede render: `mixar.py` sobre o
     vídeo final anterior (copia a imagem, conferida igual pelo md5 do vídeo).
   - **as referências (`referencias/*.mp4`) somem quando o ambiente reinicia** e não estão em lugar nenhum da página:
     as notas acima são o que sobra delas. Se precisar ver de novo, peça para ela reenviar.

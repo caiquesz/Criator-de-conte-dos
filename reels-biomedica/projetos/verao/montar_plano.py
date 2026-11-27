@@ -323,7 +323,6 @@ css_b = f"""    .painel {{ position: absolute; left: 0; top: 0; width: 1080px; h
 SOM_CORTE = {"zoom": ("whoosh-rapido", 0.55), "chicote": ("whoosh", 0.5), "corte": ("whoosh", 0.4)}
 sons = [{"t": PB_INI + 0.01, "som": "impacto", "vol": 0.6},                              # o grave da entrada do P&B
         {"t": 1925 / FPS, "som": "impacto", "vol": 0.35},                                 # fecha no "agende"
-        {"t": 871 / FPS + 0.02, "som": "splash", "vol": 0.9},                             # a praia vira piscina
         {"t": ASSIN_T, "som": "brilho", "vol": 0.6}, {"t": ASSIN_T + 0.02, "som": "impacto", "vol": 0.35}]
 sons += [{"t": q / FPS, "som": "click-tecla", "vol": 0.55} for q in (309, 343, 377)]   # a lista, item a item
 for q, tipo in sorted(TRANSICOES.items()):
@@ -333,8 +332,9 @@ for q, tipo in sorted(TRANSICOES.items()):
 for t, seguida in entradas_maiusc:                                                     # as palavras de impacto
     if not seguida and all(abs(t - s_["t"]) > 0.4 for s_ in sons):
         sons.append({"t": t, "som": "whoosh-rapido", "vol": 0.5})
-# o mar por baixo das praias saiu na 4ª versão (27/11: "pode fazer ele sem os efeitos sonoros, som da praia"): ficam
-# os sons das transições, dos cliques, do P&B, do mergulho e da assinatura
+# o mar por baixo das praias saiu na 4ª versão (27/11: "pode fazer ele sem os efeitos sonoros, som da praia") e o
+# mergulho na piscina na 5ª ("pode tirar o mergulho também"): ficam os sons das transições, dos cliques, do P&B e da
+# assinatura
 sons.sort(key=lambda s: s["t"])
 
 # a música: das três amostras (renders/amostras/), a cliente escolheu a 2 (27/11). "Airport Lounge", Kevin MacLeod
