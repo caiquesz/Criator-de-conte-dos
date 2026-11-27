@@ -198,6 +198,16 @@ O arquivo 4d6a4a4f5d0fe08f0dde5c780d1f8cdb (19 MiB, sem envio) fica: ele recusou
   Fontes: Roboto e Satisfy do npm (`@fontsource/...`), FreeSans do apt (`fonts-freefont-ttf`), copiadas para
   `assets/fonts/`. Modelo: `projetos/pesar-o-clima/montar_plano.py` e `montar_video.py`. Os nomes das camadas
   próprias não podem ser `legendas.html` nem `cards.html` (o `gerar.py` escreve por cima).
+- **"Verão" (27/11, sem referência nem observação no envio):** perguntei e ela escolheu a estética do "Posso pesar o
+  clima?" (a da Dra. de blazer branco) e música leve; depois reforçou "com base nas referências das doutoras".
+  Modelo pronto para os próximos: `projetos/verao/montar_video.py` e `montar_plano.py` (título curto em três linhas
+  com o que ela diz no gancho, zoom só enquanto ele está na tela, legendas, blocos em maiúsculas, P&B numa frase de
+  peso, assinatura). **Música:** mandei 3 amostras de 20 s por baixo da voz (Kevin MacLeod, CC BY, do incompetech.com)
+  e ela escolheu "Airport Lounge" (lounge). **O vídeo pode vir do CapCut com a tela preta do logo no fim** (aqui
+  65,37–67,4 s, muda): corte-a. **Ruído de rua sem mexer na voz** (`projetos/verao/reduzir_ruido.py`): o ronco do
+  trânsito fica abaixo de ~130 Hz e a voz dela nunca desce de ~176 Hz (altura medida); um passa-altas de fase linear
+  plano de 150 Hz para cima tira o ronco (−21,5 dB) e a faixa da voz sai idêntica; nos silêncios sem voz o resto
+  desce 10 dB. Ela fala quase sem parar, então quase tudo é o passa-altas.
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,

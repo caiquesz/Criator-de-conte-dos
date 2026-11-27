@@ -12,7 +12,8 @@ Tudo como lá (medidas, fontes, movimentos e a 5ª versão de lá: legenda norma
     da referência (as seguidas trocam seco);
   - P&B em "ou um dia de piscina acaba virando motivo de preocupação.", com luz quente na entrada e na saída;
   - a assinatura em pincel (Satisfy) sozinha no fim;
-  - sons a 0,5 (o volume que ela aprovou), sem sombra nas letras; música leve por baixo (TRILHA).
+  - sons a 0,5 (o volume que ela aprovou), sem sombra nas letras; música leve por baixo (TRILHA, a opção 2 que ela
+    escolheu) e o ronco da rua tirado sem mexer na voz (reduzir_ruido.py: ordem montar_video, reduzir_ruido, montar_plano).
 """
 import json
 import os
@@ -263,11 +264,14 @@ for t, seguida in entradas_maiusc:                                              
         sons.append({"t": t, "som": "whoosh-rapido", "vol": 0.55})
 sons.sort(key=lambda s: s["t"])
 
-# a música que a cliente escolher entre as três amostras (renders/amostras/), CC BY de Kevin MacLeod: crédito no post
-TRILHA = None
+# a música: das três amostras (renders/amostras/), a cliente escolheu a 2 (27/11). "Airport Lounge", Kevin MacLeod
+# (incompetech.com), CC BY 4.0: o crédito vai na legenda do post. Uns 12 dB abaixo da voz, subindo 4 dB nas pausas
+# longas (mixar.py); começa do início do arquivo e some nos 2 s finais, por baixo da assinatura
+TRILHA = {"src": "assets/musica/Airport_Lounge.mp3", "inicio_trilha": 0.0, "fade_in": 0.5, "fade_out": 2.0}
 plano = {
     "video": "assets/video/base.mp4",
-    "video_original": "assets/video/voz.wav",          # o som do original até o fim da fala, mais silêncio (montar_video.py)
+    # o som do original até o fim da fala, mais silêncio (montar_video.py), sem o ronco da rua (reduzir_ruido.py)
+    "video_original": "assets/video/voz-limpa.wav",
     "video_tem_audio": True,
     "duracao": DUR,
     "cores": {"texto": "#FFFFFF", "destaque": "#FFFFFF", "destaque_escuro": "#FFFFFF", "brilho": False, "vazamento": "#FF7A2E"},
