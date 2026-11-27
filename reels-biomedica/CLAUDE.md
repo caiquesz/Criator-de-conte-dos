@@ -44,6 +44,13 @@ pedaços soltos de uma primeira tentativa, que nenhum documento cita: compare `l
 ids de **todos** os documentos (`db_list` da coleção inteira) antes de apagar, nunca pela hora em que
 foram criados. Em 12/11 isso apagou os pedaços de um segundo envio (a mesma gravação de tela, mandada
 de novo) que eu tomei por sobra; o conteúdo já estava baixado, mas a regra é conferir antes.
+Regra do cliente para liberar espaço: ficam só os vídeos originais da Nádia (e as fotos dos envios); os editados
+saem da página e a nota do envio diz "O vídeo editado saiu daqui para liberar espaço; peça pelo chat se precisar
+dele de novo" (tire `entrega` antes de apagar as partes, para a página não mostrar um botão quebrado). O ambiente
+desta sessão pode ser reiniciado e perder `renders/` e `assets/video/` (ficam fora do git): antes de apagar um
+editado, veja se ainda há cópia local; se não houver, avise que a versão cheia só existe na página. Em 27/11, com
+isso dito, ele mandou apagar o "Posso pesar o clima?" v7 e o "Caso de paciente" v8 (página de 836 para 622 MiB).
+O arquivo 4d6a4a4f5d0fe08f0dde5c780d1f8cdb (19 MiB, sem envio) fica: ele recusou apagá-lo.
 
 ## Regras
 
