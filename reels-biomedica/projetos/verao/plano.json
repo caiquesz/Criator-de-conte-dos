@@ -1,0 +1,118 @@
+{
+ "video": "assets/video/base.mp4",
+ "video_original": "assets/video/voz.wav",
+ "video_tem_audio": true,
+ "duracao": 66.4667,
+ "cores": {
+  "texto": "#FFFFFF",
+  "destaque": "#FFFFFF",
+  "destaque_escuro": "#FFFFFF",
+  "brilho": false,
+  "vazamento": "#FF7A2E"
+ },
+ "legendas": [],
+ "fotos": [],
+ "transicoes": [
+  {
+   "t": 0.0,
+   "tipo": "corte",
+   "escala": 1.1
+  },
+  {
+   "t": 4.333,
+   "tipo": "luz",
+   "zoom": false,
+   "som": "whoosh-transicao",
+   "vol": 0.6
+  },
+  {
+   "t": 29.0,
+   "tipo": "luz",
+   "zoom": false,
+   "som": "whoosh-transicao",
+   "vol": 0.6
+  },
+  {
+   "t": 31.933333333333334,
+   "tipo": "luz",
+   "zoom": false,
+   "som": "whoosh-grave",
+   "vol": 0.5
+  }
+ ],
+ "extras": [
+  {
+   "id": "abertura-verao",
+   "src": "compositions/abertura-verao.html",
+   "z": 6
+  },
+  {
+   "id": "legendas-verao",
+   "src": "compositions/legendas-verao.html",
+   "z": 7
+  }
+ ],
+ "sfx_extra": [
+  {
+   "t": 0.04,
+   "som": "whoosh-rapido",
+   "vol": 0.5
+  },
+  {
+   "t": 6.18,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 14.86,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 23.5,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 29.02,
+   "som": "impacto",
+   "vol": 0.6
+  },
+  {
+   "t": 30.8,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 39.08,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 40.5,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 50.76,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 64.3,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 65.33,
+   "som": "brilho",
+   "vol": 0.6
+  },
+  {
+   "t": 65.35,
+   "som": "impacto",
+   "vol": 0.35
+  }
+ ],
+ "volume_efeitos": 0.5
+}
