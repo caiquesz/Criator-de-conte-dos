@@ -16,6 +16,9 @@ ORIG = AQUI / "assets" / "broll-orig"
 SAIDA = AQUI / "assets" / "broll"
 FPS = 30
 CORTE = 880                      # altura do painel de cima (montar_plano.py usa a mesma)
+# cada vídeo começa a tocar PRE quadros antes de aparecer (o painel ainda invisível): no 1º render da 3ª versão o
+# primeiro quadro de dois deles não carregou a tempo e saiu uma faixa preta no alto (13,57 e 24,37 s)
+PRE = 3
 
 # nome: (id no Mixkit, o que é, início no original (s), centro do recorte (fração da largura), quadros na tela)
 # os quadros saem das janelas do montar_plano.py (DIVIDIDAS): [0,133), [407,536), [731,871), [871,905), [1545,1711)
@@ -40,7 +43,8 @@ def main():
         cw = round(1080 * 1080 / CORTE / 2) * 2                 # recorte do 1920×1080 com a proporção do painel
         x = min(max(round(cx * 1920 - cw / 2), 0), 1920 - cw)
         arq = SAIDA / f"{nome}.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ini}", "-i", str(orig), "-an",
+        n += PRE
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ini - PRE / FPS:.4f}", "-i", str(orig), "-an",
                         "-vf", f"fps={FPS},crop={cw}:1080:{x}:0,scale=1080:{CORTE}:flags=lanczos,setsar=1,format=yuv420p",
                         "-frames:v", str(n), "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-g", "15",
                         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",

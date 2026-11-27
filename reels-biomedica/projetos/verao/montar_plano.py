@@ -111,6 +111,7 @@ ESTILO = {124: "font-size:83.5px; line-height:1.02; letter-spacing:0.05em"}
 DIVIDIDAS = [(0, 133, "praia-abertura"), (407, 536, "saida-de-praia"), (731, 871, "dia-de-praia"),
              (871, 905, "dia-de-piscina"), (1545, 1711, "verao-vivido")]
 CORTE, DISSOLVE, DESCE = 880, 0.35, 360
+PRE = 3                          # quadros a mais no começo de cada vídeo de cima (preparar_broll.py)
 # os trechos com a tela dividida (vídeos de cima colados viram um trecho só)
 JANELAS = []
 for a, b, _ in DIVIDIDAS:
@@ -299,8 +300,10 @@ for a, b in JANELAS:
 html_b, js_b = [], []
 for a, b, nome in DIVIDIDAS:
     t0, t1 = a / FPS, b / FPS
+    # o vídeo começa PRE quadros antes (preparar_broll.py), com o painel ainda invisível; no começo do vídeo, pula-os
+    v0, m0 = (0.0, PRE / FPS) if a == 0 else (t0 - PRE / FPS, 0.0)
     html_b.append(f'<div class="painel" id="p-{nome}"><video id="v-{nome}" class="clip" src="assets/broll/{nome}.mp4" '
-                  f'data-start="{n(t0)}" data-duration="{n(t1 - t0)}" data-media-start="0" muted playsinline></video></div>')
+                  f'data-start="{n(v0)}" data-duration="{n(t1 - v0)}" data-media-start="{n(m0)}" muted playsinline></video></div>')
     if a == 0:
         js_b.append(f'tl.fromTo("#p-{nome}", {{opacity:1}}, {{opacity:1, duration:0.001}}, 0);')
     else:
@@ -320,7 +323,7 @@ css_b = f"""    .painel {{ position: absolute; left: 0; top: 0; width: 1080px; h
 SOM_CORTE = {"zoom": ("whoosh-rapido", 0.55), "chicote": ("whoosh", 0.5), "corte": ("whoosh", 0.4)}
 sons = [{"t": PB_INI + 0.01, "som": "impacto", "vol": 0.6},                              # o grave da entrada do P&B
         {"t": 1925 / FPS, "som": "impacto", "vol": 0.35},                                 # fecha no "agende"
-        {"t": 871 / FPS + 0.02, "som": "splash", "vol": 0.5},                             # a praia vira piscina
+        {"t": 871 / FPS + 0.02, "som": "splash", "vol": 0.9},                             # a praia vira piscina
         {"t": ASSIN_T, "som": "brilho", "vol": 0.6}, {"t": ASSIN_T + 0.02, "som": "impacto", "vol": 0.35}]
 sons += [{"t": q / FPS, "som": "click-tecla", "vol": 0.55} for q in (309, 343, 377)]   # a lista, item a item
 for q, tipo in sorted(TRANSICOES.items()):
@@ -330,9 +333,10 @@ for q, tipo in sorted(TRANSICOES.items()):
 for t, seguida in entradas_maiusc:                                                     # as palavras de impacto
     if not seguida and all(abs(t - s_["t"]) > 0.4 for s_ in sons):
         sons.append({"t": t, "som": "whoosh-rapido", "vol": 0.5})
-# o mar baixinho por baixo das praias (arquivos já com entrada e saída suaves)
-sons += [{"t": 0.0, "som": "ondas-abertura", "vol": 0.5}, {"t": 731 / FPS, "som": "ondas-praia", "vol": 0.5},
-         {"t": 1545 / FPS, "som": "ondas-viver", "vol": 0.5}]
+# o mar baixinho por baixo das praias (arquivos já com entrada e saída suaves). A 0,5 ficou escondido debaixo da
+# música (o resto da mixagem não mudava nem 0,1 dB): a 1,0 aparece sem cobrir a voz
+sons += [{"t": 0.0, "som": "ondas-abertura", "vol": 1.0}, {"t": 731 / FPS, "som": "ondas-praia", "vol": 1.0},
+         {"t": 1545 / FPS, "som": "ondas-viver", "vol": 1.0}]
 sons.sort(key=lambda s: s["t"])
 
 # a música: das três amostras (renders/amostras/), a cliente escolheu a 2 (27/11). "Airport Lounge", Kevin MacLeod
