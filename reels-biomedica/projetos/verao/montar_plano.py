@@ -333,10 +333,8 @@ for q, tipo in sorted(TRANSICOES.items()):
 for t, seguida in entradas_maiusc:                                                     # as palavras de impacto
     if not seguida and all(abs(t - s_["t"]) > 0.4 for s_ in sons):
         sons.append({"t": t, "som": "whoosh-rapido", "vol": 0.5})
-# o mar baixinho por baixo das praias (arquivos já com entrada e saída suaves). A 0,5 ficou escondido debaixo da
-# música (o resto da mixagem não mudava nem 0,1 dB): a 1,0 aparece sem cobrir a voz
-sons += [{"t": 0.0, "som": "ondas-abertura", "vol": 1.0}, {"t": 731 / FPS, "som": "ondas-praia", "vol": 1.0},
-         {"t": 1545 / FPS, "som": "ondas-viver", "vol": 1.0}]
+# o mar por baixo das praias saiu na 4ª versão (27/11: "pode fazer ele sem os efeitos sonoros, som da praia"): ficam
+# os sons das transições, dos cliques, do P&B, do mergulho e da assinatura
 sons.sort(key=lambda s: s["t"])
 
 # a música: das três amostras (renders/amostras/), a cliente escolheu a 2 (27/11). "Airport Lounge", Kevin MacLeod
