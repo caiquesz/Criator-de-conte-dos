@@ -12,6 +12,7 @@ Formato do plano.json: veja o README.md da pasta reels-imobiliaria.
 
 import html
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -64,6 +65,13 @@ PICO_SFX = {
 }
 CLIQUES = ["click", "click-agudo", "click"]
 WHOOSH_TRANSICAO = ["whoosh-transicao", "whoosh-grave"]
+
+
+def duracao_arquivo(arq):
+    """Duração de um efeito que não está na tabela (ex.: um som próprio do projeto), lida do arquivo."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(arq)],
+                       capture_output=True, text=True)
+    return float(r.stdout.strip() or 1.0)
 
 
 def sombra_da_cor(hexa, alfa):
@@ -812,7 +820,7 @@ def gerar_index(plano, duracao):
     audios, fim_trilha = [], []
     for i, (t, som, vol) in enumerate(eventos_sfx(plano)):
         ini = max(0.0, t - PICO_SFX.get(som, 0.08) + 1 / FPS)
-        dur = min(DURACAO_SFX.get(som, 1.0), duracao - ini)
+        dur = min(DURACAO_SFX.get(som) or duracao_arquivo(Path(plano["_pasta"]) / "assets" / "sfx" / f"{som}.mp3"), duracao - ini)
         # primeira trilha livre (efeitos que se sobrepõem vão para trilhas diferentes)
         trilha = next((k for k, f in enumerate(fim_trilha) if f <= ini), len(fim_trilha))
         if trilha == len(fim_trilha):
@@ -881,6 +889,9 @@ def gerar_index(plano, duracao):
     for pb in plano.get("pb", []):
         js.append(f'tl.set(".cam", {{filter:"grayscale(1) contrast(1.08) brightness(1.03)"}}, {num(pb["de"])});')
         js.append(f'tl.set(".cam", {{filter:"none"}}, {num(pb["ate"])});')
+    # linhas de GSAP escritas pelo projeto para a linha do tempo principal (ex.: transições de movimento no vídeo,
+    # ".cam", que as composições extras não alcançam; "Verão" da biomédica, 3ª versão)
+    js += plano.get("js_raiz", [])
     # a legenda passa atrás da pessoa (imobiliária) ou fica na frente de tudo (biomédica)
     z_legendas = 7 if plano.get("legendas_na_frente") else 3
 

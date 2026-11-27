@@ -22,6 +22,17 @@ em outras referências que for ficar interessante, pode colocar". Então:
   - P&B em "ou um dia de piscina acaba virando motivo de preocupação." (29,00 s até o corte do take em 31,90 s),
     entrando seco, como na referência, e saindo no corte para o take seguinte, já em cor;
   - em 22,77 s o vídeo dela tem um quadro todo preto (o corte do CapCut): vira uma cópia do quadro anterior.
+
+3ª versão, 27/11: "ficou uma edição normal; pega algumas coisas das referências, eu queria uma edição diferenciada";
+"o preto e branco pode ser só no 'acaba virando motivo de preocupação'"; "pode acrescentar os efeitos sonoros, as
+transições". Aqui, no vídeo-base:
+  - os planos trocam por frase, não só a cada take (SEGMENTOS): na lista "separa o biquíni, / experimenta, / olha
+    no espelho / e troca por outro" um corte a cada item, aberto e fechado (o zoom in, zoom out da referência de
+    blazer marrom); o "acaba virando motivo de preocupação" fecha no rosto, junto com o P&B; "que essas inseguranças
+    ocupem o espaço" e "agende a sua avaliação" também fecham. Cada corte cai numa pausa entre palavras (medida na
+    voz) e nunca atravessa um take, então cada trecho leva o ganho de cor do seu take;
+  - P&B só de "acaba" (30,17 s) até o corte do take (31,90 s).
+As transições de movimento e a tela dividida com os vídeos de verão ficam no montar_plano.py (GSAP), por cima disto.
 """
 import subprocess
 import sys
@@ -42,10 +53,17 @@ CAUDA = 33                           # o último quadro parado, para a assinatur
 # trocas de take (saltos na imagem, quadro a quadro); o quadro 683 é o preto do CapCut
 TAKES = [0, 250, 407, 536, 684, 731, 957, 1067, 1392, 1545, 1790, QUADROS]
 PRETO = 683
-FECHADO = {1, 3, 5, 7, 9}            # índices dos takes em plano fechado (o primeiro e o último, abertos)
+# (quadro inicial, plano) de cada trecho; o trecho vai até o início do seguinte (o último, até QUADROS). Os cortes
+# que não são troca de take caem nas pausas medidas na voz: 133 "verão | e quando", 309 "biquíni, | experimenta",
+# 343 "experimenta, | olha", 377 "espelho | e troca", 905 "piscina | acaba", 1246 "corporal. | Porque",
+# 1711 "sem deixar | que essas", 1925 "confortável, | agende"
+SEGMENTOS = [(0, "aberto"), (133, "fechado"), (250, "aberto"), (309, "fechado"), (343, "aberto"), (377, "fechado"),
+             (407, "aberto"), (536, "fechado"), (684, "aberto"), (731, "aberto"), (905, "fechado"), (957, "aberto"),
+             (1067, "fechado"), (1246, "aberto"), (1392, "fechado"), (1545, "aberto"), (1711, "fechado"),
+             (1790, "aberto"), (1925, "fechado")]
 ZOOM = 1.30
 ROSTO_ALVO = (0.50, 0.34)            # onde fica o rosto no plano fechado (fração da largura e da altura)
-PB = (870, 957)                      # quadros do P&B (29,00 s até o corte do take)
+PB = (905, 957)                      # quadros do P&B: "acaba virando motivo de preocupação" (30,17 s) até o corte do take
 FILTRO_PB = "hue=s=0,eq=contrast=1.06"
 W4, H4 = 2160, 3840
 FIM_VOZ = 65.367                     # o som do original até aqui (a tela do CapCut é muda)
@@ -111,14 +129,17 @@ def main():
     caras = rostos(f, idx)
     ramos, saidas = [], []
     tmp = Path(tempfile.mkdtemp(prefix="verao-takes-", dir=str(V)))
-    for k, (a, b) in enumerate(zip(TAKES, TAKES[1:])):
-        g = ganhos[k]
-        fx, fy = caras[k]
+    inicios = [q for q, _ in SEGMENTOS] + [QUADROS]
+    for k, ((a, plano_seg), b) in enumerate(zip(SEGMENTOS, inicios[1:])):
+        t = max(i for i, q in enumerate(TAKES[:-1]) if q <= a)          # o take deste trecho
+        assert b <= TAKES[t + 1], f"o trecho {a}–{b} atravessa a troca de take em {TAKES[t + 1]}"
+        g = ganhos[t]
+        fx, fy = caras[t]
         plano = "aberto"
         cadeia = f"trim=start_frame={a}:end_frame={min(b, PRETO) if a < PRETO < b else b},setpts=PTS-STARTPTS"
         if a < PRETO < b:                                    # o quadro preto vira cópia do anterior
             cadeia += f",tpad=stop_mode=clone:stop={b - PRETO}"
-        if k in FECHADO:
+        if plano_seg == "fechado":
             cw, ch, x, y = recorte(fx, fy)
             cadeia += f",crop={cw}:{ch}:{x}:{y}"
             plano = f"fechado {ZOOM}x"
@@ -128,8 +149,8 @@ def main():
                    "zscale=matrix=709:transfer=709:primaries=709:range=limited,format=yuv420p")
         ramos.append(f"[s{k}]{cadeia}[o{k}]")
         saidas.append(tmp / f"take{k:02d}.mp4")
-        print(f"  take {k:2d} ({a / FPS:5.2f}–{b / FPS:5.2f} s): {plano:12s} rosto ({fx:.2f}, {fy:.2f})  "
-              f"ganhos R {g[0]:.3f} G {g[1]:.3f} B {g[2]:.3f}  (cortina antes {np.round(medias[k][0], 1)})")
+        print(f"  trecho {k:2d} ({a / FPS:5.2f}–{b / FPS:5.2f} s, take {t:2d}): {plano:12s} rosto ({fx:.2f}, {fy:.2f})  "
+              f"ganhos R {g[0]:.3f} G {g[1]:.3f} B {g[2]:.3f}  (cortina antes {np.round(medias[t][0], 1)})")
     n = len(ramos)
     grafo = f"[0:v]fps={FPS},split={n}" + "".join(f"[s{k}]" for k in range(n)) + ";" + ";".join(ramos)
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(V / "original.mov"), "-filter_complex", grafo]

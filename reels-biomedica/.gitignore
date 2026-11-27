@@ -15,3 +15,5 @@ node_modules/
 __pycache__/
 projetos/*.log
 entrada/
+**/assets/broll/
+**/assets/broll-orig/
