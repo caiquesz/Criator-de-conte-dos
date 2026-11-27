@@ -125,6 +125,8 @@ for k, e in enumerate(L):
     prox = ws[primeira(L[k + 1])]["s"] if k + 1 < len(L) else DUR
     fim = prox if prox - ult["e"] < 0.7 else round(ult["e"] + 0.3, 3)
     fim = min(fim, DUR) if k + 1 < len(L) else FIM_FALA
+    # 3ª versão: a legenda não atravessa a entrada nem a saída da tela dividida (lá ela muda de altura)
+    fim = min([fim] + [q / FPS for j in JANELAS for q in j if ini + 0.1 < q / FPS < fim])
     gid = f"g{k + 1}"
     if e[0] == "M":
         linhas = "".join(f'<div class="ml">{" ".join(palavra(i, True) for i in range(a, b + 1))}</div>' for a, b in e[1])

@@ -12,6 +12,7 @@
          font-family: "Roboto Ref"; font-weight: 100; font-size: 98px; line-height: 0.84; letter-spacing: -0.052em;
          color: #FFFFFF; text-shadow: none; }
     .ml { white-space: nowrap; }
+    #txt { position: absolute; inset: 0; }
     #assin { position: absolute; inset: 0; opacity: 0; }
     #assin-in { position: absolute; left: 220px; top: 1089px; width: 760px; height: 380px;
                 transform: rotate(-9deg); transform-origin: 0 0; --w: 0%;
@@ -25,6 +26,7 @@
     .nome2 { left: 74px; top: 161px; font-size: 140px; color: #FFFFFF; }
   </style>
   <div id="root" data-composition-id="legendas-verao" data-width="1080" data-height="1920">
+    <div id="txt">
     <div class="c" id="g1" style="top:1159px">Você já percebeu</div>
     <div class="c" id="g2" style="top:1159px">que a gente passa</div>
     <div class="c" id="g3" style="top:1159px">o ano todo</div>
@@ -93,6 +95,7 @@
     <div class="c" id="g66" style="top:1159px">mais à vontade,</div>
     <div class="c" id="g67" style="top:1159px">mais confortável,</div>
     <div class="m" id="g68" style="top:1107px"><div class="ml">AGENDE A SUA</div><div class="ml">AVALIAÇÃO</div></div>
+    </div>
     <div id="assin"><div id="assin-in"><div id="assin-an" data-layout-allow-overlap>
       <span class="w dra">Dra</span><span class="w nome1">Nádia</span><span class="w nome2">Resende</span>
     </div></div></div>
@@ -108,7 +111,7 @@
     tl.set("#g3", {opacity:0}, 2.9);
     tl.fromTo("#g4", {y:-360, yPercent:-50}, {y:0, yPercent:-50, duration:0.47, ease:"power1.out"}, 2.9);
     tl.fromTo("#g4", {opacity:0}, {opacity:1, duration:0.3, ease:"none"}, 2.9);
-    tl.set("#g4", {opacity:0}, 4.48);
+    tl.set("#g4", {opacity:0}, 4.433);
     tl.set("#g5", {opacity:1}, 4.48);
     tl.set("#g5", {opacity:0}, 5.68);
     tl.set("#g6", {opacity:1}, 5.68);
@@ -127,7 +130,7 @@
     tl.set("#g12", {opacity:1}, 11.5);
     tl.set("#g12", {opacity:0}, 12.608);
     tl.set("#g13", {opacity:1}, 12.608);
-    tl.set("#g13", {opacity:0}, 13.724);
+    tl.set("#g13", {opacity:0}, 13.567);
     tl.set("#g14", {opacity:1}, 13.724);
     tl.set("#g14", {opacity:0}, 14.86);
     tl.fromTo("#g15", {y:-235, yPercent:-50}, {y:0, yPercent:-50, duration:0.12, ease:"power1.out"}, 14.86);
@@ -227,7 +230,7 @@
     tl.set("#g59", {opacity:1}, 54.76);
     tl.set("#g59", {opacity:0}, 56.32);
     tl.set("#g60", {opacity:1}, 56.32);
-    tl.set("#g60", {opacity:0}, 57.16);
+    tl.set("#g60", {opacity:0}, 57.033);
     tl.set("#g61", {opacity:1}, 57.16);
     tl.set("#g61", {opacity:0}, 58.6);
     tl.set("#g62", {opacity:1}, 58.6);
@@ -245,6 +248,14 @@
     tl.fromTo("#g68", {y:-170, yPercent:-50}, {y:0, yPercent:-50, duration:0.38, ease:"power1.out"}, 64.3);
     tl.fromTo("#g68", {opacity:0}, {opacity:1, duration:0.3, ease:"none"}, 64.3);
     tl.set("#g68", {opacity:0}, 65.33);
+    tl.fromTo("#txt", {y:360}, {y:360, duration:0.001}, 0);
+    tl.set("#txt", {y:0}, 4.428);
+    tl.set("#txt", {y:360}, 13.562);
+    tl.set("#txt", {y:0}, 17.862);
+    tl.set("#txt", {y:360}, 24.362);
+    tl.set("#txt", {y:0}, 30.162);
+    tl.set("#txt", {y:360}, 51.495);
+    tl.set("#txt", {y:0}, 57.028);
     tl.set("#assin", {opacity:1}, 65.33);
     tl.fromTo("#assin-an", {opacity:0}, {opacity:1, duration:0.45, ease:"none"}, 65.33);
     tl.fromTo("#assin-an", {y:16, scale:1.05}, {y:0, scale:1, duration:0.45, ease:"power1.out"}, 65.33);

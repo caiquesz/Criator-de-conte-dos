@@ -224,6 +224,26 @@ página aguenta uma entrega por vez.
     o celular muda o balanço de branco entre takes (aqui o azul variou 20). Ganho por canal por take até o tom dos
     neutros, num ramo do ffmpeg por take a partir do 4K (`projetos/verao/montar_video.py`), e conferir de novo no
     fundo depois. Procure também quadros pretos nos cortes do CapCut (aqui um em 22,77 s).
+  **3ª versão do "Verão" ("ficou uma edição normal; pega coisas das referências, eu queria uma edição diferenciada";
+  "o P&B pode ser só no 'acaba virando motivo de preocupação', você pegou a parte anterior e não fez sentido"; "pode
+  acrescentar os efeitos sonoros, as transições"):**
+  - **legenda + troca de plano não basta:** sem fotos no envio, a tela dividida esfumada da referência 1 (a que ela
+    aprovou na Virgínia) ganhou **vídeos de verão** em cima, cada um só enquanto ela fala daquilo (a praia no gancho,
+    a saída de praia, o dia de praia que vira piscina, "o verão é pra ser vivido"). Fonte: Mixkit (licença livre para
+    uso comercial, sem crédito obrigatório; `projetos/verao/preparar_broll.py`). **Só cenas sem rosto reconhecível**
+    (paisagem, piscina, mulher de costas ou contra a luz): é anúncio de clínica estética. O vídeo dela desce 360 px
+    (painel de 880 px, 35% esfumado) e as legendas descem junto, no peito dela;
+  - **transições de movimento, nunca de luz:** zoom com desfoque e chicote (o quadro corre de lado borrado e o seguinte
+    chega do outro lado), em GSAP no `.cam` via `"js_raiz"` no plano (gerar.py); o painel de cima faz o mesmo movimento;
+  - **planos por frase:** na lista ("separa o biquíni, / experimenta, / olha no espelho / e troca por outro") um corte
+    seco por item com clique; fecha no rosto no P&B, no "que essas inseguranças ocupem o espaço" e no "agende". Cortes
+    nas pausas medidas na voz (`SEGMENTOS` no `montar_video.py`);
+  - **o P&B começa na palavra que pesa**, não na frase anterior: aqui "acaba" (30,17 s), não "ou um dia de piscina";
+  - **mais efeitos:** o mar baixinho por baixo das praias e um mergulho na piscina (Freesound CC0, via Openverse, sem
+    conta), cliques na lista, whoosh em cada transição, grave no P&B. Os arquivos de ambiente vêm a −40 dB: suba
+    ~20 dB antes, ou somem na mixagem.
+  - **as referências (`referencias/*.mp4`) somem quando o ambiente reinicia** e não estão em lugar nenhum da página:
+    as notas acima são o que sobra delas. Se precisar ver de novo, peça para ela reenviar.
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,

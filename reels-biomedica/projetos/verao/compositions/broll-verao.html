@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face { font-family: "Roboto Ref"; font-weight: 100; src: url("assets/fonts/Roboto-100.woff2") format("woff2"); }
+    @font-face { font-family: "Roboto Ref"; font-weight: 300; src: url("assets/fonts/Roboto-300.woff2") format("woff2"); }
+    @font-face { font-family: "Helvetica Ref"; font-weight: 700; src: url("assets/fonts/FreeSansBold.ttf"); }
+    @font-face { font-family: "Assinatura"; src: url("assets/fonts/Satisfy-400.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .painel { position: absolute; left: 0; top: 0; width: 1080px; height: 880px; overflow: hidden; opacity: 0;
+              transform-origin: 50% 50%;
+              -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+              mask-image: linear-gradient(to bottom, #000 65%, transparent 100%); }
+    .painel video { position: absolute; left: 0; top: 0; width: 1080px; height: 880px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="broll-verao" data-width="1080" data-height="1920">
+    <div class="painel" id="p-praia-abertura"><video id="v-praia-abertura" class="clip" src="assets/broll/praia-abertura.mp4" data-start="0" data-duration="4.433" data-media-start="0" muted playsinline></video></div>
+    <div class="painel" id="p-saida-de-praia"><video id="v-saida-de-praia" class="clip" src="assets/broll/saida-de-praia.mp4" data-start="13.567" data-duration="4.3" data-media-start="0" muted playsinline></video></div>
+    <div class="painel" id="p-dia-de-praia"><video id="v-dia-de-praia" class="clip" src="assets/broll/dia-de-praia.mp4" data-start="24.367" data-duration="4.667" data-media-start="0" muted playsinline></video></div>
+    <div class="painel" id="p-dia-de-piscina"><video id="v-dia-de-piscina" class="clip" src="assets/broll/dia-de-piscina.mp4" data-start="29.033" data-duration="1.133" data-media-start="0" muted playsinline></video></div>
+    <div class="painel" id="p-verao-vivido"><video id="v-verao-vivido" class="clip" src="assets/broll/verao-vivido.mp4" data-start="51.5" data-duration="5.533" data-media-start="0" muted playsinline></video></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 66.467 }, 0);
+    tl.fromTo("#p-praia-abertura", {opacity:1}, {opacity:1, duration:0.001}, 0);
+    tl.set("#p-praia-abertura", {opacity:0}, 4.428);
+    tl.fromTo("#p-praia-abertura", {scale:1, filter:"blur(0px)"}, {scale:1.15, filter:"blur(10px)", duration:0.14, ease:"power2.in", immediateRender:false}, 4.293);
+    tl.set("#p-saida-de-praia", {opacity:1}, 13.562);
+    tl.set("#p-saida-de-praia", {opacity:0}, 17.862);
+    tl.fromTo("#p-saida-de-praia", {x:90, scale:1.18, filter:"blur(16px)"}, {x:0, scale:1, filter:"blur(0px)", duration:0.3, ease:"power3.out", immediateRender:false}, 13.567);
+    tl.fromTo("#p-saida-de-praia", {x:0, scale:1, filter:"blur(0px)"}, {x:-90, scale:1.18, filter:"blur(16px)", duration:0.12, ease:"power2.in", immediateRender:false}, 17.747);
+    tl.set("#p-dia-de-praia", {opacity:1}, 24.362);
+    tl.set("#p-dia-de-praia", {opacity:0}, 29.028);
+    tl.fromTo("#p-dia-de-praia", {x:90, scale:1.18, filter:"blur(16px)"}, {x:0, scale:1, filter:"blur(0px)", duration:0.3, ease:"power3.out", immediateRender:false}, 24.367);
+    tl.set("#p-dia-de-piscina", {opacity:1}, 29.028);
+    tl.set("#p-dia-de-piscina", {opacity:0}, 30.162);
+    tl.set("#p-verao-vivido", {opacity:1}, 51.495);
+    tl.set("#p-verao-vivido", {opacity:0}, 57.028);
+    tl.fromTo("#p-verao-vivido", {x:90, scale:1.18, filter:"blur(16px)"}, {x:0, scale:1, filter:"blur(0px)", duration:0.3, ease:"power3.out", immediateRender:false}, 51.5);
+    tl.fromTo("#p-verao-vivido", {scale:1, filter:"blur(0px)"}, {scale:1.15, filter:"blur(10px)", duration:0.14, ease:"power2.in", immediateRender:false}, 56.893);
+    window.__timelines["broll-verao"] = tl;
+  </script>
+</template>
