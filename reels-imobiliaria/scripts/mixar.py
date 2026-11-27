@@ -121,7 +121,12 @@ def main():
 
     for t, som, vol in eventos_sfx(plano):
         ini = max(0.0, t - PICO_SFX.get(som, 0.08) + 1 / FPS)
-        efeito = pcm(pasta / "assets" / "sfx" / f"{som}.mp3")[: int(DURACAO_SFX.get(som, 1.0) * TAXA)] * vol * ajuste
+        # um efeito fora da tabela (som próprio do projeto, ex.: o mar do "Verão") toca inteiro: com o 1,0 s padrão
+        # de antes, o mar de 5 s tocava só o primeiro segundo
+        efeito = pcm(pasta / "assets" / "sfx" / f"{som}.mp3")
+        if som in DURACAO_SFX:
+            efeito = efeito[: int(DURACAO_SFX[som] * TAXA)]
+        efeito = efeito * vol * ajuste
         a = int(round(ini * TAXA))
         b = min(len(extra), a + len(efeito))
         extra[a:b] += efeito[: b - a]
