@@ -1,19 +1,19 @@
-"""Edição do "Verão" (Dra. Nádia, 27/11) na estética do "Posso pesar o clima?" (projetos/pesar-o-clima), o último que a
-cliente aprovou: "gostei muito assim, ficou muito igual à referência". Ela escolheu esta estética e música leve.
-Escreve compositions/abertura-verao.html e compositions/legendas-verao.html, o plano.json e roda o gerar.py.
+"""Edição do "Verão" (Dra. Nádia, 27/11). Escreve compositions/legendas-verao.html, o plano.json e roda o gerar.py.
 
-Uso: python3 montar_video.py; python3 montar_plano.py   (na pasta do projeto)
+Uso: python3 montar_video.py; python3 reduzir_ruido.py; python3 montar_plano.py   (na pasta do projeto)
 
-Tudo como lá (medidas, fontes, movimentos e a 5ª versão de lá: legenda normal mais baixa, na Roboto 300):
-  - abertura: "ESPERANDO / PELO / VERÃO" (o que ela diz: "a gente passa o ano todo esperando pelo verão") em três
-    linhas à esquerda, as duas primeiras ultrafinas e a última em negrito, com "DRA. NÁDIA / RESENDE" embaixo, sobre o
-    zoom com o rosto à direita; sai na luz quente em 4,33 s;
-  - legendas finas de 1 a 4 palavras, troca seca; palavras de impacto em maiúsculas ultrafinas, entrando como os blocos
-    da referência (as seguidas trocam seco);
-  - P&B em "ou um dia de piscina acaba virando motivo de preocupação.", com luz quente na entrada e na saída;
-  - a assinatura em pincel (Satisfy) sozinha no fim;
-  - sons a 0,5 (o volume que ela aprovou), sem sombra nas letras; música leve por baixo (TRILHA, a opção 2 que ela
-    escolheu) e o ronco da rua tirado sem mexer na voz (reduzir_ruido.py: ordem montar_video, reduzir_ruido, montar_plano).
+1ª versão: a estética do "Posso pesar o clima?" (zoom e título na abertura, luz quente nas trocas). 2ª versão (27/11):
+"não gostei do zoom no começo, ficou muito parecido com o pesar o clima, a ideia desse não é isso"; "você mexeu na
+luz, não é para mexer na luz, todos os takes têm que ficar bem uniformes"; "essa edição tem muito mais potencial: tudo
+que você vê em outras referências que for ficar interessante, pode colocar". Agora:
+  - sem título com zoom na abertura e sem nenhum efeito de luz (nada de luz quente nem clarão): o gancho abre com a
+    fala e o primeiro bloco em maiúsculas ("ESPERANDO / PELO VERÃO", entrando devagar de cima);
+  - takes com a mesma luz e o mesmo tom, planos aberto e fechado alternando a cada troca de take (montar_video.py), um
+    som em cada troca (a referência da moça de blazer marrom);
+  - do "pesar", o que ela aprovou: legendas finas mais baixas (Roboto 300), blocos em maiúsculas ultrafinas entrando
+    como na referência, a assinatura em pincel no fim, letra branca sem sombra;
+  - P&B em "ou um dia de piscina acaba virando motivo de preocupação.", entrando seco, com o grave;
+  - sons a 0,5 (o volume que ela aprovou), música leve por baixo (TRILHA) e a voz sem o ronco da rua.
 """
 import json
 import os
@@ -53,6 +53,7 @@ def n(x):
 
 # ── legendas: (primeira palavra, última palavra) ou ("M", [(a, b), ...]) para as maiúsculas (uma tupla por linha) ──
 L = [
+    (0, 2), (3, 6), (7, 9), ("M", [(10, 10), (11, 12)]),
     (13, 16), (17, 17), ("M", [(18, 18)]), (19, 20), (21, 22),
     (23, 26), (27, 27), (28, 30), (31, 34), (35, 37), ("M", [(38, 39), (40, 41)]), ("M", [(42, 42), (43, 43)]),
     (44, 47), (48, 50), (51, 53), (54, 56), (57, 59), (60, 62), (63, 64), ("M", [(65, 65), (66, 66)]),
@@ -66,7 +67,7 @@ L = [
 ]
 primeira = lambda e: e[0] if e[0] != "M" else e[1][0][0]
 ultima = lambda e: e[1] if e[0] != "M" else e[1][-1][1]
-assert primeira(L[0]) == 13 and ultima(L[-1]) == len(ws) - 1
+assert primeira(L[0]) == 0 and ultima(L[-1]) == len(ws) - 1
 assert all(primeira(b) == ultima(a) + 1 for a, b in zip(L, L[1:])), "as legendas têm que cobrir todas as palavras"
 
 # 4ª versão (18/11: "desce a legenda um pouco mais"): a referência tem a legenda a 1089 (726 de 1280); a cliente
@@ -89,7 +90,8 @@ ENTRADAS_REF = {
     "harmonizacao": (200, 0.22, 0.13),   # "HARMONIZAÇÃO GLÚTEA": sobe de baixo, 0,22 s
 }
 # bloco daqui (primeira palavra) → o da referência; os outros como o "NÃO É ISSO!"
-ENTRADA = {18: "agachamento", 38: "projecao", 90: "projecao", 124: "harmonizacao"}
+# 2ª versão: o gancho "ESPERANDO / PELO VERÃO" abre o vídeo como o "SÓ FAZENDO AGACHAMENTO" (o mais lento)
+ENTRADA = {10: "agachamento", 38: "projecao", 90: "projecao", 124: "harmonizacao"}
 # o "HARMONIZAÇÃO / GLÚTEA" da referência tem letra menor (maiúscula de 58 px contra 68–70 dos outros blocos), mais
 # espaço entre as letras e entre as linhas (linha a cada 85 px)
 ESTILO = {124: "font-size:83.5px; line-height:1.02; letter-spacing:0.05em"}
@@ -207,61 +209,21 @@ css_l = f"""    .c {{ position: absolute; left: 60px; width: 960px; transform: t
 (AQUI / "compositions").mkdir(exist_ok=True)
 (AQUI / "compositions" / "legendas-verao.html").write_text(composicao("legendas-verao", css_l, "    " + "\n    ".join(html_l), js_l))
 
-# ── abertura: o título enquanto ela diz "...o ano todo esperando pelo verão" (0–4,19 s) ──────────────────────────
-TITULO_FIM = 4.333               # na pausa antes de "e quando ele chega" (4,48 s); a luz quente cobre a volta do zoom
-# 3ª versão ("até a posição que tá as falas, as palavras, eu quero igual, idêntico"): cada linha no lugar e no tamanho
-# medidos na referência a 0,8 s (1080×1920). As duas linhas finas têm a mesma largura (x 277–548): o "PESAR" é maior
-# que o "POSSO" (letra de 72 px contra 65). Topo das maiúsculas: POSSO 882, PESAR 960, O CLIMA? 1049 (x 190–627);
-# o nome em duas linhas de maiúscula de 25 px, topo em 1216 e 1247, alinhado à esquerda em x 319.
-# Cada linha: (texto, classe, centro ou esquerda em x, topo da maiúscula, tamanho da letra, espaço entre letras)
-# Aqui: a mesma altura de cada linha do "pesar" (topo 882 / 957 / 1049) e o bloco à esquerda; "ESPERANDO" é bem mais
-# largo que "POSSO", então as linhas finas ficam com 84 px e o bloco centrado um pouco mais à esquerda (x 392),
-# longe do rosto (que no recorte fica a 70% da largura)
-TITULO = [("ESPERANDO", "t1", 392, 882, 84, -0.02), ("PELO", "t1", 392, 957, 92, -0.02),
-          ("VERÃO", "t2", 392, 1049, 97, -0.025)]
-# o nome centralizado sob o título, como no "pesar" (lá, centro do nome 414 e do título 412): aqui o título está em 392
-NOME = [('<span class="drf">DRA.</span> NÁDIA', 298, 1216), ("RESENDE", 298, 1249)]
-NOME_PX = 35.5
-# do topo da caixa (line-height 1) ao topo da maiúscula, em fração do tamanho da letra (medido no render)
-TOPO_CAPS = {"t1": 0.103, "t2": 0.061, "dr": 0.09}
-abertura = '    <div id="tit"><div id="tit-l">\n' + "".join(
-    f'      <div class="tl {c}" style="left:{x}px; top:{y - TOPO_CAPS[c] * px:.1f}px; font-size:{px}px; '
-    f'letter-spacing:{ls}em">{t}</div>\n' for t, c, x, y, px, ls in TITULO) + '    </div><div id="tit-n">\n' + "".join(
-    f'      <div class="dr" style="left:{x}px; top:{y - TOPO_CAPS["dr"] * NOME_PX:.1f}px">{t}</div>\n'
-    for t, x, y in NOME) + "    </div></div>"
-css_a = f"""    #tit {{ position: absolute; inset: 0; color: #FFFFFF; text-shadow: {SOMBRA}; white-space: nowrap; }}
-    #tit-l, #tit-n {{ position: absolute; inset: 0; opacity: 0; }}
-    .tl {{ position: absolute; transform: translateX(-50%); line-height: 1; }}
-    .t1 {{ font-family: "Roboto Ref"; font-weight: 100; }}
-    .t2 {{ font-family: "Helvetica Ref"; font-weight: 700; }}
-    .dr {{ position: absolute; font-family: "Helvetica Ref"; font-weight: 700; font-size: {NOME_PX}px; line-height: 1;
-          letter-spacing: -0.02em; }}
-    .drf {{ font-family: "Roboto Ref"; font-weight: 300; }}"""
-# entrada (medida na referência): as três linhas descem de 400 px até o lugar em 0,5 s (power1.out) aparecendo em
-# 0,47 s (sine.out), desde o primeiro quadro; o nome, separado, sobe de 45 px em 0,18 s a partir de 0,05 s e aparece em
-# 0,1 s. Saída: tudo some linear (0,23 s até zero) começando 0,15 s antes do corte, que tira o resto
-js_a = ['tl.fromTo("#tit-l", {y:-400}, {y:0, duration:0.5, ease:"power1.out"}, 0);',
-        'tl.fromTo("#tit-l", {opacity:0}, {opacity:1, duration:0.47, ease:"sine.out"}, 0);',
-        'tl.fromTo("#tit-n", {y:45}, {y:0, duration:0.18, ease:"power1.out"}, 0.05);',
-        'tl.fromTo("#tit-n", {opacity:0}, {opacity:1, duration:0.1, ease:"none"}, 0.05);',
-        f'tl.to("#tit", {{opacity:0, duration:0.23, ease:"none"}}, {n(TITULO_FIM - 0.15)});',
-        f'tl.set("#tit", {{opacity:0}}, {n(TITULO_FIM)});']
-(AQUI / "compositions" / "abertura-verao.html").write_text(composicao("abertura-verao", css_a, abertura, js_a))
-
 # ── transições e sons ───────────────────────────────────────────────────────────────────────────────────────
 PB_INI, PB_FIM = 870 / FPS, 958 / FPS
-transicoes = [
-    {"t": 0.0, "tipo": "corte", "escala": 1.1},                                        # o vídeo sai de um zoom na abertura
-    {"t": TITULO_FIM, "tipo": "luz", "zoom": False, "som": "whoosh-transicao", "vol": 0.6},
-    {"t": PB_INI, "tipo": "luz", "zoom": False, "som": "whoosh-transicao", "vol": 0.6},
-    {"t": PB_FIM, "tipo": "luz", "zoom": False, "som": "whoosh-grave", "vol": 0.5},
-]
-sons = [{"t": 0.04, "som": "whoosh-rapido", "vol": 0.5},                               # o título descendo
-        {"t": PB_INI + 0.02, "som": "impacto", "vol": 0.6},                             # o grave da entrada do P&B
+# 2ª versão: nenhuma transição de luz. As trocas de plano (montar_video.py, a cada troca de take) são cortes secos,
+# cada uma com um whoosh leve; o P&B entra seco com o grave e sai no corte do take seguinte
+TROCAS = [250, 407, 536, 684, 731, 957, 1067, 1392, 1545, 1790]
+transicoes = []
+sons = [{"t": PB_INI + 0.02, "som": "impacto", "vol": 0.6},                             # o grave da entrada do P&B
         {"t": ASSIN_T, "som": "brilho", "vol": 0.6}, {"t": ASSIN_T + 0.02, "som": "impacto", "vol": 0.35}]
 for t, seguida in entradas_maiusc:                                                     # as palavras de impacto
     if not seguida:
         sons.append({"t": t, "som": "whoosh-rapido", "vol": 0.55})
+for q in TROCAS:                                                                       # as trocas de plano
+    t = q / FPS
+    if all(abs(t - s_["t"]) > 0.45 for s_ in sons):
+        sons.append({"t": t, "som": "whoosh", "vol": 0.4})
 sons.sort(key=lambda s: s["t"])
 
 # a música: das três amostras (renders/amostras/), a cliente escolheu a 2 (27/11). "Airport Lounge", Kevin MacLeod
@@ -278,8 +240,7 @@ plano = {
     "legendas": [],
     "fotos": [],
     "transicoes": transicoes,
-    "extras": [{"id": "abertura-verao", "src": "compositions/abertura-verao.html", "z": 6},
-               {"id": "legendas-verao", "src": "compositions/legendas-verao.html", "z": 7}],
+    "extras": [{"id": "legendas-verao", "src": "compositions/legendas-verao.html", "z": 7}],
     "sfx_extra": sons,
     "volume_efeitos": 0.5,
 }

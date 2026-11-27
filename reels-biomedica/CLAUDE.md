@@ -208,6 +208,17 @@ O arquivo 4d6a4a4f5d0fe08f0dde5c780d1f8cdb (19 MiB, sem envio) fica: ele recusou
   trânsito fica abaixo de ~130 Hz e a voz dela nunca desce de ~176 Hz (altura medida); um passa-altas de fase linear
   plano de 150 Hz para cima tira o ronco (−21,5 dB) e a faixa da voz sai idêntica; nos silêncios sem voz o resto
   desce 10 dB. Ela fala quase sem parar, então quase tudo é o passa-altas.
+  **2ª versão do "Verão" ("não gostei do zoom no começo, ficou muito parecido com o pesar o clima"; "você mexeu na
+  luz, não é para mexer na luz; todos os takes têm que ficar bem uniformes"; "tudo que você vê em outras referências que
+  for ficar interessante, pode colocar"):**
+  - **a estética de um vídeo não se copia inteira para outro:** o zoom com título à esquerda é a cara do "pesar"; num
+    vídeo novo, misture as referências (planos alternando e P&B do blazer marrom, legendas e maiúsculas do "pesar");
+  - **"mexer na luz" inclui os efeitos:** o recorte fechado da abertura escureceu a imagem em 19 de brilho (o cabelo
+    escuro enche o quadro) e as luzes quentes clareavam até +43. Sem efeito de luz nenhum nos vídeos dela;
+  - **takes uniformes = medir e igualar o tom de cada take** no fundo que não muda (cortina branca, quadro na parede):
+    o celular muda o balanço de branco entre takes (aqui o azul variou 20). Ganho por canal por take até o tom dos
+    neutros, num ramo do ffmpeg por take a partir do 4K (`projetos/verao/montar_video.py`), e conferir de novo no
+    fundo depois. Procure também quadros pretos nos cortes do CapCut (aqui um em 22,77 s).
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,
