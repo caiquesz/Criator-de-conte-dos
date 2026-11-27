@@ -1,6 +1,6 @@
 {
  "video": "assets/video/base.mp4",
- "video_original": "assets/video/voz.wav",
+ "video_original": "assets/video/voz-limpa.wav",
  "video_tem_audio": true,
  "duracao": 66.4667,
  "cores": {
@@ -114,5 +114,11 @@
    "vol": 0.35
   }
  ],
- "volume_efeitos": 0.5
+ "volume_efeitos": 0.5,
+ "trilha": {
+  "src": "assets/musica/Airport_Lounge.mp3",
+  "inicio_trilha": 0.0,
+  "fade_in": 0.5,
+  "fade_out": 2.0
+ }
 }
