@@ -51,6 +51,11 @@ desta sessão pode ser reiniciado e perder `renders/` e `assets/video/` (ficam f
 editado, veja se ainda há cópia local; se não houver, avise que a versão cheia só existe na página. Em 27/11, com
 isso dito, ele mandou apagar o "Posso pesar o clima?" v7 e o "Caso de paciente" v8 (página de 836 para 622 MiB).
 O arquivo 4d6a4a4f5d0fe08f0dde5c780d1f8cdb (19 MiB, sem envio) fica: ele recusou apagá-lo.
+**Página cheia no meio de uma reentrega** (27/11, "Verão" v2: 1 GB batido na 4ª parte): o `upload_asset` guarda as
+partes antes da que falhou. Tire `entrega` do documento (status `editando` e uma nota "2ª versão sendo enviada"), apague
+as partes da versão anterior (só as que nenhum outro documento cita), suba o resto, confira o sha256 de cada parte e
+grave a `entrega` nova. Cada vídeo da Nádia ocupa ~200 MiB e cada entrega ~120 MiB: com 4 originais guardados, a
+página aguenta uma entrega por vez.
 
 ## Regras
 
