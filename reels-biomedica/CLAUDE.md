@@ -244,6 +244,13 @@ página aguenta uma entrega por vez.
     versões: "pode fazer ele sem os efeitos sonoros, som da praia"; "pode tirar o mergulho também"). Nada de som
     ambiente ou de "foley" ilustrando a cena nos vídeos dela. Só tirar ou mudar som não pede render: `mixar.py` sobre o
     vídeo final anterior (copia a imagem, conferida igual pelo md5 do vídeo).
+  - **versão sem imagens, para ela escolher** (28/11: "faça sem essas imagens, vou mandar os dois para ela ver qual quer;
+    mesmo assim, dê uma diferencializada"): `VARIANTE=sem-imagens` no `montar_video.py` e no `montar_plano.py`. No lugar
+    da tela dividida, **a fina pequena em cima da palavra de impacto** (referência de blazer marrom): quando entra um
+    bloco em maiúsculas, a frase que vinha antes sobe 139–180 px e fica em cima dele, e o bloco chega de baixo ("o ano
+    todo / ESPERANDO PELO VERÃO", "acaba virando / MOTIVO DE PREOCUPAÇÃO"); "UM DIA / DE PRAIA" escrito, e mais um corte
+    de plano antes do P&B. **A página guarda uma entrega só** (e com os 4 originais não cabem duas de ~120 MB): as
+    opções vão pelo chat (versão leve) e a escolhida fica na página.
   - **as referências (`referencias/*.mp4`) somem quando o ambiente reinicia** e não estão em lugar nenhum da página:
     as notas acima são o que sobra delas. Se precisar ver de novo, peça para ela reenviar.
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
