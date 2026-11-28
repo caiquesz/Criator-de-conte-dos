@@ -33,7 +33,12 @@ transições". Aqui, no vídeo-base:
     voz) e nunca atravessa um take, então cada trecho leva o ganho de cor do seu take;
   - P&B só de "acaba" (30,17 s) até o corte do take (31,90 s).
 As transições de movimento e a tela dividida com os vídeos de verão ficam no montar_plano.py (GSAP), por cima disto.
+
+Versão sem imagens (28/11: "faça sem essas imagens, vou mandar os dois para ela ver qual quer; mesmo assim, dê uma
+diferencializada"): VARIANTE=sem-imagens python3 montar_video.py. Onde ficavam os vídeos de verão, mais um corte de
+plano: "um dia de praia" fechado | "ou um dia de piscina" aberto | "acaba virando motivo de preocupação" fechado em P&B.
 """
+import os
 import subprocess
 import sys
 import tempfile
@@ -61,6 +66,11 @@ SEGMENTOS = [(0, "aberto"), (133, "fechado"), (250, "aberto"), (309, "fechado"),
              (407, "aberto"), (536, "fechado"), (684, "aberto"), (731, "aberto"), (905, "fechado"), (957, "aberto"),
              (1067, "fechado"), (1246, "aberto"), (1392, "fechado"), (1545, "aberto"), (1711, "fechado"),
              (1790, "aberto"), (1925, "fechado")]
+VARIANTE = os.environ.get("VARIANTE", "imagens")
+if VARIANTE == "sem-imagens":
+    # 872 "praia | ou um dia de piscina" (pausa de 29,04 a 29,12 s)
+    SEGMENTOS = [(q, "fechado" if q == 731 else p) for q, p in SEGMENTOS]
+    SEGMENTOS.insert(next(i for i, (q, _) in enumerate(SEGMENTOS) if q == 905), (872, "aberto"))
 ZOOM = 1.30
 ROSTO_ALVO = (0.50, 0.34)            # onde fica o rosto no plano fechado (fração da largura e da altura)
 PB = (905, 957)                      # quadros do P&B: "acaba virando motivo de preocupação" (30,17 s) até o corte do take

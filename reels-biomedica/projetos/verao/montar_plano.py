@@ -25,7 +25,14 @@ transições". Do que as referências têm:
     corre de lado borrado e o seguinte chega do outro lado), além do empurrão discreto nos cortes de take e dos cortes
     secos por item da lista (montar_video.py); um som em cada uma;
   - P&B só em "acaba virando motivo de preocupação", fechado no rosto, entrando seco com o grave;
-  - mais efeitos: o mar por baixo das praias, o mergulho quando a praia vira piscina, cliques na lista.
+  - mais efeitos: o mar por baixo das praias, o mergulho quando a praia vira piscina, cliques na lista (o mar e o
+    mergulho saíram na 4ª e na 5ª versões: ela não quer som de cena).
+Versão sem imagens (28/11: "faça sem essas imagens, vou mandar os dois para ela ver qual quer; mesmo assim, dê uma
+diferencializada"): VARIANTE=sem-imagens (aqui e no montar_video.py). Sem a tela dividida; no lugar dela:
+  - a fina pequena em cima da palavra de impacto (a referência de blazer marrom: "a palavra de impacto grande com a
+    fina pequena em cima"): quando entra um bloco em maiúsculas, a frase que vinha antes sobe e fica em cima dele, e o
+    bloco chega de baixo ("o ano todo / ESPERANDO PELO VERÃO", "acaba virando / MOTIVO DE PREOCUPAÇÃO");
+  - "UM DIA / DE PRAIA" em maiúsculas (a imagem da praia dizia isso) e mais um corte de plano antes do P&B.
 """
 import json
 import os
@@ -40,6 +47,8 @@ sys.path.insert(0, str(SCRIPTS))
 from sincronizar import inicio_corrigido, trechos_de_fala  # noqa: E402
 
 FPS = 30
+VARIANTE = os.environ.get("VARIANTE", "imagens")      # "imagens" (com os vídeos de verão) ou "sem-imagens"
+SEM_IMAGENS = VARIANTE == "sem-imagens"
 QUADROS = 1994                   # o vídeo-base tem o último quadro parado no fim (montar_video.py, CAUDA)
 DUR = round(QUADROS / FPS, 4)
 ws = [w for s in json.loads((AQUI / "transcricao.json").read_text()) for w in s["palavras"]]
@@ -77,6 +86,8 @@ L = [
     (160, 162), (163, 164), (165, 167), (168, 170), (171, 172), (173, 175),
     (176, 178), (179, 180), (181, 182), (183, 185), (186, 187), ("M", [(188, 190), (191, 191)]),
 ]
+if SEM_IMAGENS:                  # sem a praia no alto, a palavra vem escrita
+    L[L.index((79, 82))] = ("M", [(79, 80), (81, 82)])
 primeira = lambda e: e[0] if e[0] != "M" else e[1][0][0]
 ultima = lambda e: e[1] if e[0] != "M" else e[1][-1][1]
 assert primeira(L[0]) == 0 and ultima(L[-1]) == len(ws) - 1
@@ -100,6 +111,7 @@ ENTRADAS_REF = {
     "nao_e_isso": (-170, 0.38, 0.30),    # "NÃO É ISSO!": desce de 170 px em 0,38 s
     "projecao": (-235, 0.12, 0.12),      # "A PROJEÇÃO": desce rápido, 0,12 s
     "harmonizacao": (200, 0.22, 0.13),   # "HARMONIZAÇÃO GLÚTEA": sobe de baixo, 0,22 s
+    "sobe": (110, 0.28, 0.2),            # sem imagens: chega de baixo enquanto a fina sobe para cima dele
 }
 # bloco daqui (primeira palavra) → o da referência; os outros como o "NÃO É ISSO!"
 # 2ª versão: o gancho "ESPERANDO / PELO VERÃO" abre o vídeo como o "SÓ FAZENDO AGACHAMENTO" (o mais lento)
@@ -109,7 +121,7 @@ ENTRADA = {10: "agachamento", 38: "projecao", 90: "projecao", 124: "harmonizacao
 ESTILO = {124: "font-size:83.5px; line-height:1.02; letter-spacing:0.05em"}
 # tela dividida (3ª versão): (quadro inicial, quadro final, vídeo de cima). O vídeo dela desce DESCE px enquanto isso
 DIVIDIDAS = [(0, 133, "praia-abertura"), (407, 536, "saida-de-praia"), (731, 871, "dia-de-praia"),
-             (871, 905, "dia-de-piscina"), (1545, 1711, "verao-vivido")]
+             (871, 905, "dia-de-piscina"), (1545, 1711, "verao-vivido")] if not SEM_IMAGENS else []
 CORTE, DISSOLVE, DESCE = 880, 0.35, 360
 PRE = 3                          # quadros a mais no começo de cada vídeo de cima (preparar_broll.py)
 # os trechos com a tela dividida (vídeos de cima colados viram um trecho só)
@@ -119,8 +131,8 @@ for a, b, _ in DIVIDIDAS:
         JANELAS[-1][1] = b
     else:
         JANELAS.append([a, b])
-html_l, js_l, entradas_maiusc = [], [], []
-for k, e in enumerate(L):
+def tempos(k):
+    e = L[k]
     ini = ws[primeira(e)]["s"]
     ult = ws[ultima(e)]
     prox = ws[primeira(L[k + 1])]["s"] if k + 1 < len(L) else DUR
@@ -128,6 +140,25 @@ for k, e in enumerate(L):
     fim = min(fim, DUR) if k + 1 < len(L) else FIM_FALA
     # 3ª versão: a legenda não atravessa a entrada nem a saída da tela dividida (lá ela muda de altura)
     fim = min([fim] + [q / FPS for j in JANELAS for q in j if ini + 0.1 < q / FPS < fim])
+    return ini, fim
+
+
+LINHA_M = 98 * 0.84              # altura de uma linha das maiúsculas (font-size × line-height do .m)
+
+
+def fina_em_cima(k):
+    """Sem imagens: a legenda k sobe e fica em cima do bloco de maiúsculas seguinte? Devolve quanto sobe (px)."""
+    if not SEM_IMAGENS or k + 1 >= len(L) or L[k][0] == "M" or L[k + 1][0] != "M" or primeira(L[k + 1]) in ESQUERDA:
+        return None
+    if abs(tempos(k)[1] - tempos(k + 1)[0]) > 0.05:
+        return None
+    topo = Y_MAIUSC - len(L[k + 1][1]) * LINHA_M / 2          # o alto do bloco de maiúsculas
+    return round(Y_LEGENDA - (topo - 46))                      # o meio da fina 46 px acima dele
+
+
+html_l, js_l, entradas_maiusc = [], [], []
+for k, e in enumerate(L):
+    ini, fim = tempos(k)
     gid = f"g{k + 1}"
     if e[0] == "M":
         linhas = "".join(f'<div class="ml">{" ".join(palavra(i, True) for i in range(a, b + 1))}</div>' for a, b in e[1])
@@ -144,7 +175,7 @@ for k, e in enumerate(L):
         if seguida:
             js_l.append(f'tl.set("#{gid}", {{opacity:1, yPercent:-50}}, {n(ini)});')
         else:
-            dy, dur_m, dur_o = ENTRADAS_REF[ENTRADA.get(primeira(e), "nao_e_isso")]
+            dy, dur_m, dur_o = ENTRADAS_REF["sobe" if fina_em_cima(k - 1) else ENTRADA.get(primeira(e), "nao_e_isso")]
             js_l += [f'tl.fromTo("#{gid}", {{y:{dy}, yPercent:-50}}, {{y:0, yPercent:-50, duration:{dur_m}, ease:"power1.out"}}, '
                      f'{n(ini)});',
                      f'tl.fromTo("#{gid}", {{opacity:0}}, {{opacity:1, duration:{dur_o}, ease:"none"}}, {n(ini)});']
@@ -153,6 +184,11 @@ for k, e in enumerate(L):
     else:
         texto = " ".join(palavra(i) for i in range(e[0], e[1] + 1))
         html_l.append(f'<div class="c" id="{gid}" style="top:{Y_LEGENDA}px">{texto}</div>')
+        sobe = fina_em_cima(k)
+        if sobe:                 # fica até o bloco de maiúsculas sair, em cima dele
+            ini_m, fim = tempos(k + 1)
+            js_l.append(f'tl.fromTo("#{gid}", {{y:0, yPercent:-50}}, {{y:{-sobe}, yPercent:-50, duration:0.28, '
+                        f'ease:"power2.out", immediateRender:false}}, {n(ini_m)});')
         js_l += [f'tl.set("#{gid}", {{opacity:1}}, {n(ini)});', f'tl.set("#{gid}", {{opacity:0}}, {n(fim)});']
 
 # as legendas descem com o vídeo na tela dividida (ficam no peito dela, como fora dela)
@@ -256,6 +292,8 @@ css_l = f"""    .c {{ position: absolute; left: 60px; width: 960px; transform: t
 TRANSICOES = {133: "zoom", 250: "corte", 309: "seco", 343: "seco", 377: "seco", 407: "chicote", 536: "chicote",
               684: "corte", 731: "chicote", 905: "seco", 957: "zoom", 1067: "corte", 1246: "zoom", 1392: "corte",
               1545: "chicote", 1711: "zoom", 1790: "chicote", 1925: "seco"}
+if SEM_IMAGENS:
+    TRANSICOES[872] = "corte"    # "um dia de praia" fechado | "ou um dia de piscina" aberto (montar_video.py)
 PB_INI = 905 / FPS
 ANTES = {"zoom": 0.14, "chicote": 0.12}
 CHEGADA = {"zoom": 0.34, "chicote": 0.3, "corte": 0.45}
@@ -351,8 +389,8 @@ plano = {
     "legendas": [],
     "fotos": [],
     "transicoes": [],
-    "extras": [{"id": "broll-verao", "src": "compositions/broll-verao.html", "z": 5},
-               {"id": "legendas-verao", "src": "compositions/legendas-verao.html", "z": 7}],
+    "extras": ([{"id": "broll-verao", "src": "compositions/broll-verao.html", "z": 5}] if DIVIDIDAS else [])
+              + [{"id": "legendas-verao", "src": "compositions/legendas-verao.html", "z": 7}],
     "js_raiz": js_raiz,
     "sfx_extra": sons,
     "volume_efeitos": 0.5,
