@@ -22,7 +22,8 @@
     "fadeIn": 0.1,
     "aboveGap": 60,
     "centerY": 960,
-    "minY": 230
+    "minY": 230,
+    "shadow": "0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.18), 0 2px 20px rgba(0, 0, 0, 0.28)"
   },
   "breakBefore": [
     "w21",

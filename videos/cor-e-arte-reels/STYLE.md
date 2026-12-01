@@ -7,8 +7,9 @@ tempo, só adiciona camadas por cima.
 
 Pedidos do cliente que valem sempre, acima da referência:
 
-- legenda **sempre branca**, **sem sombra nenhuma**, em **Poppins** com letras **bem estreitinhas, mas
-  legíveis** (−0,06 em; a INID usa Montserrat espaçada, o cliente prefere Poppins);
+- legenda **sempre branca**, em **Poppins** com letras **bem estreitinhas, mas legíveis** (−0,06 em; a INID usa
+  Montserrat espaçada, o cliente prefere Poppins), com **sombra bem discreta** (pedido de dezembro, para ler em
+  fundo claro; nada de contorno ou sombra forte);
 - legenda **acima da cabeça** da Luana (a blusa listrada apaga a legenda embaixo) e, nos takes de produto,
   **no meio da tela**;
 - **nunca texto no rosto**: fora a abertura, todo texto fica acima da cabeça (ou ao lado, numa transição), com
@@ -27,7 +28,8 @@ Pedidos do cliente que valem sempre, acima da referência:
 | Saída | corte seco quando entra a próxima | igual |
 | Fonte | Poppins SemiBold 44 px, letras −0,06 em (INID: Montserrat SemiBold ~42 px, espaçada) | pedido do cliente |
 | Posição | centralizada, **acima da cabeça**: altura fixa por plano, 40 px acima do topo da cabeça; nos takes sem a Luana (produtos), **no meio da tela** (y ≈ 960) | pedido do cliente (a INID põe no colo) |
-| Cor | branca, sem sombra, sem caixa | igual |
+| Cor | branca, sem caixa | igual |
+| Sombra | discreta: contato curto + halo largo e fraco, `0 1px 3px rgba(0,0,0,.3), 0 0 8px rgba(0,0,0,.18), 0 2px 20px rgba(0,0,0,.28)` (`captions.shadow`) | pedido do cliente (a INID não tem); testados 4 níveis em tecido claro, esse é o mais fraco que deixa ler |
 
 `captions.place: "above"` faz isso sozinho com o detector de rosto (`tools/faces.py`, quadro a quadro, a cada
 0,1 s, inclusive dentro das transições de celular do cliente):

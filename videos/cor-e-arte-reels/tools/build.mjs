@@ -706,7 +706,7 @@ const captionsHtml = `<template>
       #root { position: absolute; inset: 0; }
       .cap { position: absolute; left: 0; right: 0; padding: 0 ${Math.round(W * 0.1)}px; text-align: center; }
       .cap-t { display: inline-block; font-family: "Poppins", sans-serif; font-weight: ${C.weight ?? 600}; font-size: ${C.size}px; line-height: 1.04;
-               letter-spacing: ${C.tracking ?? -0.045}em; color: #fff; }
+               letter-spacing: ${C.tracking ?? -0.045}em; color: #fff; text-shadow: ${C.shadow || "none"}; }
       .cap-t .em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 1.3em; line-height: 0.8;
                    letter-spacing: -0.03em; }
       .ty .cap-t { line-height: 1; white-space: nowrap; font-weight: ${C.weight ?? 600}; }
