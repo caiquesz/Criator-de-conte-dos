@@ -9,6 +9,7 @@ Cada vídeo tem o seu plano em `edits/<nome>.json`; os vídeos e renders ficam f
 | Mantas natalinas | `edits/mantas-natalinas.json` |
 | Live de Black Friday | `edits/black-friday.json` (voz tratada com `eq`) |
 | Tapetes de porta | `edits/tapetes-porta.json` (voz tratada com `eq`) |
+| Última live do ano (7 de dezembro) | `edits/loja.json` (voz tratada com `eq`; o vídeo já vem com transições de celular, que ficam livres) |
 
 ## Fluxo
 

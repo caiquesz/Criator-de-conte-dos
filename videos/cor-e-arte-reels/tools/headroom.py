@@ -84,6 +84,10 @@ changed = False
 for ti in plan["titles"]:
     a, b = title_window(ti)
     x0, x1 = title_x(ti)
+    wins = cut.get("windows")
+    if wins and not any(wa <= a < wb or wa < b <= wb for wa, wb in wins):
+        print(f"{ti['id']:14s} {a:6.2f}-{b:6.2f}  fora das janelas do recorte (sem pessoa no plano)  ok")
+        continue
     tops = []
     for t in np.linspace(a + 0.05, b - 0.05, 8):
         top, hx = head_top(t)

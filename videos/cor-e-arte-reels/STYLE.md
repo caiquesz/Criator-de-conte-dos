@@ -74,6 +74,9 @@ Toda passagem entre planos ganha uma transição (variando os tipos); os zooms d
 
 Os demais cortes ficam secos, como nas referências.
 
+Se o vídeo já chega com transições prontas (ex.: a animação de celular que encolhe o quadro), elas ficam livres:
+nenhum título, zoom ou transição nossa por cima; títulos e zooms terminam antes de a animação começar.
+
 ## Som
 
 - **Clique duplo de mouse** (3 variações, CC0) em cada palavra de título que entra e em cada flash —
