@@ -58,7 +58,7 @@
       "from": "w0",
       "to": "w9",
       "enter": "type-sync",
-      "y": 575,
+      "y": 860,
       "padX": 70,
       "align": "flex-start",
       "end": 3.45,
@@ -134,7 +134,7 @@
       "from": "w8",
       "to": "w9",
       "enter": "cut",
-      "y": 720,
+      "y": 1075,
       "padX": 80,
       "align": "flex-start",
       "end": 3.45,
@@ -147,8 +147,8 @@
               "w": "w8",
               "t": "ao vivo",
               "s": "serif-up",
-              "size": 56,
-              "dx": 640
+              "size": 60,
+              "dx": 650
             }
           ]
         }
@@ -321,5 +321,15 @@
       ]
     }
   ],
-  "transitions": []
+  "transitions": [],
+  "cutout": {
+    "src": "assets/cutout/loja-gancho.webm",
+    "dur": 3.6,
+    "windows": [
+      [
+        0,
+        3.45
+      ]
+    ]
+  }
 }

@@ -11,7 +11,7 @@
       #cam, #cam-cut { overflow: hidden; }
       #cam { z-index: 1; }
       #dim { z-index: 2; background: #000; opacity: 0; pointer-events: none; }
-      #cam-cut { z-index: 4; }
+      #cam-cut { z-index: 4; opacity: 0; }
       #main-video, #cutout { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
       .fx-il { position: absolute; inset: 0; z-index: 7; opacity: 0; mix-blend-mode: screen; pointer-events: none;
                -webkit-mask-image: radial-gradient(140% 110% at 30% 25%, #000 50%, rgba(0, 0, 0, 0.85) 100%);
@@ -26,7 +26,9 @@
       </div></div>
       <div id="dim"></div>
       <div id="titles" data-composition-id="titles" data-composition-src="compositions/titles.html" data-start="0" data-duration="54.933" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
-      <div id="cam-cut"><div id="cutz"></div></div>
+      <div id="cam-cut"><div id="cutz">
+        <video id="cutout" class="clip" src="assets/cutout/loja-gancho.webm" data-start="0" data-media-start="0" data-duration="3.6" data-track-index="2" muted playsinline data-layout-allow-occlusion></video>
+      </div></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="54.933" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 5"></div>
       <div id="fx" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="54.933" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
 
@@ -41,6 +43,8 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       tl.set(["#camz", "#cutz"], { scale: 1, transformOrigin: "50% 40%" }, 0);
+      tl.set("#cam-cut", { opacity: 1 }, 0);
+      tl.set("#cam-cut", { opacity: 0 }, 3.45);
       window.__timelines["main"] = tl;
     </script>
   </body>
