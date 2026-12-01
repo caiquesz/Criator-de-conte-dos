@@ -3,12 +3,13 @@
 // Escreve: index.html, compositions/titles.html, compositions/captions.html, compositions/fx.html
 //
 // Estilo medido nas referências (ver STYLE.md):
-//   legendas  — Poppins 600, pequenas, corte seco (sem animação), 2–4 palavras, na altura do peito
-//   títulos   — Poppins Bold com tracking bem fechado + Playfair Display Italic grande, entrelinha
-//               negativa; cada palavra entra com desfoque (blur-rise / blur) ou máquina de escrever
-//   zoom      — punch-in seco no vídeo junto com a entrada do título
-//   cortes    — flash branco de 1–2 frames, flash de luz quente, ou silhueta branca + flash
-//   som       — clique duplo de mouse em cada entrada de título e nos flashes; whoosh nas transições
+//   legendas  — modo "type" (ref B): 1–3 palavras escritas letra a letra no ritmo da fala, palavra-chave grande
+//               com as palavras antes dela pequenas em cima, na cintura; sem modo: frase curta em corte seco
+//   títulos   — número gigante em degradê (um caractere por vez), Playfair Display Italic com desfoque,
+//               Poppins Bold com tracking bem fechado
+//   zoom      — salto de zoom seco dentro do plano, com whoosh
+//   cortes    — secos (flash, luz, chicote e zoom de transição ficam para os vídeos antigos)
+//   som       — clique em cada entrada de título; whoosh nos saltos de zoom
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -93,7 +94,7 @@ const ENTER = {
   pop: (sel, t) =>
     `tl.fromTo(${sel}, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, ${r3(t)});`,
 };
-const STYLE_CLASS = { sans: "sans", "sans-sm": "sans sm", serif: "serif", "serif-up": "serif up", badge: "badge" };
+const STYLE_CLASS = { sans: "sans", "sans-sm": "sans sm", serif: "serif", "serif-up": "serif up", badge: "badge", num: "num" };
 
 const titles = (edit.titles || []).map((ti, n) => {
   const id = ti.id || `t${n}`;
@@ -140,11 +141,12 @@ titles.forEach((ti, n) => {
           if (tk.dy) style.push(`top:${tk.dy}px`);
           if (tk.opacity) style.push(`--tk-o:${tk.opacity}`);
           const text = tk.t ?? wordAt(tk.w).text;
+          const en = tk.enter || ti.enter;
           const inner =
-            (tk.enter || ti.enter) === "type"
+            en === "type" || en === "chars"
               ? [...text].map((ch, ci) => `<span class="ch" id="${t.kid}-c${ci}">${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("")
               : esc(text);
-          return `<span class="tk ${cls}" id="${t.kid}" style="${style.join(";")}">${inner}</span>`;
+          return `<span class="tk ${cls}${en === "chars" ? " chars" : ""}" id="${t.kid}" style="${style.join(";")}">${inner}</span>`;
         })
         .join("");
       const ls = [`justify-content:${line.justify || ti.align || "center"}`];
@@ -172,6 +174,16 @@ ${lines}
       titleScript.push(`      tl.set("#${tk.kid}", { opacity: 1 }, ${r3(tk.appear)});`);
       [...text].forEach((_, ci) =>
         titleScript.push(`      tl.set("#${tk.kid}-c${ci}", { opacity: 1 }, ${r3(tk.appear + ci * per)});`),
+      );
+    } else if (enter === "chars") {
+      // números grandes da ref ("30%"): um caractere por vez, cada um sobe desfocado → nítido
+      const text = tk.t ?? wordAt(tk.w).text;
+      const st = tk.stagger ?? ti.stagger ?? 0.09;
+      titleScript.push(`      tl.set("#${tk.kid}", { opacity: 1 }, ${r3(tk.appear)});`);
+      [...text].forEach((_, ci) =>
+        titleScript.push(
+          `      tl.fromTo("#${tk.kid}-c${ci}", { opacity: 0, y: ${Math.round(tk.size * 0.1)}, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, ${r3(tk.appear + ci * st)});`,
+        ),
       );
     } else {
       titleScript.push(`      ${ENTER[enter](sel, tk.appear, tk.size)}`);
@@ -233,8 +245,8 @@ function splitPhrase(ws) {
     for (let i = Math.max(0, j - C.maxWords); i < j; i++) {
       const size = j - i;
       if (size > 1 && ws.slice(i, j).map((w) => w.text).join(" ").length > C.maxChars) continue;
-      let cost = 1 + Math.abs(size - 3) * 0.3;
-      if (j < n && WEAK.has(clean(ws[j - 1].text))) cost += 2.5;
+      let cost = 1 + Math.abs(size - (C.target ?? 3)) * 0.3;
+      if (j < n && WEAK.has(clean(ws[j - 1].text))) cost += C.weakCost ?? 2.5;
       if (size === 1 && n > 1) cost += 1.5;
       if (best[i] + cost < best[j]) {
         best[j] = best[i] + cost;
@@ -246,7 +258,45 @@ function splitPhrase(ws) {
   for (let j = n; j > 0; j = from[j]) cuts.unshift([from[j], j]);
   return cuts.map(([i, j]) => ({ words: ws.slice(i, j), text: ws.slice(i, j).map((w) => w.text).join(" ") }));
 }
-const groups = phrases.flatMap(splitPhrase);
+// Modo "type" (ref "loja de decoração"): blocos de 1–3 palavras escritos letra a letra; a palavra que vende
+// ("condição", "certeza") fica grande e as 1–3 palavras antes dela ficam pequenas em cima, alinhadas à esquerda.
+// captions.keys: ["w15", "w57-w58", { "k": "w99", "lead": 2, "align": "right" }]
+const TYPE = C.mode === "type";
+const keyAt = new Map();
+for (const k of C.keys || []) {
+  const spec = typeof k === "string" ? { k } : k;
+  const [a, b] = spec.k.split("-");
+  const ids = new Set();
+  for (let i = wordAt(a).i; i <= wordAt(b || a).i; i++) ids.add(words[i].id);
+  keyAt.set(a, { ...spec, ids });
+}
+function splitPhraseType(ws) {
+  const out = [];
+  let buf = [];
+  for (let i = 0; i < ws.length; i++) {
+    const k = keyAt.get(ws[i].id);
+    if (!k) {
+      buf.push(ws[i]);
+      continue;
+    }
+    const key = [];
+    let j = i;
+    while (j < ws.length && k.ids.has(ws[j].id)) key.push(ws[j++]);
+    // palavras pequenas em cima: até 2 (ou "lead"), no máximo 14 letras
+    let n = 0;
+    if (k.lead != null) n = Math.min(k.lead, buf.length);
+    else while (n < Math.min(2, buf.length) && buf.slice(buf.length - n - 1).map((w) => w.text).join(" ").length <= 14) n++;
+    const lead = buf.splice(buf.length - n, n);
+    if (buf.length) out.push(...splitPhrase(buf));
+    buf = [];
+    const all = [...lead, ...key];
+    out.push({ words: all, lead, key, align: k.align || "left", text: `${lead.map((w) => w.text).join(" ")} [${key.map((w) => w.text).join(" ")}]`.trim() });
+    i = j - 1;
+  }
+  if (buf.length) out.push(...splitPhrase(buf));
+  return out;
+}
+const groups = phrases.flatMap(TYPE ? splitPhraseType : splitPhrase);
 const startOf = (g) => {
   const t = Math.max(0.1, g.words[0].start - 0.03);
   const w = g.words[0].win;
@@ -261,7 +311,8 @@ groups.forEach((g, i) => {
   const nextBlock = blockWindows.find(([a]) => a > g.start);
   if (nextBlock) end = Math.min(end, nextBlock[0]);
   // a legenda não atravessa uma transição se a fala dela já acabou antes do corte
-  for (const tr of edit.transitions || []) if (tr.t > g.start && tr.t < end && lastEnd <= tr.t + 0.05) end = tr.t;
+  for (const tr of [...(edit.transitions || []), ...(edit.cuts || []).map((t) => ({ t }))])
+    if (tr.t > g.start && tr.t < end && lastEnd <= tr.t + 0.05) end = tr.t;
   g.end = clampEnd(end);
 });
 const capGroups = groups.filter((g) => g.end - g.start > 0.06);
@@ -272,15 +323,49 @@ const baseY = (t) => (C.yAt.find((r) => t >= r.from && t < r.to) || C).y;
 // botões do Reels).
 const facesFile = path.join(dir, "assets/faces", path.basename(edit.video.src).replace(/\.[^.]+$/, ".json"));
 const faces = fs.existsSync(facesFile) ? JSON.parse(fs.readFileSync(facesFile, "utf8")) : [];
+// o rastreio é do vídeo sem zoom: com punch-in o queixo desce (origem do zoom + distância × escala)
+const originY = (o) => (parseFloat(String(o).trim().split(/\s+/)[1] ?? "50") / 100) * H;
+const zoomTrack = [];
+{
+  let s = 1;
+  let o = edit.video.focus || "50% 30%";
+  for (const z of [...(edit.zooms || [])].sort((a, b) => a.t - b.t)) {
+    o = z.origin || o;
+    zoomTrack.push({ t: z.t, from: s, to: z.scale, dur: z.dur || 0, oy: originY(o) });
+    s = z.scale;
+  }
+}
+const zoomAt = (t) => {
+  let st = { s: 1, oy: originY(edit.video.focus || "50% 30%") };
+  for (const p of zoomTrack) {
+    if (p.t > t + 1e-6) break;
+    const k = p.dur ? Math.min(1, (t - p.t) / p.dur) : 1;
+    st = { s: p.from + (p.to - p.from) * k, oy: p.oy };
+  }
+  return st;
+};
+const chinFor = (g) => {
+  const fs_ = faces.filter((f) => f.t >= g.start - 0.1 && f.t <= g.end + 0.1);
+  if (!fs_.length) return null;
+  const sorted = fs_.map((f) => { const z = zoomAt(f.t); return z.oy + (f.chin - z.oy) * z.s; }).sort((a, b) => a - b);
+  return sorted[Math.floor((sorted.length - 1) * 0.9)]; // ignora um quadro solto do recorte
+};
 const capYFor = (g) => {
   let y = baseY(g.start);
-  const fs_ = faces.filter((f) => f.t >= g.start - 0.1 && f.t <= g.end + 0.1);
-  if (fs_.length) {
-    const sorted = fs_.map((f) => f.chin).sort((a, b) => a - b);
-    const chin = sorted[Math.floor((sorted.length - 1) * 0.9)]; // ignora um quadro solto do recorte
-    y = Math.max(y, chin + (C.faceGap ?? 70));
-  }
+  const chin = chinFor(g);
+  if (chin != null) y = Math.max(y, chin + (C.faceGap ?? 70));
   return Math.round(Math.min(y, C.maxY ?? 1420));
+};
+// modo "type": a legenda é presa pela linha de baixo ("bottom", ref ≈ 76% da altura); sobe nunca, desce se o
+// queixo encostar no topo do bloco
+const KEY = C.keySize ?? 80;
+const LEAD = C.leadSize ?? 30;
+const capHeight = (g) => (g.key ? KEY * 0.95 + (g.lead.length ? LEAD * 1.05 : 0) : C.size * 1.05);
+const capBottomFor = (g) => {
+  let b = C.bottom ?? 1470;
+  const chin = chinFor(g);
+  if (chin != null) b = Math.max(b, chin + (C.faceGap ?? 70) + capHeight(g));
+  return Math.round(Math.min(b, C.maxBottom ?? 1540));
 };
 
 // Cor da legenda: branca (pedido do cliente). Com "captions.color": "auto", escolhe por plano: branca sobre fundo
@@ -304,8 +389,32 @@ const capColor = (g) => {
   }
   return shotColor.get(k);
 };
+// letra a letra no ritmo da fala: as letras de cada palavra entram ao longo do tempo em que ela é dita
+const typeCues = [];
+const typed = (g, i, ws) =>
+  ws
+    .map((w) => {
+      const chars = [...w.text];
+      const per = Math.min(0.05, Math.max(0.016, ((w.end - w.start) * 0.85) / Math.max(1, chars.length)));
+      const t0 = Math.max(g.start, w.start - 0.03);
+      return `<span class="w">${chars
+        .map((ch, ci) => {
+          const id = `c${i}-${w.i}-${ci}`;
+          typeCues.push([id, r3(t0 + ci * per)]);
+          return `<span class="c" id="${id}">${esc(ch)}</span>`;
+        })
+        .join("")}</span>`;
+    })
+    .join(" ");
 const captionMarkup = capGroups
   .map((g, i) => {
+    if (TYPE) {
+      const pos = `bottom:${H - capBottomFor(g)}px`;
+      const attrs = `id="cap-${i}" class="clip cap ty" data-start="${r3(g.start)}" data-duration="${r3(g.end - g.start)}" data-track-index="${i % 2}" style="${pos}"`;
+      if (!g.key) return `      <div ${attrs}><span class="cap-t">${typed(g, i, g.words)}</span></div>`;
+      const lead = g.lead.length ? `<div class="lead">${typed(g, i, g.lead)}</div>` : "";
+      return `      <div ${attrs}><div class="kb ${g.align}">${lead}<div class="key">${typed(g, i, g.key)}</div></div></div>`;
+    }
     const html = g.words.map((w) => (emph.has(w.id) ? `<span class="em">${esc(w.text)}</span>` : esc(w.text))).join(" ");
     return `      <div id="cap-${i}" class="clip cap" data-start="${r3(g.start)}" data-duration="${r3(g.end - g.start)}" data-track-index="${i % 2}" style="top:${capYFor(g)}px"><span class="cap-t" style="color:${capColor(g)}">${html}</span></div>`;
   })
@@ -381,6 +490,8 @@ for (const z of edit.zooms || []) {
   const props = `{ scale: ${z.scale}${z.x ? `, x: ${z.x}` : ""}${z.y ? `, y: ${z.y}` : ""}${z.origin ? `, transformOrigin: "${z.origin}"` : ""}`;
   if (z.dur) camScript.push(`      tl.to(["#camz", "#cutz"], ${props}, duration: ${z.dur}, ease: "${z.ease || "power2.inOut"}" }, ${r3(z.t)});`);
   else camScript.push(`      tl.set(["#camz", "#cutz"], ${props} }, ${r3(z.t)});`);
+  if (z.sfx) cue(z.sfx, z.t, z.vol); // ref: cada salto de zoom tem uma batida
+
 }
 
 if (edit.cutout) {
@@ -467,12 +578,20 @@ const titlesHtml = `<template>
       .sans { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: -0.055em; line-height: 0.86; }
       .sans.sm { font-weight: 600; letter-spacing: -0.03em; }
       .serif { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; letter-spacing: -0.035em; line-height: 0.82;
+               font-variant-numeric: lining-nums;
                color: rgba(255, 255, 255, var(--tk-o, 0.94)); }
       .serif.up { font-style: normal; letter-spacing: -0.045em; }
       .badge { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: 0.01em; line-height: 1; color: #fff;
                display: inline-flex; align-items: center; gap: 0.36em; padding: 0.34em 0.7em 0.3em; border-radius: 999px;
                background: #e3264a; text-shadow: none; }
       .badge::before { content: ""; width: 0.46em; height: 0.46em; border-radius: 50%; background: #fff; }
+      .chars .ch { display: inline-block; will-change: transform, filter, opacity; }
+      /* número gigante da ref ("30%"): Poppins ExtraBold, branco que se apaga para baixo */
+      .num { font-family: "Poppins", sans-serif; font-weight: 800; letter-spacing: -0.075em; line-height: 0.8; text-shadow: none;
+             filter: drop-shadow(0 8px 36px rgba(0, 0, 0, 0.16)); }
+      .num .ch { padding: 0.12em 0.02em; margin: -0.12em -0.02em; color: transparent;
+                 background: linear-gradient(180deg, #fff 0%, #fff 34%, rgba(255, 255, 255, 0.2) 100%);
+                 -webkit-background-clip: text; background-clip: text; }
   </style>
   <div id="root" data-composition-id="titles" data-width="${W}" data-height="${H}">
 ${titleMarkup.join("\n")}
@@ -495,14 +614,23 @@ const captionsHtml = `<template>
                letter-spacing: -0.045em; color: #fff; }
       .cap-t .em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 1.3em; line-height: 0.8;
                    letter-spacing: -0.03em; }
+      .ty .cap-t { line-height: 1; white-space: nowrap; font-weight: ${C.weight ?? 600}; }
+      .ty .c { opacity: 0; }
+      .kb { display: inline-block; text-align: left; white-space: nowrap; color: #fff; font-family: "Poppins", sans-serif; }
+      .kb.right { text-align: right; }
+      .kb .lead { font-weight: ${C.leadWeight ?? 500}; font-size: ${LEAD}px; line-height: 1; letter-spacing: -0.03em; margin-bottom: ${Math.round(-LEAD * 0.08)}px; padding: 0 0.1em; }
+      .kb .key { font-weight: ${C.keyWeight ?? 600}; font-size: ${KEY}px; line-height: 0.95; letter-spacing: -0.05em; }
   </style>
   <div id="root" data-composition-id="captions" data-width="${W}" data-height="${H}">
 ${captionMarkup}
   </div>
   <script>
     (function () {
-      // legendas entram e saem no corte seco, como nas referências
-      window.__timelines["captions"] = gsap.timeline({ paused: true });
+      // legendas entram e saem no corte seco, como nas referências${TYPE ? "; no modo type as letras aparecem uma a uma" : ""}
+      const tl = gsap.timeline({ paused: true });
+      const cues = ${JSON.stringify(typeCues)};
+      for (const [id, t] of cues) tl.set("#" + id, { opacity: 1 }, t);
+      window.__timelines["captions"] = tl;
     })();
   </script>
 </template>

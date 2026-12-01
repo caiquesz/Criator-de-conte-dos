@@ -20,7 +20,7 @@ cut = plan.get("cutout")
 if not cut:
     sys.exit("o plano não tem recorte (cutout)")
 
-LH = {"sans": 0.86, "sans-sm": 0.86, "serif": 0.82, "serif-up": 0.82, "badge": 1.1}
+LH = {"sans": 0.86, "sans-sm": 0.86, "serif": 0.82, "serif-up": 0.82, "badge": 1.1, "num": 0.74}
 MARGIN, TOP_SAFE = 40, 200
 
 
@@ -52,7 +52,7 @@ def title_window(ti):
     return a, b
 
 
-CW = {"sans": 0.55, "sans-sm": 0.55, "serif": 0.43, "serif-up": 0.47, "badge": 0.62}  # largura média por letra (em)
+CW = {"sans": 0.55, "sans-sm": 0.55, "serif": 0.43, "serif-up": 0.47, "badge": 0.62, "num": 0.56}  # largura média por letra (em)
 
 
 def title_x(ti):
