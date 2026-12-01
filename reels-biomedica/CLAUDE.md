@@ -251,6 +251,10 @@ página aguenta uma entrega por vez.
     todo / ESPERANDO PELO VERÃO", "acaba virando / MOTIVO DE PREOCUPAÇÃO"); "UM DIA / DE PRAIA" escrito, e mais um corte
     de plano antes do P&B. **A página guarda uma entrega só** (e com os 4 originais não cabem duas de ~120 MB): as
     opções vão pelo chat (versão leve) e a escolhida fica na página.
+  - **6ª versão (01/12), a que ela escolheu entre as duas:** com imagens, mas só a praia do gancho, a saída de praia e
+    "o verão é pra ser vivido"; o drone correndo sobre a praia e a piscina ("deveria ser simples como aproveitar um dia
+    de praia ou um dia de piscina") saíram. Imagem de banco só quando ilustra a fala com calma e bonita (paisagem, moça
+    de costas); a de câmera correndo ela tirou. Padrão dos scripts: `VARIANTE=imagens`.
   - **as referências (`referencias/*.mp4`) somem quando o ambiente reinicia** e não estão em lugar nenhum da página:
     as notas acima são o que sobra delas. Se precisar ver de novo, peça para ela reenviar.
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
