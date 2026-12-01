@@ -31,41 +31,18 @@
       </div></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="54.933" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 5"></div>
       <div id="fx" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="54.933" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
-      <div id="fx-0" class="clip fx-il" data-start="17.4" data-duration="0.333" data-track-index="12"></div>
-      <div id="fx-1" class="clip fx-il" data-start="24.067" data-duration="0.333" data-track-index="13"></div>
+
       <audio id="sfx-0" src="assets/sfx/click-1.mp3" data-start="2.796" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
-      <audio id="sfx-1" src="assets/sfx/click-1.mp3" data-start="17.39" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
-      <audio id="sfx-2" src="assets/sfx/click-2.mp3" data-start="19.384" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
-      <audio id="sfx-3" src="assets/sfx/click-3.mp3" data-start="20.457" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
-      <audio id="sfx-4" src="assets/sfx/click-1.mp3" data-start="21.436" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
-      <audio id="sfx-5" src="assets/sfx/click-2.mp3" data-start="22.484" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
-      <audio id="sfx-6" src="assets/sfx/click-2.mp3" data-start="24.065" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
-      <audio id="sfx-7" src="assets/sfx/click-3.mp3" data-start="48.657" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-1" src="assets/sfx/click-2.mp3" data-start="19.384" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-2" src="assets/sfx/click-3.mp3" data-start="20.457" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-3" src="assets/sfx/click-1.mp3" data-start="21.436" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-4" src="assets/sfx/click-2.mp3" data-start="22.484" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-5" src="assets/sfx/click-3.mp3" data-start="48.657" data-duration="0.432" data-track-index="6" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       tl.set(["#camz", "#cutz"], { scale: 1, transformOrigin: "50% 40%" }, 0);
-      tl.set("#fx-0", { opacity: 1, backgroundColor: "rgb(33,0,0)" }, 17.4);
-      tl.set("#fx-0", { opacity: 1, backgroundColor: "rgb(110,7,0)" }, 17.433);
-      tl.set("#fx-0", { opacity: 1, backgroundColor: "rgb(197,109,10)" }, 17.467);
-      tl.set("#fx-0", { opacity: 1, backgroundColor: "rgb(228,157,58)" }, 17.5);
-      tl.set("#fx-0", { opacity: 1, backgroundColor: "rgb(238,229,197)" }, 17.533);
-      tl.set("#fx-0", { opacity: 1, backgroundColor: "rgb(220,139,39)" }, 17.567);
-      tl.set("#fx-0", { opacity: 1, backgroundColor: "rgb(143,30,0)" }, 17.6);
-      tl.set("#fx-0", { opacity: 1, backgroundColor: "rgb(164,55,18)" }, 17.633);
-      tl.set("#fx-0", { opacity: 1, backgroundColor: "rgb(33,0,0)" }, 17.667);
-      tl.set("#fx-0", { opacity: 0 }, 17.7);
-      tl.set("#fx-1", { opacity: 1, backgroundColor: "rgb(33,0,0)" }, 24.067);
-      tl.set("#fx-1", { opacity: 1, backgroundColor: "rgb(110,7,0)" }, 24.1);
-      tl.set("#fx-1", { opacity: 1, backgroundColor: "rgb(197,109,10)" }, 24.134);
-      tl.set("#fx-1", { opacity: 1, backgroundColor: "rgb(228,157,58)" }, 24.167);
-      tl.set("#fx-1", { opacity: 1, backgroundColor: "rgb(238,229,197)" }, 24.2);
-      tl.set("#fx-1", { opacity: 1, backgroundColor: "rgb(220,139,39)" }, 24.234);
-      tl.set("#fx-1", { opacity: 1, backgroundColor: "rgb(143,30,0)" }, 24.267);
-      tl.set("#fx-1", { opacity: 1, backgroundColor: "rgb(164,55,18)" }, 24.3);
-      tl.set("#fx-1", { opacity: 1, backgroundColor: "rgb(33,0,0)" }, 24.334);
-      tl.set("#fx-1", { opacity: 0 }, 24.367);
       tl.set("#cam-cut", { opacity: 1 }, 0);
       tl.set("#cam-cut", { opacity: 0 }, 17.6);
       tl.set("#cam-cut", { opacity: 1 }, 28.167);

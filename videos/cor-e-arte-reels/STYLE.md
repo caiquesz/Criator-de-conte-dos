@@ -60,14 +60,15 @@ Aqui: "1. Tapetes", "2. Cama posta", "3. Mesa posta", "4. Almofadas".
   9 quadros (0,3 s), vermelho → laranja → dourado → quase branco → dourado → laranja → volta.
   A imagem continua aparecendo por baixo (luz somada, `screen`); o corte cai no 7º quadro e o clique no 3º.
   `transitions: [{ "t": <corte>, "type": "inid" }]`.
-- Na INID ele aparece em cada troca de enquadramento, a cada ~25–30 s. Aqui: na entrada do B-roll (17,6 s) e
-  na virada do B-roll para "Tudo do artesanato" (24,3 s). Os demais cortes ficam secos.
+- **Não colocamos transição nossa entre takes**: o cliente já monta o vídeo com as transições que quer
+  (animação de celular etc.) e elas ficam como vieram. O tipo `inid` fica no gerador só para o caso de o
+  cliente pedir num vídeo que chegue sem transições.
 - Sem zoom, chicote, flash ou whoosh: a INID não tem.
-- Se o vídeo já chega com transições prontas (animação de celular), elas ficam livres.
 
 ## Som
 
-- A INID tem só **cliques secos**: um em cada tópico, um na palavra solta do gancho e um em cada estouro de luz.
+- A INID tem só **cliques secos**: um em cada tópico e um na palavra solta do gancho (e um no estouro de luz,
+  que aqui não usamos).
   A escrita letra a letra não faz som.
 - Música de fundo baixinha (16 dB abaixo da voz) na INID: não colocamos; no Instagram ela é escolhida no app.
 - O pico de cada efeito cai 1 frame depois da imagem. Mix final em −14 LUFS, pico −1 dBFS (`tools/finish.sh`).

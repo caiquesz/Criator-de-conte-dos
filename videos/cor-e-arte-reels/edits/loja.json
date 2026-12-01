@@ -335,14 +335,5 @@
       ]
     }
   ],
-  "transitions": [
-    {
-      "t": 17.6,
-      "type": "inid"
-    },
-    {
-      "t": 24.267,
-      "type": "inid"
-    }
-  ]
+  "transitions": []
 }
