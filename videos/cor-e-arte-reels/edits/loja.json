@@ -338,9 +338,11 @@
   "transitions": [
     {
       "t": 17.6,
-      "type": "leak",
-      "sfx": "click",
-      "core": 0.4
+      "type": "inid"
+    },
+    {
+      "t": 24.267,
+      "type": "inid"
     }
   ]
 }

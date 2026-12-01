@@ -60,7 +60,7 @@ de 2,4–4,3 kHz e compressão 2,2:1. É cerca de metade da diferença medida co
 | `cards[]` | trecho do vídeo num retângulo (não usado: o cliente não quer cards de B-roll) |
 | `zooms[]` | `{ t, scale, origin }` salto de zoom seco; com `dur` vira zoom suave; `sfx: "whoosh"` põe o som no salto |
 | `cuts[]` | instantes dos cortes que já existem no vídeo (a legenda não atravessa um corte depois que a fala acabou) |
-| `transitions[]` | `{ t, type }` com `flash`, `silhouette`, `leak`, `whip` (com `dir`: `left`/`right`) ou `zoom`, no instante do corte; `sfx` (`click`, `whoosh`, `none`) e `core` (força do estouro de luz) |
+| `transitions[]` | `{ t, type }` com `inid` (estouro de luz da INID, padrão atual), `flash`, `silhouette`, `leak`, `whip` (com `dir`: `left`/`right`) ou `zoom`, no instante do corte; `sfx` (`click`, `whoosh`, `none`) e `core` (força do estouro de luz) |
 | `sfx[]` | efeitos extras `{ t, name: "click" \| "whoosh" \| "pop", vol }` |
 | `sfxVolume` | muda o volume padrão (`click` 1, `whoosh` 0,6, `pop` 0,5) |
 

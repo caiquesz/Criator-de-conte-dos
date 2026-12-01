@@ -460,6 +460,7 @@ const captionMarkup = capGroups
 
 // ---------- transições ----------
 const fxMarkup = [];
+const rootFx = [];
 const fxScript = [];
 const camScript = [];
 const cutWindows = [...((edit.cutout && edit.cutout.windows) || [])];
@@ -491,6 +492,19 @@ const cutWindows = [...((edit.cutout && edit.cutout.windows) || [])];
     fxScript.push(`      tl.to("#${id}-c", { opacity: 0, duration: 0.12, ease: "power2.out" }, ${r3(t + 0.02)});`);
     fxScript.push(`      tl.to("#${id}-g", { opacity: 0, duration: 0.22, ease: "power2.out" }, ${r3(t + 0.04)});`);
     if ((tr.sfx ?? "whoosh") !== "none") cue(tr.sfx ?? "whoosh", tr.sfx === "click" ? t : t - 0.04);
+  } else if (tr.type === "inid") {
+    // INID: o mesmo estouro de luz em todo corte de plano, medido quadro a quadro na referência (cor média de cada
+    // quadro): vermelho → laranja → dourado → quase branco → dourado → laranja → volta, 9 quadros; o corte cai
+    // no 7º quadro e o clique no 3º.
+    // cor de "screen" que leva a cor média de cada quadro da INID (base ≈ rgb 132,117,98) ao valor medido
+    const KEYS = ["rgb(33,0,0)", "rgb(110,7,0)", "rgb(197,109,10)", "rgb(228,157,58)", "rgb(238,229,197)",
+      "rgb(220,139,39)", "rgb(143,30,0)", "rgb(164,55,18)", "rgb(33,0,0)"];
+    const s = r3(t - 6 * F);
+    // fica na composição principal: o "screen" só mistura com o vídeo se estiver no mesmo contexto de empilhamento
+    rootFx.push(`      <div id="${id}" class="clip fx-il" data-start="${s}" data-duration="${r3(KEYS.length * F + F)}" data-track-index="${12 + (i % 2)}"></div>`);
+    KEYS.forEach((c, k) => camScript.push(`      tl.set("#${id}", { opacity: 1, backgroundColor: "${c}" }, ${r3(s + k * F)});`));
+    camScript.push(`      tl.set("#${id}", { opacity: 0 }, ${r3(s + KEYS.length * F)});`);
+    if ((tr.sfx ?? "click") !== "none") cue(tr.sfx ?? "click", s + F);
   } else if (tr.type === "whip") {
     // chicote: o quadro dispara para o lado (ampliado para não mostrar borda) e o próximo chega do outro lado
     const dx = Math.round(W * 0.18) * (tr.dir === "right" ? 1 : -1);
@@ -571,6 +585,9 @@ const index = `<!doctype html>
       #dim { z-index: 2; background: #000; opacity: 0; pointer-events: none; }
       #cam-cut { z-index: 4;${edit.cutout ? " opacity: 0;" : ""} }
       #main-video, #cutout { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; object-fit: cover; }
+      .fx-il { position: absolute; inset: 0; z-index: 7; opacity: 0; mix-blend-mode: screen; pointer-events: none;
+               -webkit-mask-image: radial-gradient(140% 110% at 30% 25%, #000 50%, rgba(0, 0, 0, 0.85) 100%);
+               mask-image: radial-gradient(140% 110% at 30% 25%, #000 50%, rgba(0, 0, 0, 0.85) 100%); }
     </style>
   </head>
   <body>
@@ -590,6 +607,7 @@ const index = `<!doctype html>
       }</div></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${r3(D)}" data-track-index="3" data-track-kind="captions" data-width="${W}" data-height="${H}" style="z-index: 5"></div>
       <div id="fx" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="${r3(D)}" data-track-index="4" data-track-kind="graphics" data-width="${W}" data-height="${H}" style="z-index: 6"></div>
+${rootFx.join("\n")}
 ${audioMarkup}
     </div>
     <script>
@@ -679,7 +697,8 @@ ${captionMarkup}
 const fxHtml = `<template>
   <style>
       #root { position: absolute; inset: 0; pointer-events: none; }
-      .fx-flash, .fx-leak { position: absolute; inset: 0; }
+      .fx-flash, .fx-leak, .fx-inid { position: absolute; inset: 0; }
+
       .fx-fill { position: absolute; inset: 0; background: #f7f3ef; opacity: 0; }
       .fx-glow { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen;
                  background: radial-gradient(130% 90% at 30% 25%, rgba(255, 226, 150, 1) 0%, rgba(255, 186, 84, 0.9) 45%, rgba(240, 140, 50, 0.55) 100%); }
