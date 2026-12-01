@@ -37,6 +37,11 @@ As transições de movimento e a tela dividida com os vídeos de verão ficam no
 Versão sem imagens (28/11: "faça sem essas imagens, vou mandar os dois para ela ver qual quer; mesmo assim, dê uma
 diferencializada"): VARIANTE=sem-imagens python3 montar_video.py. Onde ficavam os vídeos de verão, mais um corte de
 plano: "um dia de praia" fechado | "ou um dia de piscina" aberto | "acaba virando motivo de preocupação" fechado em P&B.
+
+6ª versão (01/12: "mantenha o primeiro take com as imagens, o segundo da moça também; só tire o drone passando por
+cima da praia e a piscina, no 'deveria ser simples como aproveitar um dia de praia ou um dia de piscina'"): é o padrão
+(VARIANTE=imagens). Sem a tela dividida ali, o trecho ganha o mesmo corte de plano da versão sem imagens.
+A 5ª (com as cinco imagens) sai com VARIANTE=imagens-5a.
 """
 import os
 import subprocess
@@ -67,7 +72,7 @@ SEGMENTOS = [(0, "aberto"), (133, "fechado"), (250, "aberto"), (309, "fechado"),
              (1067, "fechado"), (1246, "aberto"), (1392, "fechado"), (1545, "aberto"), (1711, "fechado"),
              (1790, "aberto"), (1925, "fechado")]
 VARIANTE = os.environ.get("VARIANTE", "imagens")
-if VARIANTE == "sem-imagens":
+if VARIANTE in ("imagens", "sem-imagens"):
     # 872 "praia | ou um dia de piscina" (pausa de 29,04 a 29,12 s)
     SEGMENTOS = [(q, "fechado" if q == 731 else p) for q, p in SEGMENTOS]
     SEGMENTOS.insert(next(i for i, (q, _) in enumerate(SEGMENTOS) if q == 905), (872, "aberto"))

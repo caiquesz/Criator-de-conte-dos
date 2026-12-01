@@ -33,6 +33,10 @@ diferencializada"): VARIANTE=sem-imagens (aqui e no montar_video.py). Sem a tela
     fina pequena em cima"): quando entra um bloco em maiúsculas, a frase que vinha antes sobe e fica em cima dele, e o
     bloco chega de baixo ("o ano todo / ESPERANDO PELO VERÃO", "acaba virando / MOTIVO DE PREOCUPAÇÃO");
   - "UM DIA / DE PRAIA" em maiúsculas (a imagem da praia dizia isso) e mais um corte de plano antes do P&B.
+6ª versão (01/12: "mantenha o primeiro take com as imagens, o segundo da moça também; só tire o drone passando por
+cima da praia e a piscina"): o padrão (VARIANTE=imagens) fica com a praia do gancho, a saída de praia e "o verão é pra
+ser vivido"; no "um dia de praia / ou um dia de piscina" o vídeo dela ocupa a tela, com o corte de plano da versão sem
+imagens (montar_video.py), e as legendas ficam como na 5ª. A 5ª, com as cinco imagens: VARIANTE=imagens-5a.
 """
 import json
 import os
@@ -47,7 +51,7 @@ sys.path.insert(0, str(SCRIPTS))
 from sincronizar import inicio_corrigido, trechos_de_fala  # noqa: E402
 
 FPS = 30
-VARIANTE = os.environ.get("VARIANTE", "imagens")      # "imagens" (com os vídeos de verão) ou "sem-imagens"
+VARIANTE = os.environ.get("VARIANTE", "imagens")      # "imagens" (6ª), "imagens-5a" ou "sem-imagens"
 SEM_IMAGENS = VARIANTE == "sem-imagens"
 QUADROS = 1994                   # o vídeo-base tem o último quadro parado no fim (montar_video.py, CAUDA)
 DUR = round(QUADROS / FPS, 4)
@@ -122,6 +126,8 @@ ESTILO = {124: "font-size:83.5px; line-height:1.02; letter-spacing:0.05em"}
 # tela dividida (3ª versão): (quadro inicial, quadro final, vídeo de cima). O vídeo dela desce DESCE px enquanto isso
 DIVIDIDAS = [(0, 133, "praia-abertura"), (407, 536, "saida-de-praia"), (731, 871, "dia-de-praia"),
              (871, 905, "dia-de-piscina"), (1545, 1711, "verao-vivido")] if not SEM_IMAGENS else []
+if VARIANTE == "imagens":        # 6ª versão: sem o drone sobre a praia e sem a piscina
+    DIVIDIDAS = [d for d in DIVIDIDAS if d[2] not in ("dia-de-praia", "dia-de-piscina")]
 CORTE, DISSOLVE, DESCE = 880, 0.35, 360
 PRE = 3                          # quadros a mais no começo de cada vídeo de cima (preparar_broll.py)
 # os trechos com a tela dividida (vídeos de cima colados viram um trecho só)
@@ -292,7 +298,7 @@ css_l = f"""    .c {{ position: absolute; left: 60px; width: 960px; transform: t
 TRANSICOES = {133: "zoom", 250: "corte", 309: "seco", 343: "seco", 377: "seco", 407: "chicote", 536: "chicote",
               684: "corte", 731: "chicote", 905: "seco", 957: "zoom", 1067: "corte", 1246: "zoom", 1392: "corte",
               1545: "chicote", 1711: "zoom", 1790: "chicote", 1925: "seco"}
-if SEM_IMAGENS:
+if VARIANTE in ("imagens", "sem-imagens"):
     TRANSICOES[872] = "corte"    # "um dia de praia" fechado | "ou um dia de piscina" aberto (montar_video.py)
 PB_INI = 905 / FPS
 ANTES = {"zoom": 0.14, "chicote": 0.12}
