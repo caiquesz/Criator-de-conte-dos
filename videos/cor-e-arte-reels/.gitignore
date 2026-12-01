@@ -8,3 +8,4 @@ renders/
 .media/
 node_modules/
 .transcode-cache/
+assets/faces/

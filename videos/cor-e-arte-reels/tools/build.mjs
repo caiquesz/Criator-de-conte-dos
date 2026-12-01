@@ -266,7 +266,22 @@ groups.forEach((g, i) => {
 });
 const capGroups = groups.filter((g) => g.end - g.start > 0.06);
 const emph = new Set(C.emph);
-const capY = (t) => (C.yAt.find((r) => t >= r.from && t < r.to) || C).y;
+const baseY = (t) => (C.yAt.find((r) => t >= r.from && t < r.to) || C).y;
+// Legenda nunca no rosto: com o rastreio da cabeça (tools/facetrack.py → assets/faces/<nome>.json), cada legenda
+// desce para ficar "faceGap" px abaixo do queixo mais baixo durante a sua janela, até "maxY" (acima da área dos
+// botões do Reels).
+const facesFile = path.join(dir, "assets/faces", path.basename(edit.video.src).replace(/\.[^.]+$/, ".json"));
+const faces = fs.existsSync(facesFile) ? JSON.parse(fs.readFileSync(facesFile, "utf8")) : [];
+const capYFor = (g) => {
+  let y = baseY(g.start);
+  const fs_ = faces.filter((f) => f.t >= g.start - 0.1 && f.t <= g.end + 0.1);
+  if (fs_.length) {
+    const sorted = fs_.map((f) => f.chin).sort((a, b) => a - b);
+    const chin = sorted[Math.floor((sorted.length - 1) * 0.9)]; // ignora um quadro solto do recorte
+    y = Math.max(y, chin + (C.faceGap ?? 70));
+  }
+  return Math.round(Math.min(y, C.maxY ?? 1420));
+};
 
 // Cor da legenda: branca (pedido do cliente). Com "captions.color": "auto", escolhe por plano: branca sobre fundo
 // médio/escuro, marrom-escura sobre tapete ou parede clara (mede o brilho da faixa da legenda entre os cortes).
@@ -283,7 +298,7 @@ const capColor = (g) => {
   const k = shotOf((g.start + g.end) / 2); // pelo meio: legenda que começa um quadro antes do corte é do plano seguinte
   if (!shotColor.has(k)) {
     const a = shotCuts[k], b = shotCuts[k + 1];
-    const samples = [0.2, 0.4, 0.6, 0.8].map((f) => bandLuma(a + (b - a) * f, capY(g.start)));
+    const samples = [0.2, 0.4, 0.6, 0.8].map((f) => bandLuma(a + (b - a) * f, capYFor(g)));
     const luma = samples.reduce((x, y) => x + y, 0) / samples.length;
     shotColor.set(k, luma > (C.lightAbove ?? 145) ? (C.darkColor || "#2a1f17") : "#fff");
   }
@@ -292,7 +307,7 @@ const capColor = (g) => {
 const captionMarkup = capGroups
   .map((g, i) => {
     const html = g.words.map((w) => (emph.has(w.id) ? `<span class="em">${esc(w.text)}</span>` : esc(w.text))).join(" ");
-    return `      <div id="cap-${i}" class="clip cap" data-start="${r3(g.start)}" data-duration="${r3(g.end - g.start)}" data-track-index="${i % 2}" style="top:${capY(g.start)}px"><span class="cap-t" style="color:${capColor(g)}">${html}</span></div>`;
+    return `      <div id="cap-${i}" class="clip cap" data-start="${r3(g.start)}" data-duration="${r3(g.end - g.start)}" data-track-index="${i % 2}" style="top:${capYFor(g)}px"><span class="cap-t" style="color:${capColor(g)}">${html}</span></div>`;
   })
   .join("\n");
 
