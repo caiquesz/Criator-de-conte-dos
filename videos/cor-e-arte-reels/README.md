@@ -22,8 +22,9 @@ tools/prepare.sh ~/Downloads/video-cortado.mp4 black-friday 4.5 eq
 # 2. plano de edição: copie edits/exemplo.json para edits/<nome>.json e preencha
 #    (palavras pelo id da transcrição: w0, w1, …; transições nos tempos de assets/cuts/<nome>.txt)
 
-# 3. confere a folga entre títulos e a cabeça (com --fix sobe o título que encosta)
-python tools/headroom.py edits/black-friday.json --fix
+# 3. acha o rosto em cada quadro (para a legenda nunca ficar no rosto; precisa de opencv-python-headless)
+python tools/faces.py edits/black-friday.json
+#    vídeos antigos com recorte: python tools/headroom.py edits/<nome>.json --fix confere a folga dos títulos
 
 # 4. gera a composição (index.html + compositions/)
 node tools/build.mjs edits/black-friday.json
@@ -38,6 +39,7 @@ tools/finish.sh renders/black-friday-render.mp4 renders/black-friday-final.mp4
 ```
 
 A transcrição usa `faster-whisper` (`pip install faster-whisper`, modelo `large-v3-turbo`).
+O rosto usa o detector YuNet do OpenCV (`pip install opencv-python-headless`; o modelo, MIT, é baixado na primeira vez).
 
 ## Voz (`tools/voz.sh`)
 
@@ -52,9 +54,9 @@ de 2,4–4,3 kHz e compressão 2,2:1. É cerca de metade da diferença medida co
 | --- | --- |
 | `video.src`, `video.focus` | vídeo base e ponto de foco do zoom (rosto) |
 | `fix` | correções de palavras da transcrição: `{ "w4": "Cor e Arte" }`; `""` apaga a palavra |
-| `captions` | `mode: "type"` (ref B, loja de decoração): blocos de 1–3 palavras escritos letra a letra, presos pela linha de baixo `bottom` (≈ 1470); `keys` marca a palavra que vende (`"w15"`, `"w57-w58"` ou `{ "k": "w99", "lead": 2, "align": "right" }`), que fica grande (`keySize`) com as palavras antes dela pequenas em cima (`leadSize`); `size`, `weight`, `keyWeight`, `leadWeight`, `maxWords`, `maxChars`, `target` (tamanho preferido do bloco), `weakCost`. Sem `mode` (padrão atual, INID): legenda clássica por frase (`y`, `yAt`, `faceGap`, `maxY`, `emph`, `weight`, `tracking` em em, `fadeIn` em segundos); `place: "above"` põe a legenda acima da cabeça em cada plano (`aboveGap`, `minY`) e no meio da tela nos planos sem a pessoa (`centerY`). Sempre branca; `color` troca, e `"auto"` escolhe por plano |
+| `captions` | `mode: "type"` (ref B, loja de decoração): blocos de 1–3 palavras escritos letra a letra, presos pela linha de baixo `bottom` (≈ 1470); `keys` marca a palavra que vende (`"w15"`, `"w57-w58"` ou `{ "k": "w99", "lead": 2, "align": "right" }`), que fica grande (`keySize`) com as palavras antes dela pequenas em cima (`leadSize`); `size`, `weight`, `keyWeight`, `leadWeight`, `maxWords`, `maxChars`, `target` (tamanho preferido do bloco), `weakCost`. Sem `mode` (padrão atual, INID): legenda clássica por frase (`y`, `yAt`, `faceGap`, `maxY`, `emph`, `weight`, `tracking` em em, `fadeIn` em segundos); `place: "above"` põe a legenda acima da cabeça em cada plano, desviando do rosto nas transições (`aboveGap`, `minY`, `maxY`), e no meio da tela nos planos sem rosto (`centerY`); usa `assets/faces/<nome>.json` de `tools/faces.py`. Sempre branca; `color` troca, e `"auto"` escolhe por plano |
 | `breakBefore` | força quebra de legenda antes dessas palavras |
-| `cutout` | recorte da pessoa: `src`, `dur` e `windows` (trechos em que ela fica na frente do texto; para o vídeo inteiro, `prepare.sh` com o fim do gancho igual à duração) |
+| `cutout` | recorte da pessoa: `src`, `dur` e `windows` (trechos em que ela fica na frente do texto). **Não usar** no estilo atual: o texto fica sempre fora da pessoa, e o recorte automático deixa borda dura no cabelo |
 | `motionBlur` | `true` liga o desfoque de movimento do HyperFrames (chicotes e zooms) |
 | `titles[]` | gancho, destaques e tópicos: `from`/`to` (palavras que saem da legenda), `y`, `align`, `padX`, `enter` (`blur-rise`, `blur`, `type`, `type-sync` (letra a letra no ritmo da fala, cada letra desfocada → nítida), `chars` (um caractere por vez, para números), `cut`, `pop`), `exit` (`blur`, `cut`), `end` ou `hold`, `sfx` (`each`, `first`, `whoosh`, `none`), `captions: "after-speech"` (legenda volta logo depois da fala), `dim` (escurece o fundo; não usar, o cliente não gosta) e `lines[]` com `gap`, `justify` e `tokens[]` (`w` palavra que dispara, `t` texto, `s` estilo `sans`/`sans-sm`/`serif`/`serif-up`/`num` (número gigante em degradê)/`badge`, `size`, `enter` próprio) |
 | `cards[]` | trecho do vídeo num retângulo (não usado: o cliente não quer cards de B-roll) |

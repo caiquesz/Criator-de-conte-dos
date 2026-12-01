@@ -20,7 +20,7 @@
     "maxWords": 4,
     "maxChars": 26,
     "fadeIn": 0.1,
-    "aboveGap": 40,
+    "aboveGap": 60,
     "centerY": 960,
     "minY": 230
   },
@@ -52,27 +52,13 @@
     45.767,
     46.6
   ],
-  "cutout": {
-    "src": "assets/cutout/loja.webm",
-    "dur": 54.96,
-    "windows": [
-      [
-        0,
-        17.6
-      ],
-      [
-        28.167,
-        54.96
-      ]
-    ]
-  },
   "titles": [
     {
       "id": "gancho",
       "from": "w0",
       "to": "w9",
       "enter": "type-sync",
-      "y": 850,
+      "y": 575,
       "padX": 70,
       "align": "flex-start",
       "end": 3.45,
@@ -148,7 +134,7 @@
       "from": "w8",
       "to": "w9",
       "enter": "cut",
-      "y": 1050,
+      "y": 720,
       "padX": 80,
       "align": "flex-start",
       "end": 3.45,
@@ -161,8 +147,8 @@
               "w": "w8",
               "t": "ao vivo",
               "s": "serif-up",
-              "size": 62,
-              "dx": 710
+              "size": 56,
+              "dx": 640
             }
           ]
         }
@@ -273,7 +259,7 @@
       "from": "w122",
       "to": "w125",
       "enter": "type-sync",
-      "y": 520,
+      "y": 340,
       "padX": 70,
       "align": "flex-start",
       "end": 49.96,
@@ -315,7 +301,7 @@
       "from": "w126",
       "to": "w128",
       "enter": "cut",
-      "y": 628,
+      "y": 448,
       "padX": 70,
       "align": "flex-start",
       "end": 49.96,

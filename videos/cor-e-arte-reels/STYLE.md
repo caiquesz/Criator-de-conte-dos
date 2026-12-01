@@ -11,7 +11,8 @@ Pedidos do cliente que valem sempre, acima da referência:
   legíveis** (−0,06 em; a INID usa Montserrat espaçada, o cliente prefere Poppins);
 - legenda **acima da cabeça** da Luana (a blusa listrada apaga a legenda embaixo) e, nos takes de produto,
   **no meio da tela**;
-- **nunca texto no rosto** da Luana; título que cruza o corpo dela fica **atrás** dela (é o que a INID faz);
+- **nunca texto no rosto nem em cima da Luana**: todo texto fica acima da cabeça (ou ao lado, numa transição),
+  com folga; **sem recorte** da pessoa (o recorte automático deixava borda dura no cabelo, "bug do recorte");
 - **nunca escurecer** a imagem;
 - datas **por extenso** ("Dia 7 de dezembro"), nunca "7/12";
 - **sem logo**, **sem cards de B-roll**, **sem números gigantes**;
@@ -28,9 +29,13 @@ Pedidos do cliente que valem sempre, acima da referência:
 | Posição | centralizada, **acima da cabeça**: altura fixa por plano, 40 px acima do topo da cabeça; nos takes sem a Luana (produtos), **no meio da tela** (y ≈ 960) | pedido do cliente (a INID põe no colo) |
 | Cor | branca, sem sombra, sem caixa | igual |
 
-`captions.place: "above"` faz isso sozinho com o rastreio da cabeça (`tools/facetrack.py`) e as janelas do
-recorte: plano com a pessoa → acima da cabeça; plano sem a pessoa → meio da tela; trecho curto entre cortes
-(transição de celular) mantém a altura do plano anterior.
+`captions.place: "above"` faz isso sozinho com o detector de rosto (`tools/faces.py`, quadro a quadro, a cada
+0,1 s, inclusive dentro das transições de celular do cliente):
+- cada plano tem uma altura fixa, 60 px acima da cabeça mais alta do plano;
+- se numa transição o rosto atravessa essa altura, a legenda sobe acima de todas as cabeças da janela, ou sai
+  antes de o rosto chegar (sobrando ≥ 0,35 s de leitura), ou desliza 150 px para o lado livre;
+- plano sem rosto (B-roll) → meio da tela.
+Depois de gerar, conferir que nenhum texto encosta em rosto nenhum (folga de 20 px) em todos os quadros.
 
 ## Gancho (0 a ~3,4 s)
 
@@ -40,9 +45,10 @@ recorte: plano com a pessoa → acima da cabeça; plano sem a pessoa → meio da
   - linha 3, reta e pequena, ~56 px ("Sala de jantar" → "Cor e Arte").
 - **Letra a letra no ritmo da fala**: cada palavra é escrita enquanto é dita, e cada letra entra desfocada → nítida
   em 0,14 s (`enter: "type-sync"`).
-- A linha 1 fica **na altura do topo da cabeça e passa por trás dela** (a pessoa recortada fica na frente).
-- Uma palavra solta, reta e pequena (~60 px), ao lado do rosto, entra seca com um **clique**
-  ("Hoje" → "ao vivo").
+- Na INID a linha 1 passa por trás da cabeça (recorte). Aqui o bloco inteiro fica **acima da cabeça**, sem recorte,
+  porque o recorte automático deixava a borda do cabelo dura (o cliente viu como defeito).
+- Uma palavra solta, reta e pequena (~56 px), entra seca com um **clique** ("Hoje" → "ao vivo"); aqui na mesma
+  linha do "Cor e Arte", à direita, ainda acima da cabeça.
 - Tudo some junto, em corte seco, quando a legenda começa.
 - No fechamento, o mesmo desenho volta com a data e a hora ("Dia 7 de dezembro" / "às 18h").
 

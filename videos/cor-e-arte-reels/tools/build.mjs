@@ -361,33 +361,71 @@ const chinFor = (g) => {
   const sorted = fs_.map((f) => { const z = zoomAt(f.t); return z.oy + (f.chin - z.oy) * z.s; }).sort((a, b) => a - b);
   return sorted[Math.floor((sorted.length - 1) * 0.9)]; // ignora um quadro solto do recorte
 };
-// "place": "above" (pedido do cliente): a legenda fica acima da cabeça, numa altura fixa por plano (10% mais alto
-// do topo da cabeça no plano, menos "aboveGap"); plano sem pessoa (B-roll) põe a legenda no meio da tela
-// ("centerY"); trecho curto entre cortes (transição de celular) herda a altura do plano anterior.
+// "place": "above" (pedido do cliente): a legenda fica acima da cabeça, nunca no rosto. A cabeça vem de
+// tools/faces.py (detector de rosto quadro a quadro, funciona também nas transições de celular do cliente).
+// Altura fixa por plano (a cabeça mais alta do plano, menos "aboveGap"), e cada legenda ainda confere a cabeça na
+// própria janela (a pessoa anda; a transição encolhe e move o quadro). Sem espaço acima, vai para baixo do queixo.
+// Plano sem rosto (B-roll) põe a legenda no meio da tela ("centerY"); trecho curto entre cortes herda o anterior.
 const shotBounds = [...new Set([0, ...(edit.cuts || []), ...(edit.transitions || []).map((tr) => tr.t), D])].sort((a, b) => a - b);
+const facesIn = (a, b) => faces.filter((f) => f.t >= a && f.t <= b);
+const zTop = (f) => { const z = zoomAt(f.t); return z.oy + (f.top - z.oy) * z.s; };
+const zChin = (f) => { const z = zoomAt(f.t); return z.oy + (f.chin - z.oy) * z.s; };
+const capH = C.size * 1.05;
 const aboveY = [];
 {
   let prev = null;
   for (let k = 0; k < shotBounds.length - 1; k++) {
     const a = shotBounds[k], b = shotBounds[k + 1];
-    const tops = faces
-      .filter((f) => f.t >= a && f.t < b && f.top > (C.minHead ?? 500))
-      .map((f) => { const z = zoomAt(f.t); return z.oy + (f.top - z.oy) * z.s; })
-      .sort((x, y) => x - y);
-    const person = ((edit.cutout && edit.cutout.windows) || [[0, D]]).some(([wa, wb]) => a >= wa - 0.05 && a < wb);
+    const fs_ = facesIn(a, b - 0.01);
     let y = null;
-    if (!person) y = null;
-    else if (b - a < 1.3 && prev != null) y = prev;
-    else if (tops.length >= 3) y = tops[Math.floor(tops.length * 0.1)] - (C.aboveGap ?? 40) - C.size * 1.05;
+    if (b - a < 1.3 && prev != null && fs_.length) y = prev;
+    else if (fs_.length >= 3) y = Math.min(...fs_.map(zTop)) - (C.aboveGap ?? 40) - capH;
     aboveY.push(y);
     if (y != null) prev = y;
   }
 }
 const capYFor = (g) => {
   if (C.place === "above") {
+    const gap = C.aboveGap ?? 40;
     const k = Math.max(0, shotBounds.findIndex((a, i) => g.start >= a && g.start < shotBounds[i + 1]));
-    const y = aboveY[k] ?? (C.centerY ?? H / 2) - (C.size * 1.05) / 2;
-    return Math.round(Math.max(C.minY ?? 230, y));
+    const fw = facesIn(g.start - 0.15, g.end + 0.15);
+    const half = Math.min(W / 2 - 60, (g.text.length * 0.52 * C.size) / 2 + 20); // meia largura estimada
+    const lo = C.minY ?? 230, hi = C.maxY ?? 1450;
+    let cx = W / 2;
+    const touches = (y, f) =>
+      y < zChin(f) + gap / 2 && y + capH > zTop(f) - gap + 1 && cx - half < f.x1 + 40 && cx + half > f.x0 - 40;
+    const hitsIn = (y, a, b) => fw.filter((f) => f.t >= a && f.t <= b && touches(y, f));
+    const base = Math.round(Math.max(lo, Math.min(aboveY[k] ?? (C.centerY ?? H / 2) - capH / 2, hi)));
+    if (!hitsIn(base, g.start - 0.15, g.end + 0.15).length) return base;
+    // acima de todas as cabeças da janela, se couber
+    const top = Math.round(Math.min(...fw.map(zTop)) - gap - capH);
+    if (top >= lo && !hitsIn(top, g.start - 0.15, g.end + 0.15).length) return top;
+    const bad = hitsIn(base, g.start - 0.15, g.end + 0.15);
+    // o rosto só passa pela legenda no fim (ou no começo) dela — típico das transições de celular: a legenda fica
+    // na altura do plano e sai antes (ou entra depois) do rosto chegar, se ainda sobrar tempo para ler
+    const first = Math.min(...bad.map((f) => f.t)), last = Math.max(...bad.map((f) => f.t));
+    if (first - 0.1 - g.start >= 0.35 && !hitsIn(base, g.start - 0.15, first - 0.1).length) {
+      g.end = r3(first - 0.1);
+      return base;
+    }
+    if (g.end - (last + 0.1) >= 0.35 && !hitsIn(base, last + 0.1, g.end + 0.15).length) {
+      g.start = r3(last + 0.1);
+      return base;
+    }
+    // o rosto atravessa a altura do plano só de um lado (transição): a legenda desliza para o outro lado
+    for (const x of [W / 2 - 150, W / 2 + 150]) {
+      cx = x;
+      if (!hitsIn(base, g.start - 0.15, g.end + 0.15).length) {
+        g.dx = Math.round(x - W / 2);
+        return base;
+      }
+    }
+    cx = W / 2;
+    // senão: acima de todas as cabeças da janela, logo abaixo do queixo mais baixo ou embaixo da tela
+    const cands = [base, Math.min(...fw.map(zTop)) - gap - capH, Math.max(...fw.map(zChin)) + gap, hi].map((y) =>
+      Math.round(Math.max(lo, Math.min(y, hi))));
+    const n = (y) => hitsIn(y, g.start - 0.15, g.end + 0.15).length;
+    return cands.reduce((best, y) => (n(y) < n(best) ? y : best), cands[0]);
   }
   let y = baseY(g.start);
   const chin = chinFor(g);
@@ -454,7 +492,8 @@ const captionMarkup = capGroups
       return `      <div ${attrs}><div class="kb ${g.align}">${lead}<div class="key">${typed(g, i, g.key)}</div></div></div>`;
     }
     const html = g.words.map((w) => (emph.has(w.id) ? `<span class="em">${esc(w.text)}</span>` : esc(w.text))).join(" ");
-    return `      <div id="cap-${i}" class="clip cap" data-start="${r3(g.start)}" data-duration="${r3(g.end - g.start)}" data-track-index="${i % 2}" style="top:${capYFor(g)}px"><span class="cap-t" style="color:${capColor(g)}">${html}</span></div>`;
+    const y = capYFor(g); // antes dos tempos: pode encurtar a legenda para o rosto não passar por ela
+    return `      <div id="cap-${i}" class="clip cap" data-start="${r3(g.start)}" data-duration="${r3(g.end - g.start)}" data-track-index="${i % 2}" style="top:${y}px${g.dx ? `;transform:translateX(${g.dx}px)` : ""}"><span class="cap-t" style="color:${capColor(g)}">${html}</span></div>`;
   })
   .join("\n");
 
