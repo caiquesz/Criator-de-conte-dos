@@ -1,0 +1,21 @@
+<template>
+  <style>
+      #root { position: absolute; inset: 0; pointer-events: none; }
+      .fx-flash, .fx-leak, .fx-inid { position: absolute; inset: 0; }
+
+      .fx-fill { position: absolute; inset: 0; background: #f7f3ef; opacity: 0; }
+      .fx-glow { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen;
+                 background: radial-gradient(130% 90% at 30% 25%, rgba(255, 226, 150, 1) 0%, rgba(255, 186, 84, 0.9) 45%, rgba(240, 140, 50, 0.55) 100%); }
+      .fx-core { position: absolute; inset: 0; opacity: 0; background: #ffe3a6; }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920">
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      window.__timelines["fx"] = tl;
+    })();
+  </script>
+</template>
