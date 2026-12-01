@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Montserrat"; src: url("assets/Montserrat.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Archivo Black"; src: url("assets/ArchivoBlack.ttf"); }
+@font-face { font-family: "Kaushan"; src: url("assets/Kaushan.ttf"); }
+:root { --verde: #34774C; --verde2: #1E4A30; --verdeC: #4FA06C; --pessego: #F4C3A2; --laranja: #E2733A; --creme: #FFF7EE; --azul: #30318A; }
+html, body { margin: 0; background: transparent; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.abs { position: absolute; left: 0; top: 0; will-change: transform, opacity, filter; }
+.w { display: inline-block; }
+.blk { font-family: "Archivo Black"; text-transform: uppercase; line-height: .9; white-space: nowrap; }
+.sm { font-family: "Montserrat"; font-weight: 600; white-space: nowrap; }
+
+/* legenda constante */
+.phrase { position: absolute; left: 0; width: 1080px; text-align: center; }
+.phrase .l1 { font-family: "Montserrat"; font-weight: 600; font-size: 52px; line-height: 1.15; color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.4); white-space: nowrap; }
+.phrase .l1 .w { margin: 0 .13em; }
+.phrase .l2 { font-family: "Archivo Black"; font-size: 104px; line-height: 1; color: var(--verde); text-transform: uppercase;
+  -webkit-text-stroke: 14px #fff; paint-order: stroke fill; white-space: nowrap; margin-top: 8px;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,.35)); }
+.phrase .l2 .w { margin: 0 .17em; }
+
+/* neve */
+.flake { position: absolute; border-radius: 50%; background: #fff; }
+
+/* painel verde (cena informativa) */
+#panel { position: absolute; inset: 0; display: none;
+  background: radial-gradient(ellipse 90% 70% at 50% 42%, #3F8D5B 0%, #2C6B43 45%, #1E4A30 100%); }
+.bokeh { position: absolute; border-radius: 50%; filter: blur(18px); }
+.tok { width: 128px; height: 128px; border-radius: 50%; background: var(--creme); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+.tok.bonus { background: var(--laranja); }
+.pill { display: inline-block; background: var(--laranja); color: var(--creme); font-family: "Archivo Black"; font-size: 76px;
+  padding: 22px 46px 18px; border-radius: 80px; box-shadow: 0 14px 30px rgba(0,0,0,.28); white-space: nowrap; }
+.ring { position: absolute; border-radius: 50%; border: 8px solid var(--pessego); }
+
+/* calendário */
+.cal { width: 880px; border-radius: 36px; background: var(--creme); box-shadow: 0 30px 70px rgba(0,0,0,.4); overflow: visible; position: relative; }
+.cal .hd { height: 150px; border-radius: 36px 36px 0 0; background: var(--verde); display: flex; align-items: center; justify-content: center;
+  font-family: "Archivo Black"; color: var(--creme); font-size: 74px; letter-spacing: .02em; position: relative; }
+.cal .ringb { position: absolute; top: -28px; width: 26px; height: 70px; border-radius: 13px; background: #C9CDD3; box-shadow: inset -5px 0 0 #9AA0A8; }
+.cal .wd, .cal .row { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 30px; }
+.cal .wd div { text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 34px; color: var(--verde); padding: 22px 0 8px; }
+.cal .row div { text-align: center; font-family: "Montserrat"; font-weight: 700; font-size: 50px; color: #2B2A3A; height: 96px; line-height: 96px; position: relative; }
+.cal .row div.dom { color: var(--laranja); }
+.cal .row div.vazio { color: transparent; }
+.cal .ft { height: 30px; }
+.tag { background: var(--laranja); color: var(--creme); font-family: "Archivo Black"; font-size: 40px; padding: 14px 26px 10px; border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.25); white-space: nowrap; }
+.banner { background: var(--verde); color: var(--creme); font-family: "Archivo Black"; font-size: 64px; padding: 20px 40px 14px; border-radius: 22px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.3); white-space: nowrap; }
+.stamp { font-family: "Archivo Black"; font-size: 112px; line-height: .95; color: var(--laranja); text-align: center;
+  border: 12px solid var(--laranja); border-radius: 22px; padding: 26px 40px 20px; background: rgba(255,247,238,.92);
+  box-shadow: 0 16px 40px rgba(0,0,0,.35); white-space: nowrap; }
+.logo { background: #fff; border-radius: 40px; padding: 26px 44px; box-shadow: 0 14px 34px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="panel"></div>
+  <div id="snow"></div>
+  <div id="over"></div>
+  <div id="caps"></div>
+</div>
+<script src="timeline.js"></script>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = p => 1 - Math.pow(1 - clamp(p), 3);
+const ei = p => Math.pow(clamp(p), 3);
+const eio = p => { p = clamp(p); return p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2; };
+const eback = (p, s = 1.8) => { p = clamp(p); const c3 = s + 1; return 1 + c3*Math.pow(p - 1, 3) + s*Math.pow(p - 1, 2); };
+const ebounce = p => { p = clamp(p); const n = 7.5625, d = 2.75;
+  if (p < 1/d) return n*p*p; if (p < 2/d) return n*(p -= 1.5/d)*p + .75; if (p < 2.5/d) return n*(p -= 2.25/d)*p + .9375; return n*(p -= 2.625/d)*p + .984375; };
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const W = i => TL.words[i].s;
+const SC = TL.sc;
+
+function el(html, parent, cls = 'abs') { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; parent.appendChild(d); return d; }
+function set(n, { x = 0, y = 0, s = 1, sx = 1, sy = 1, r = 0, o = 1, b = 0, ax = '-50%', ay = '-50%' } = {}) {
+  if (o <= 0.002) { n.style.display = 'none'; return; }
+  n.style.display = 'block'; n.style.opacity = o.toFixed(3);
+  n.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) translate(${ax}, ${ay}) scale(${(s * sx).toFixed(4)}, ${(s * sy).toFixed(4)}) rotate(${r.toFixed(2)}deg)`;
+  n.style.filter = b > .05 ? `blur(${b.toFixed(2)}px)` : 'none';
+}
+// entra subindo com blur / sai subindo
+function io(t, tin, tout, d = .3, dy = 40, dOut = .22) {
+  const p = eo(prog(t, tin, d)), q = ei(prog(t, tout, dOut));
+  return { o: Math.min(clamp(p * 1.5), 1 - q), dy: (1 - p) * dy - q * 50, b: (1 - p) * 12 + q * 10 };
+}
+// pop com overshoot
+function pop(t, tin, tout = 1e9, d = .36) {
+  const p = prog(t, tin, d), q = ei(prog(t, tout, .22));
+  return { o: Math.min(clamp(p * 3), 1 - q), s: (.4 + .6 * eback(p, 2.2)) * (1 - .3 * q), b: (1 - eo(p * 1.4)) * 10 + q * 10 };
+}
+
+/* ---------- desenhos ---------- */
+const WHEEL = (c = '#34774C', sz = 84) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="11"/>
+  <circle cx="50" cy="50" r="11" fill="${c}"/><path d="M 12 46 Q 50 36 88 46" fill="none" stroke="${c}" stroke-width="10"/><path d="M 50 58 L 50 88" stroke="${c}" stroke-width="10"/></svg>`;
+const GIFT_ICON = (sz = 80) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><rect x="14" y="44" width="72" height="46" rx="6" fill="#FFF7EE"/>
+  <rect x="8" y="30" width="84" height="18" rx="5" fill="#FFF7EE"/><rect x="45" y="30" width="10" height="60" fill="#34774C"/>
+  <path d="M50 30 C 36 10, 18 18, 30 30 Z M50 30 C 64 10, 82 18, 70 30 Z" fill="#FFF7EE"/></svg>`;
+let GB = 0;
+function giftBox(w = 320) {
+  const id = 'gb' + (GB++);
+  // caixa verde com fita laranja; a tampa é um elemento separado (voa no "CNH")
+  return {
+    box: `<svg width="${w}" height="${w * .78}" viewBox="0 0 320 250"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#3F8D5B"/><stop offset="1" stop-color="#25603C"/></linearGradient></defs>
+      <rect x="20" y="10" width="280" height="235" rx="16" fill="url(#${id})"/><rect x="140" y="10" width="40" height="235" fill="#E2733A"/>
+      <rect x="20" y="10" width="280" height="22" fill="#000" opacity=".12"/></svg>`,
+    lid: `<svg width="${w * 1.1}" height="${w * .6}" viewBox="0 0 352 190"><rect x="6" y="90" width="340" height="80" rx="16" fill="#3F8D5B"/>
+      <rect x="156" y="90" width="40" height="80" fill="#E2733A"/>
+      <path d="M176 92 C 120 0, 50 40, 120 92 Z" fill="#E2733A"/><path d="M176 92 C 232 0, 302 40, 232 92 Z" fill="#E2733A"/>
+      <path d="M176 92 C 140 40, 100 60, 128 88" fill="none" stroke="#B9562A" stroke-width="6"/><path d="M176 92 C 212 40, 252 60, 224 88" fill="none" stroke="#B9562A" stroke-width="6"/>
+      <circle cx="176" cy="92" r="20" fill="#C95F2C"/></svg>`,
+  };
+}
+const CNH = `<svg width="400" height="260" viewBox="0 0 400 260"><rect x="4" y="4" width="392" height="252" rx="24" fill="#34774C" stroke="#FFF7EE" stroke-width="6"/>
+  <text x="34" y="64" font-family="Archivo Black" font-size="46" fill="#FFF7EE">CNH</text>
+  <rect x="34" y="92" width="200" height="16" rx="8" fill="#FFF7EE" opacity=".9"/><rect x="34" y="124" width="160" height="14" rx="7" fill="#FFF7EE" opacity=".6"/>
+  <rect x="34" y="152" width="180" height="14" rx="7" fill="#FFF7EE" opacity=".6"/><rect x="34" y="200" width="240" height="12" rx="6" fill="#FFF7EE" opacity=".4"/>
+  <rect x="270" y="40" width="96" height="124" rx="12" fill="#FFF7EE"/><circle cx="318" cy="88" r="22" fill="#34774C"/><path d="M 284 160 q 34 -50 68 0" fill="#34774C"/>
+  <circle cx="350" cy="214" r="24" fill="#E2733A"/><path d="M 338 214 l 8 8 l 15 -16" fill="none" stroke="#FFF7EE" stroke-width="6" stroke-linecap="round"/></svg>`;
+const RAYS = `<svg width="900" height="900" viewBox="-450 -450 900 900">${[...Array(16)].map((_, k) => {
+  const a = k / 16 * Math.PI * 2, b = a + .09; return `<path d="M0 0 L ${450 * Math.cos(a)} ${450 * Math.sin(a)} L ${450 * Math.cos(b)} ${450 * Math.sin(b)} Z" fill="#FFF3C8" opacity=".55"/>`; }).join('')}
+  <circle r="120" fill="#FFF3C8" opacity=".5"/></svg>`;
+const STAPLE = `<svg width="200" height="96" viewBox="0 0 200 96" style="filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))">
+  <path d="M 16 84 L 16 22 Q 16 12 26 12 L 174 12 Q 184 12 184 22 L 184 84" fill="none" stroke="#4A5058" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M 16 84 L 16 22 Q 16 12 26 12 L 174 12 Q 184 12 184 22 L 184 84" fill="none" stroke="#9AA2AC" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M 28 17 L 172 17" stroke="#F0F3F6" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+/* ---------- monta ---------- */
+let N = {};
+const items = [];   // {n, fn(t)} desenhados por tempo
+function build() {
+  const S = document.getElementById('stage');
+  const over = document.getElementById('over'), panel = document.getElementById('panel');
+
+  // neve (determinística)
+  N.flakes = [];
+  const snow = document.getElementById('snow');
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 70; k++) {
+    const d = document.createElement('div'); d.className = 'flake'; const r = 4 + rnd() * 9;
+    d.style.width = d.style.height = r + 'px'; snow.appendChild(d);
+    N.flakes.push({ n: d, x: rnd() * 1080, y: rnd() * 1920, v: 60 + rnd() * 110, a: 10 + rnd() * 30, f: .5 + rnd(), ph: rnd() * 6, o: .45 + rnd() * .5, r });
+  }
+
+  // ===== gancho: presente + CNH =====
+  const g = giftBox(330);
+  N.rays = el(RAYS, over);
+  N.gBox = el(g.box, over); N.gLid = el(g.lid, over);
+  N.cnh = el(CNH, over);
+  N.spark = [];
+  for (let k = 0; k < 14; k++) N.spark.push({ n: el(`<svg width="40" height="40" viewBox="-20 -20 40 40"><path d="M0 -18 L4 -4 L18 0 L4 4 L0 18 L-4 4 L-18 0 L-4 -4 Z" fill="${k % 3 ? '#FFF3C8' : '#F4C3A2'}"/></svg>`, over),
+    a: k / 14 * Math.PI * 2 + (k % 2) * .2, d: 180 + (k % 4) * 60 });
+
+  // ===== selo do gancho =====
+  N.badge = el(`<div style="display:flex;align-items:center;gap:22px;background:var(--verde);border-radius:70px;padding:22px 46px 18px 30px;
+      box-shadow:0 16px 34px rgba(0,0,0,.35);border:5px solid var(--creme)">${GIFT_ICON(86)}
+      <div class="blk" style="font-size:64px;color:var(--creme);line-height:.95">PROMOÇÃO<br><span style="color:var(--pessego)">DE NATAL</span></div></div>`, over);
+
+  // ===== carimbo =====
+  N.stamp = el(`<div class="stamp">NÃO É<br>SORTEIO!</div>`, over);
+
+  // ===== painel verde =====
+  // luzinhas de Natal no topo
+  const bulbs = ['#F4C3A2', '#E2733A', '#FFF7EE', '#9FD6AE'];
+  let lights = `<svg width="1080" height="200" viewBox="0 0 1080 200"><path d="M -20 40 Q 270 150 540 60 Q 810 -20 1100 90" fill="none" stroke="#173A26" stroke-width="5"/>`;
+  for (let k = 0; k < 13; k++) { const x = -10 + k * 92, tt = x / 1080;
+    const y = tt < .5 ? 40 + (1 - Math.pow(2 * tt - 1, 2)) * 70 : 60 + Math.sin((tt - .5) * Math.PI) * -20 + (tt - .5) * 60;
+    lights += `<g class="bulb" data-k="${k}"><rect x="${x - 7}" y="${y}" width="14" height="14" rx="3" fill="#173A26"/><ellipse cx="${x}" cy="${y + 34}" rx="15" ry="22" fill="${bulbs[k % 4]}"/></g>`; }
+  N.lights = el(lights + '</svg>', panel);
+  N.bulbs = [...N.lights.querySelectorAll('.bulb ellipse')];
+  N.bokeh = [];
+  [[160, 420, 220, '#9FD6AE'], [930, 520, 260, '#F4C3A2'], [220, 1500, 300, '#F4C3A2'], [900, 1380, 240, '#9FD6AE'], [560, 1760, 320, '#E2733A']].forEach(([x, y, r, c]) => {
+    const b = el('', panel, 'bokeh'); b.style.cssText += `left:${x - r / 2}px;top:${y - r / 2}px;width:${r}px;height:${r}px;background:${c};opacity:.18`; N.bokeh.push(b); });
+  // A1: dezembro
+  N.a1s = el(`<div class="sm" style="font-size:56px;color:var(--creme)">os matriculados do mês de</div>`, panel);
+  N.a1b = el(`<div class="blk" style="font-size:186px;color:var(--pessego)">DEZEMBRO</div>`, panel);
+  // A2: 5 + 1
+  N.a2s = el(`<div class="sm" style="font-size:54px;color:var(--creme)">se optarem pelo</div>`, panel);
+  N.a2b = el(`<div class="blk" style="font-size:112px;color:var(--creme)"><span class="w" id="p5a" style="margin-right:.25em">PACOTE DE</span><span class="w" id="p5n" style="color:var(--pessego);margin-right:.25em">5</span><span class="w" id="p5c">AULAS</span></div>`, panel);
+  N.p5 = ['#p5a', '#p5n', '#p5c'].map(q => N.a2b.querySelector(q));
+  N.tok5 = []; for (let k = 0; k < 5; k++) N.tok5.push(el(`<div class="tok">${WHEEL()}</div>`, panel));
+  N.bon1 = el(`<div class="tok bonus">${GIFT_ICON()}</div>`, panel);
+  N.ring1 = [el('', panel, 'ring'), el('', panel, 'ring')];
+  N.a2m = el(`<div class="sm" style="font-size:52px;color:var(--creme)">a autoescola te dá</div>`, panel);
+  N.pill1 = el(`<div class="pill">+1 AULA GRÁTIS</div>`, panel);
+  // A3: 10 + 3
+  N.a3s = el(`<div class="sm" style="font-size:54px;color:var(--creme)">e se optar pelo</div>`, panel);
+  N.a3b = el(`<div class="blk" style="font-size:106px;color:var(--creme)"><span class="w" id="q5a" style="margin-right:.25em">PACOTE DE</span><span class="w" id="q5n" style="color:var(--pessego);margin-right:.25em">10</span><span class="w" id="q5c">AULAS</span></div>`, panel);
+  N.p10 = ['#q5a', '#q5n', '#q5c'].map(q => N.a3b.querySelector(q));
+  N.tok10 = []; for (let k = 0; k < 10; k++) N.tok10.push(el(`<div class="tok" style="width:112px;height:112px">${WHEEL('#34774C', 72)}</div>`, panel));
+  N.a3m = el(`<div class="sm" style="font-size:52px;color:var(--creme)">a autoescola te dá mais</div>`, panel);
+  N.bon3 = []; for (let k = 0; k < 3; k++) N.bon3.push(el(`<div class="tok bonus" style="width:120px;height:120px">${GIFT_ICON(74)}</div>`, panel));
+  N.ring3 = [0, 1, 2].map(() => el('', panel, 'ring'));
+  N.pill3 = el(`<div class="pill">+3 AULAS GRÁTIS</div>`, panel);
+
+  // ===== calendário (dezembro/2026 começa numa terça) =====
+  const wd = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+  let cells = [], day = 1;
+  for (let r = 0; r < 5; r++) { const row = [];
+    for (let c = 0; c < 7; c++) { const idx = r * 7 + c; const d = idx - 2 + 1;
+      row.push(d >= 1 && d <= 31 ? `<div class="${c === 0 ? 'dom' : ''}" data-d="${d}">${d}</div>` : `<div class="vazio">0</div>`); }
+    cells.push(`<div class="row">${row.join('')}</div>`); }
+  N.cal = el(`<div class="cal"><div class="ringb" style="left:170px"></div><div class="ringb" style="left:684px"></div>
+      <div class="hd">DEZEMBRO 2026</div><div class="wd">${wd.map(x => `<div>${x}</div>`).join('')}</div>${cells.join('')}<div class="ft"></div>
+      <svg id="c15" style="position:absolute;overflow:visible" width="10" height="10"><path d="" fill="none" stroke="#E2733A" stroke-width="9" stroke-linecap="round"/></svg>
+      <svg id="c7" style="position:absolute;overflow:visible" width="10" height="10"><path d="" fill="none" stroke="#34774C" stroke-width="10" stroke-linecap="round"/></svg>
+    </div>`, over);
+  N.calGift = el(`<div class="tag" style="font-size:44px;background:var(--verde);display:flex;align-items:center;gap:14px">${GIFT_ICON(56)}1 AULA DE BRINDE</div>`, N.cal.firstChild, 'abs');
+  N.staple = el(STAPLE, N.cal.firstChild, 'abs');
+  N.banner = el(`<div class="banner">MARCAÇÃO ATÉ 07/12</div>`, N.cal.firstChild, 'abs');
+
+  // ===== final =====
+  N.logo = el(`<div class="logo"><img src="assets/logo_lara.png" style="height:150px;display:block"></div>`, over);
+  const g2 = giftBox(380); N.g2Box = el(g2.box, over); N.g2Lid = el(g2.lid, over);
+  N.conf = [];
+  const cc = ['#34774C', '#E2733A', '#F4C3A2', '#FFF7EE', '#9FD6AE', '#30318A'];
+  for (let k = 0; k < 46; k++) N.conf.push({ n: el(`<div style="width:${14 + (k % 3) * 6}px;height:${8 + (k % 2) * 8}px;background:${cc[k % 6]};border-radius:3px"></div>`, over),
+    vx: (rnd() - .5) * 1500, vy: -900 - rnd() * 900, rot: rnd() * 720, sp: (rnd() - .5) * 1400 });
+}
+
+/* ---------- legenda ---------- */
+const capIts = [];
+function buildCaptions() {
+  const caps = document.getElementById('caps');
+  TL.phrases.forEach(p => {
+    if (p.hidden) return;
+    const d = document.createElement('div'); d.className = 'phrase';
+    const l1 = document.createElement('div'); l1.className = 'l1';
+    const l2 = document.createElement('div'); l2.className = 'l2';
+    const ws = [];
+    p.words.forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w.t; (w.hl ? l2 : l1).appendChild(s); ws.push({ n: s, t: w.s, hl: w.hl }); });
+    if (l1.childNodes.length) d.appendChild(l1);
+    if (l2.childNodes.length) d.appendChild(l2);
+    caps.appendChild(d);
+    if (l2.childNodes.length && l2.scrollWidth > 940) l2.style.fontSize = (104 * 940 / l2.scrollWidth) + 'px';
+    const Y = p.pos === 'alto' ? 720 : p.pos === 'gancho' ? 880 : 1120;
+    const l1h = l1.childNodes.length ? l1.offsetHeight : 0;
+    d.style.top = (Y - (l1h ? l1h / 2 : 0)) + 'px';
+    capIts.push({ d, p, ws });
+  });
+}
+function renderCaptions(t) {
+  capIts.forEach(({ d, p, ws }) => {
+    if (t < p.start - .01 || t > p.end + .3) { d.style.display = 'none'; return; }
+    d.style.display = 'block';
+    const q = clamp((t - p.end) / .2);
+    d.style.opacity = (1 - eo(q)).toFixed(3); d.style.transform = `translateY(${(-ei(q) * 18).toFixed(1)}px)`;
+    ws.forEach(w => {
+      const pr = prog(t, w.t - .05, w.hl ? .3 : .26);
+      if (pr <= 0) { w.n.style.visibility = 'hidden'; return; }
+      w.n.style.visibility = 'visible';
+      const s = w.hl ? .5 + .5 * eback(pr, 2.4) : 1;
+      w.n.style.transform = `translateY(${((1 - eo(pr)) * (w.hl ? 0 : 26)).toFixed(1)}px) scale(${s.toFixed(3)})`;
+      w.n.style.opacity = clamp(pr * 2).toFixed(3);
+      w.n.style.filter = pr < 1 ? `blur(${((1 - eo(pr)) * 10).toFixed(1)}px)` : 'none';
+    });
+  });
+}
+
+/* ---------- render ---------- */
+function render(f) {
+  const t = f / TL.fps;
+  // neve: leve sobre o vídeo, mais forte no painel
+  const inPanel = t > SC.irisIn[0] && t < SC.irisOut[1];
+  N.flakes.forEach((F, k) => {
+    const y = ((F.y + F.v * t) % 2000) - 40, x = F.x + Math.sin(t * F.f + F.ph) * F.a;
+    const show = inPanel || k % 2 === 0;
+    set(F.n, { x, y, o: show ? F.o * (inPanel ? 1 : .75) : 0, ax: '0px', ay: '0px' });
+  });
+
+  // ===== gancho =====
+  const gd = prog(t, SC.giftDrop, .55), gOut = ei(prog(t, TL.clips[1] - .08, .3));
+  const shake = t > W(9) && t < SC.cnh ? Math.sin(t * 46) * 4 * clamp((t - W(9)) / 1.2) : 0;
+  const bx = 540, by = 1600;
+  const land = gd < 1 ? (1 - ebounce(gd)) : 0;
+  const squash = gd > .35 && gd < .62 ? Math.sin((gd - .35) / .27 * Math.PI) * .12 : 0;
+  set(N.gBox, { x: bx + shake, y: by - land * 1500 + gOut * 600, sx: 1 + squash, sy: 1 - squash, o: gd > 0 ? 1 - clamp(gOut * 2) : 0, r: shake * .6 });
+  const lidT = prog(t, SC.cnh - .04, .5);
+  set(N.gLid, { x: bx + shake - lidT * 360, y: by - 150 - land * 1500 - lidT * 620 + lidT * lidT * 500 + gOut * 600, r: -lidT * 75 + shake,
+                sx: 1 + squash * .6, sy: 1 - squash * .6, o: gd > 0 ? (1 - clamp(lidT * 1.4 - .4)) * (1 - clamp(gOut * 2)) : 0 });
+  const cp = prog(t, SC.cnh, .5);
+  set(N.rays, { x: 540, y: 1290, s: (.3 + .9 * eo(cp)) * (1 - gOut), r: t * 25, o: cp > 0 ? .9 * (1 - gOut) : 0 });
+  set(N.cnh, { x: 540, y: 1520 - eback(cp, 1.4) * 250 + gOut * 600, s: (.3 + .85 * eback(cp, 1.6)) * (1 - .3 * gOut), r: (1 - eo(cp)) * -25 + Math.sin(t * 3) * 2,
+               o: cp > 0 ? clamp(cp * 4) * (1 - clamp(gOut * 2)) : 0 });
+  N.spark.forEach(S => { const p = prog(t, SC.cnh + .05, .7);
+    set(S.n, { x: 540 + Math.cos(S.a) * S.d * eo(p), y: 1270 + Math.sin(S.a) * S.d * eo(p), s: (1 - p) * 1.3, r: p * 180, o: p > 0 && p < 1 ? 1 - p : 0 }); });
+
+  // ===== selo do gancho (entra no 1º quadro, balança, sai no corte) =====
+  const bp = prog(t, SC.badge, .45), bo = ei(prog(t, TL.clips[1] - .12, .25));
+  set(N.badge, { x: 540, y: 300 - bo * 260, s: (.3 + .7 * eback(bp, 2.4)) * (1 + .03 * Math.sin(t * 5)), r: Math.sin(t * 2.2) * 2.5,
+                 o: clamp(bp * 3) * (1 - bo), b: (1 - eo(bp * 1.3)) * 10 + bo * 8 });
+
+  // ===== carimbo =====
+  const st = prog(t, SC.stamp, .2), stOut = prog(t, SC.irisIn[1], .2);
+  set(N.stamp, { x: 540, y: 1060, s: 1 + 1.2 * (1 - eo(st)), r: -8, o: st > 0 ? clamp(st * 4) * (1 - stOut) : 0, b: (1 - eo(st)) * 8 });
+
+  // ===== painel verde (abre/fecha em círculo) =====
+  const P = document.getElementById('panel');
+  const ri = eio(prog(t, SC.irisIn[0], SC.irisIn[1] - SC.irisIn[0])), ro = eio(prog(t, SC.irisOut[0], SC.irisOut[1] - SC.irisOut[0]));
+  const R = 1250 * ri * (1 - ro);
+  if (R < 1) P.style.display = 'none';
+  else {
+    P.style.display = 'block'; P.style.clipPath = `circle(${R.toFixed(1)}px at 540px 1060px)`;
+    N.bulbs.forEach((b, k) => b.style.opacity = (Math.floor(t * 3 + k) % 2 ? 1 : .55));
+    N.bokeh.forEach((b, k) => b.style.transform = `translate(${(Math.sin(t * .6 + k) * 30).toFixed(1)}px, ${(Math.cos(t * .5 + k) * 25).toFixed(1)}px)`);
+    const a2out = TL.clips[2] + .08;
+    // A1
+    let s = io(t, W(19), W(25) - .05); set(N.a1s, { x: 540, y: 780 + s.dy, o: s.o, b: s.b });
+    let pp = pop(t, W(24) - .03, W(25) - .05); set(N.a1b, { x: 540, y: 935, s: pp.s, o: pp.o, b: pp.b });
+    // A2
+    s = io(t, W(25), a2out); set(N.a2s, { x: 540, y: 560 + s.dy, o: s.o, b: s.b });
+    const a2bo = io(t, W(28) - .05, a2out); set(N.a2b, { x: 540, y: 690 + a2bo.dy, o: a2bo.o, b: a2bo.b });
+    [W(28), W(30), W(31)].forEach((tw, k) => { const pr = prog(t, tw - .05, .25); N.p5[k].style.opacity = clamp(pr * 2); N.p5[k].style.transform = `translateY(${((1 - eo(pr)) * 30).toFixed(1)}px) scale(${k === 1 ? (.6 + .4 * eback(pr, 2.5)).toFixed(3) : 1})`; });
+    const bonusIn = prog(t, W(36) + .02, .45);
+    const shift = -78 * eio(bonusIn);   // a fileira abre espaço pro 6º
+    N.tok5.forEach((n, k) => { const p2 = pop(t, W(30) + k * .1, a2out); set(n, { x: 540 + (k - 2) * 156 + shift, y: 900, s: p2.s, o: p2.o, b: p2.b }); });
+    const pb = pop(t, W(36) + .05, a2out, .45);
+    set(N.bon1, { x: 540 + 3 * 156 + shift, y: 900, s: pb.s * (1 + .06 * Math.sin(t * 8) * clamp(t - W(36) - .5)), o: pb.o, b: pb.b, r: (1 - eo(prog(t, W(36), .45))) * 40 });
+    N.ring1.forEach((rg, k) => { const p3 = prog(t, W(36) + .1 + k * .14, .6); const sz = 130 + 260 * eo(p3);
+      rg.style.width = rg.style.height = sz + 'px'; set(rg, { x: 540 + 3 * 156 + shift, y: 900, o: p3 > 0 && p3 < 1 ? (1 - p3) * .9 : 0 }); });
+    s = io(t, W(32) - .05, a2out); set(N.a2m, { x: 540, y: 1075 + s.dy, o: s.o, b: s.b });
+    pp = pop(t, W(37) + .05, a2out, .4); set(N.pill1, { x: 540, y: 1230, s: pp.s, o: pp.o, b: pp.b, r: -2 });
+    // A3
+    const a3out = SC.irisOut[0] + .3;
+    s = io(t, W(39) - .05, a3out); set(N.a3s, { x: 540, y: 560 + s.dy, o: s.o, b: s.b });
+    const a3bo = io(t, W(43) - .05, a3out); set(N.a3b, { x: 540, y: 690 + a3bo.dy, o: a3bo.o, b: a3bo.b });
+    [W(43), W(45), W(46)].forEach((tw, k) => { const pr = prog(t, tw - .05, .25); N.p10[k].style.opacity = clamp(pr * 2); N.p10[k].style.transform = `translateY(${((1 - eo(pr)) * 30).toFixed(1)}px) scale(${k === 1 ? (.6 + .4 * eback(pr, 2.5)).toFixed(3) : 1})`; });
+    N.tok10.forEach((n, k) => { const p2 = pop(t, W(45) + k * .06, a3out, .3); const r = Math.floor(k / 5), c = k % 5;
+      set(n, { x: 540 + (c - 2) * 140, y: 870 + r * 132, s: p2.s, o: p2.o, b: p2.b }); });
+    s = io(t, W(47) - .05, a3out); set(N.a3m, { x: 540, y: 1150 + s.dy, o: s.o, b: s.b });
+    N.bon3.forEach((n, k) => { const p2 = pop(t, W(51) + .08 + k * .1, a3out, .42);
+      set(n, { x: 540 + (k - 1) * 150, y: 1290, s: p2.s * (1 + .05 * Math.sin(t * 8 + k) * clamp(t - W(52))), o: p2.o, b: p2.b, r: (1 - eo(prog(t, W(51) + k * .1, .42))) * 40 }); });
+    N.ring3.forEach((rg, k) => { const p3 = prog(t, W(51) + .14 + k * .1, .6); const sz = 120 + 240 * eo(p3);
+      rg.style.width = rg.style.height = sz + 'px'; set(rg, { x: 540 + (k - 1) * 150, y: 1290, o: p3 > 0 && p3 < 1 ? (1 - p3) * .9 : 0 }); });
+    pp = pop(t, W(52) - .02, a3out + 1, .4); set(N.pill3, { x: 540, y: 1450, s: pp.s, o: pp.o, b: pp.b, r: -2 });
+  }
+
+  // ===== calendário =====
+  const ci = prog(t, SC.calIn, .55), co = ei(prog(t, SC.calOut, .32));
+  const gr = prog(t, SC.grampo - .03, .16);
+  const calShake = t > SC.grampo && t < SC.grampo + .3 ? Math.sin((t - SC.grampo) * 90) * 10 * (1 - (t - SC.grampo) / .3) : 0;
+  set(N.cal, { x: 540 + calShake, y: 1330 + (1 - eback(ci, 1.3)) * 900 + co * 900, r: -2 - 8 * (1 - eo(ci)) + co * 12, o: ci > 0 ? 1 - clamp(co * 1.5) : 0 });
+  if (ci > 0) {
+    const cell = d => N.cal.querySelector(`[data-d="${d}"]`);
+    const pos = d => { const c = cell(d); return { x: c.offsetLeft + c.offsetWidth / 2, y: c.offsetTop + c.offsetHeight / 2 }; };
+    const ring = (svg, d, p, rx, ry, rot) => {
+      const { x, y } = pos(d); const path = svg.querySelector('path');
+      let dd = ''; const n = 40, turns = 1.12;
+      for (let k = 0; k <= n * p; k++) { const a = -Math.PI / 2 + rot + k / n * Math.PI * 2 * turns; const wob = 1 + .04 * Math.sin(k * .9);
+        dd += (k ? 'L' : 'M') + (x + Math.cos(a) * rx * wob).toFixed(1) + ' ' + (y + Math.sin(a) * ry * wob).toFixed(1) + ' '; }
+      path.setAttribute('d', dd); svg.style.left = '0px'; svg.style.top = '0px';
+    };
+    const p15 = eo(prog(t, SC.circ15 - .05, .4));
+    ring(N.cal.querySelector('#c15'), 15, p15, 62, 52, .3);
+    N.cal.querySelector('#c15').style.opacity = t > SC.circ7 ? .55 : 1;
+    const p7 = eo(prog(t, SC.circ7 - .05, .45));
+    ring(N.cal.querySelector('#c7'), 7, p7, 64, 54, -.2);
+    const q15 = pos(15), q7 = pos(7);
+    const disc = (d, p, cor) => { const c = cell(d); const r = (40 * eback(p, 2.2)).toFixed(1);
+      c.style.background = p > 0 ? `radial-gradient(circle at 50% 50%, ${cor} 0 ${r}px, transparent ${(+r + 1).toFixed(1)}px)` : 'none';
+      c.style.color = p > .3 ? '#FFF7EE' : ''; };
+    disc(15, prog(t, SC.circ15 + .05, .3), '#E2733A');
+    disc(7, prog(t, SC.grampo - .02, .25), '#34774C');
+    let pp = pop(t, SC.brinde - .03, 1e9, .42);
+    set(N.calGift, { x: 640, y: q15.y + 128, s: pp.s, o: pp.o, r: 3 + Math.sin(t * 2.4) * 2 });
+    set(N.staple, { x: q7.x, y: q7.y - 6, s: 1.05 + 1.1 * (1 - eo(gr)), r: -14, o: gr > 0 ? clamp(gr * 4) : 0 });
+    pp = pop(t, SC.grampo + .12, 1e9, .42);
+    set(N.banner, { x: 440, y: N.cal.offsetHeight + 30, s: pp.s, o: pp.o, r: -2 });
+  }
+
+  // ===== final: logo + presente com confete =====
+  let pl = pop(t, SC.logo - .03, 1e9, .45); set(N.logo, { x: 540, y: 330, s: pl.s, o: pl.o });
+  const g2 = prog(t, SC.giftEnd, .5);
+  const land2 = g2 < 1 ? 1 - ebounce(g2) : 0;
+  const lid2 = prog(t, SC.confete - .02, .5);
+  set(N.g2Box, { x: 540, y: 1610 - land2 * 1400, o: g2 > 0 ? 1 : 0 });
+  set(N.g2Lid, { x: 540 + lid2 * 300, y: 1435 - land2 * 1400 - lid2 * 520 + lid2 * lid2 * 420, r: lid2 * 70, o: g2 > 0 ? 1 - clamp(lid2 * 1.4 - .4) : 0 });
+  N.conf.forEach(C => { const dt = t - SC.confete; if (dt < 0 || dt > 1.6) { set(C.n, { o: 0 }); return; }
+    set(C.n, { x: 540 + C.vx * dt, y: 1520 + C.vy * dt + 1500 * dt * dt, r: C.rot + C.sp * dt, o: 1 - clamp((dt - 1.1) / .5) }); });
+
+  renderCaptions(t);
+}
+window.__ready = (async () => {
+  await document.fonts.load('600 50px Montserrat'); await document.fonts.load('800 50px Montserrat');
+  await document.fonts.load('50px "Archivo Black"'); await document.fonts.load('50px Kaushan');
+  await document.fonts.ready;
+  build(); buildCaptions();
+  // títulos grandes cabem em 960 px
+  const Pn = document.getElementById('panel'); Pn.style.display = 'block';   // mede com o painel visível
+  [N.a1b, N.a2b, N.a3b].forEach(n => { n.style.display = 'block'; const b = n.firstChild; const w = b.scrollWidth, fs = parseFloat(b.style.fontSize);
+    if (w > 940) b.style.fontSize = (fs * 940 / w).toFixed(1) + 'px'; });
+  Pn.style.display = 'none';
+  await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; })));
+  return true;
+})();
+</script>
+</body>
+</html>
