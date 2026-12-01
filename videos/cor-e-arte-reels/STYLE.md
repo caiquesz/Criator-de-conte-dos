@@ -1,71 +1,69 @@
 # Estilo de edição — Cor e Arte Artesanato (Reels)
 
-Medido quadro a quadro (30 fps) e no áudio separado (demucs) das duas referências enviadas em dezembro:
-**ref A** (INID, "se eu estivesse montando a sala de jantar") e **ref B** (loja de decoração, "30% / 50%").
-A ref B é a base da edição; a ref A entra no gancho e nos títulos pequenos em serifada.
-O vídeo chega já cortado: nada aqui altera tempo, só adiciona camadas por cima.
+**Referência que se segue à risca: INID, "Se eu estivesse montando a sala de jantar"** (escolha do cliente
+em dezembro, depois de recusar a edição no estilo da loja de decoração com números gigantes).
+Medido quadro a quadro (30 fps) e no áudio separado (demucs). O vídeo chega já cortado: nada aqui altera
+tempo, só adiciona camadas por cima.
 
-Pedidos do cliente que valem sempre, acima das referências:
+Pedidos do cliente que valem sempre, acima da referência:
 
-- legenda **sempre branca** e **sem sombra nenhuma**, em Poppins, letras bem juntas;
-- **nunca texto no rosto** da Luana; título que cruza o corpo dela fica **atrás** dela (recorte);
+- legenda **sempre branca**, **sem sombra nenhuma**, em **Poppins** com letras bem juntas (a INID usa
+  Montserrat espaçada; o cliente prefere Poppins);
+- legenda **baixa**, longe do rosto;
+- **nunca texto no rosto** da Luana; título que cruza o corpo dela fica **atrás** dela (é o que a INID faz);
 - **nunca escurecer** a imagem;
-- datas **por extenso** ("dia 7 de dezembro"), nunca "7/12";
-- **sem logo**, **sem cards de B-roll**;
+- datas **por extenso** ("Dia 7 de dezembro"), nunca "7/12";
+- **sem logo**, **sem cards de B-roll**, **sem números gigantes**;
 - a fala que vira título não se repete na legenda.
 
-## Legenda (ref B) — `captions.mode: "type"`
+## Legenda
 
-| | Valor | Ref B |
+| | Valor | INID |
 | --- | --- | --- |
-| Bloco | 1–3 palavras, até 18 letras, nunca terminando em palavra fraca (de, a, para…) | "eu tenho", "um segredo", "da quantidade", "de" |
-| Entrada | **letra a letra**, no ritmo da fala: as letras de cada palavra entram ao longo do tempo em que ela é dita | "um s…", "um segred", "um segredo" |
-| Saída | corte seco quando o próximo bloco começa | — |
-| Palavra que vende | grande (80 px, Poppins Bold) com as 1–3 palavras antes dela pequenas em cima, alinhadas à esquerda dela (38 px) | "mais / **perto**", "a maior / **condição**", "eu tenho / **certeza**" |
-| Palavra comum | 48 px, Poppins Bold, letras −0,045 em | — |
-| Posição | centralizada, linha de baixo em y ≈ 1470 (76% da altura), na cintura; desce se o queixo chegar perto | 74–76% em todos os planos |
-| Cor | branca, sem sombra e sem caixa | igual |
+| Bloco | frase curta, 2–4 palavras, até 26 letras, com vírgula e ponto | "Esses são os", "A primeira peça", "é um móvel multifuncional," |
+| Entrada | **fade de 0,1 s** (3 quadros) | igual |
+| Saída | corte seco quando entra a próxima | igual |
+| Fonte | Poppins Bold 48 px, letras −0,045 em (INID: Montserrat SemiBold ~42 px, espaçada) | pedido do cliente |
+| Posição | centralizada, y ≈ 1450 (INID: 62% da altura, no colo); nunca a menos de 100 px do queixo | pedido "abaixar mais" |
+| Cor | branca, sem sombra, sem caixa | igual |
 
-As palavras-chave são marcadas no plano (`captions.keys`): produto, benefício, lugar, chamada
-("ao vivo", "oportunidade", "Resende Costa", "tapetes", "live shop"). Uma a cada 3–4 blocos; listas
-("tapetes, cama posta, mesa posta, almofadas") podem ter várias seguidas, como "condição / exclusiva" na ref B.
+Bold em vez de SemiBold por causa da blusa listrada da Luana: em SemiBold a legenda some nas listras.
 
-Na blusa listrada a legenda fica menos nítida que na ref B (que tem roupa preta): por isso Bold em vez de
-SemiBold e as palavras pequenas um pouco maiores (38 px em vez de 30 px). Sem sombra, a pedido do cliente.
+## Gancho (0 a ~3,4 s)
 
-## Destaques (poucos: 2 a 4 por vídeo)
+- Serifada (Playfair Display), alinhada à esquerda, a partir de x ≈ 70.
+  - Linha 1, reta, ~100 px: a frase principal ("Se eu estivesse" → "Dia 7 de dezembro").
+  - Linha 2, itálica, ~84 px, encostada na de cima ("Montando a sala" → "Cor e Arte").
+- **Letra a letra no ritmo da fala**: cada palavra é escrita enquanto é dita, e cada letra entra desfocada → nítida
+  em 0,14 s (`enter: "type-sync"`).
+- A linha 1 fica **na altura do topo da cabeça e passa por trás dela** (a pessoa recortada fica na frente).
+- Uma palavra solta, reta e pequena (~60 px), ao lado do rosto, entra seca com um **clique**
+  ("Hoje" → "ao vivo").
+- Tudo some junto, em corte seco, quando a legenda começa.
+- No fechamento, o mesmo desenho volta com a data e a hora ("Dia 7 de dezembro" / "às 18h").
 
-- **Número gigante** (ref B, "30%"/"50%"): Poppins ExtraBold 390–560 px, letras −0,075 em, branco que se
-  apaga para baixo (100% no topo → 20% na base). Cada caractere entra separado, 0,09 s depois do anterior,
-  subindo desfocado → nítido em 0,3 s (`enter: "chars"`). Estilo `num`.
-- **Serifada itálica** (ref B, "hoje / 15:00h" e "3 / itens"; ref A, "Se eu estivesse"): Playfair Display
-  Italic 100–150 px, algarismos alinhados, entra com desfoque quando a palavra é dita (`enter: "blur"`).
-- **Palavra pequena em sans** em cima do número ("dia" / **7**), como o "a maior" em cima de "condição".
-- Ficam numa área livre do plano (acima da cabeça ou ao lado), nunca no rosto;
-  `python tools/headroom.py edits/<video>.json --fix` mede a folga. Se cruzar o corpo, fica atrás dela.
-- Enquanto um destaque está na tela, não há legenda (ref B: durante o "30%" não tem legenda).
-- Saída: desfoque + fade em 0,16 s.
+## Tópicos
 
-## Cortes e zoom (ref B)
+"1. Buffet", "3. Mesa", "3. Cristaleira": Playfair Display Italic ~96 px, à esquerda, aparecem **secos**
+com um **clique** quando a palavra é dita e trocam secos pelo próximo. A legenda continua embaixo, sem a
+palavra do tópico. Aqui: "1. Tapetes", "2. Cama posta", "3. Mesa posta", "4. Almofadas".
+**Sem os cards de B-roll** que a INID põe embaixo (pedido do cliente).
 
-- **Todos os cortes secos.** Sem flash, chicote, luz ou zoom de transição: a ref B não tem nenhum.
-  (`transitions` fica vazio; os tipos antigos continuam no gerador para os vídeos já entregues.)
-- O ritmo vem de **saltos de zoom** dentro do mesmo plano: 1,0 → 1,12–1,18 seco (sem animação), voltando a 1,0
-  seco no próximo corte ou antes das transições de celular que já vêm no vídeo. Um a cada 6–10 s.
-- Se o vídeo já chega com transições prontas (animação de celular), elas ficam livres: nada nosso por cima.
+## Cortes e transição
 
-## Som (ref B)
+- Uma única transição: **estouro de luz dourada** (~0,4 s, pico de ~5 quadros) no primeiro corte de plano,
+  com um clique. Aqui, na entrada do B-roll (17,6 s). Os demais cortes ficam secos.
+- Sem zoom, chicote, flash ou whoosh: a INID não tem.
+- Se o vídeo já chega com transições prontas (animação de celular), elas ficam livres.
 
-- A ref B tem só **3 efeitos em 30 s**, todos batidas curtas no salto de zoom; a legenda escrita não faz som.
-  Aqui: **whoosh** (volume 0,45) em cada salto de zoom e **clique** na entrada de cada palavra dos destaques,
-  que são os efeitos de que o cliente gosta.
-- A ref B tem música de fundo baixinha (13 dB abaixo da voz). Não colocamos música: no Instagram ela é
-  escolhida no app, na hora de postar.
-- O pico de cada efeito cai 1 frame depois da imagem. Mix final em −14 LUFS, pico −1 dBTP (`tools/finish.sh`).
+## Som
+
+- A INID tem só **cliques secos**: um em cada tópico, um na palavra solta do gancho e um no estouro de luz.
+  A escrita letra a letra não faz som.
+- Música de fundo baixinha (16 dB abaixo da voz) na INID: não colocamos; no Instagram ela é escolhida no app.
+- O pico de cada efeito cai 1 frame depois da imagem. Mix final em −14 LUFS, pico −1 dBFS (`tools/finish.sh`).
 
 ## Medida certa
 
-- Gancho no primeiro segundo (data, número ou promessa).
-- 2 a 4 destaques no vídeo inteiro, nos números e na chamada final; o resto do peso fica nas palavras-chave
-  da legenda.
+- Gancho no primeiro segundo; tópicos quando a fala enumera; data e hora no fechamento. Mais nada.
 - Sem logo.

@@ -13,70 +13,21 @@
     "w135": "Cor e Arte."
   },
   "captions": {
-    "mode": "type",
+    "y": 1450,
     "size": 48,
-    "keySize": 80,
-    "leadSize": 38,
-    "bottom": 1470,
-    "maxBottom": 1540,
-    "maxWords": 3,
-    "maxChars": 18,
-    "target": 2,
-    "pause": 0.25,
-    "keys": [
-      {
-        "k": "w8-w9",
-        "lead": 1
-      },
-      {
-        "k": "w15",
-        "lead": 2
-      },
-      {
-        "k": "w36-w37",
-        "lead": 2
-      },
-      {
-        "k": "w44-w45",
-        "lead": 3
-      },
-      {
-        "k": "w56",
-        "lead": 1
-      },
-      "w57-w58",
-      "w59-w60",
-      "w61",
-      {
-        "k": "w72-w74",
-        "lead": 2
-      },
-      {
-        "k": "w78-w80",
-        "lead": 1
-      },
-      {
-        "k": "w99",
-        "lead": 2
-      },
-      {
-        "k": "w117",
-        "lead": 2
-      },
-      {
-        "k": "w132-w133",
-        "lead": 3
-      }
-    ],
-    "weakCost": 4,
-    "weight": 700,
-    "keyWeight": 700,
-    "leadWeight": 600
+    "maxWords": 4,
+    "maxChars": 26,
+    "faceGap": 100,
+    "maxY": 1500,
+    "fadeIn": 0.1,
+    "weight": 700
   },
   "breakBefore": [
     "w21",
     "w41",
     "w51",
+    "w72",
+    "w83",
     "w95",
     "w118"
   ],
@@ -115,46 +66,178 @@
   },
   "titles": [
     {
-      "id": "hook",
+      "id": "gancho",
       "from": "w0",
-      "to": "w3",
-      "enter": "blur",
-      "y": 250,
-      "padX": 90,
+      "to": "w9",
+      "enter": "type-sync",
+      "y": 850,
+      "padX": 70,
       "align": "flex-start",
-      "end": 1.75,
-      "exit": "blur",
+      "end": 3.45,
+      "exit": "cut",
+      "sfx": "none",
       "lines": [
         {
           "tokens": [
             {
               "w": "w0",
-              "t": "dia",
-              "s": "sans-sm",
-              "size": 64
-            }
-          ]
-        },
-        {
-          "gap": 8,
-          "tokens": [
+              "t": "Dia",
+              "s": "serif-up",
+              "size": 100
+            },
             {
               "w": "w1",
               "t": "7",
-              "s": "num",
-              "size": 560,
-              "enter": "chars"
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w2",
+              "t": "de",
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w3",
+              "t": "dezembro",
+              "s": "serif-up",
+              "size": 100
             }
           ]
         },
         {
-          "gap": -150,
+          "gap": -4,
           "tokens": [
             {
-              "w": "w2",
-              "t": "de dezembro",
+              "w": "w7",
+              "t": "Cor e Arte",
               "s": "serif",
-              "size": 130
+              "size": 84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ao-vivo",
+      "from": "w8",
+      "to": "w9",
+      "enter": "cut",
+      "y": 1050,
+      "padX": 80,
+      "align": "flex-start",
+      "end": 3.45,
+      "exit": "cut",
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w8",
+              "t": "ao vivo",
+              "s": "serif-up",
+              "size": 62,
+              "dx": 710
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topico-1",
+      "from": "w56",
+      "to": "w56",
+      "captions": "after-speech",
+      "enter": "cut",
+      "exit": "cut",
+      "y": 960,
+      "padX": 90,
+      "align": "flex-start",
+      "end": 20.5,
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w56",
+              "t": "1. Tapetes",
+              "s": "serif",
+              "size": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topico-2",
+      "from": "w57",
+      "to": "w58",
+      "captions": "after-speech",
+      "enter": "cut",
+      "exit": "cut",
+      "y": 960,
+      "padX": 90,
+      "align": "flex-start",
+      "end": 21.48,
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w57",
+              "t": "2. Cama posta",
+              "s": "serif",
+              "size": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topico-3",
+      "from": "w59",
+      "to": "w60",
+      "captions": "after-speech",
+      "enter": "cut",
+      "exit": "cut",
+      "y": 960,
+      "padX": 90,
+      "align": "flex-start",
+      "end": 22.52,
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w59",
+              "t": "3. Mesa posta",
+              "s": "serif",
+              "size": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topico-4",
+      "from": "w61",
+      "to": "w61",
+      "captions": "after-speech",
+      "enter": "cut",
+      "exit": "cut",
+      "y": 960,
+      "padX": 90,
+      "align": "flex-start",
+      "end": 24.267,
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w61",
+              "t": "4. Almofadas",
+              "s": "serif",
+              "size": 96
             }
           ]
         }
@@ -163,103 +246,76 @@
     {
       "id": "data",
       "from": "w122",
-      "to": "w128",
-      "enter": "blur",
-      "y": 165,
+      "to": "w125",
+      "enter": "type-sync",
+      "y": 520,
+      "padX": 70,
+      "align": "flex-start",
       "end": 49.96,
-      "exit": "blur",
+      "exit": "cut",
+      "sfx": "none",
       "lines": [
         {
           "tokens": [
             {
               "w": "w122",
-              "t": "dia 7",
-              "s": "serif",
+              "t": "Dia",
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w123",
+              "t": "7",
+              "s": "serif-up",
               "size": 100
             },
             {
               "w": "w124",
-              "t": "de dezembro",
-              "s": "serif",
+              "t": "de",
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w125",
+              "t": "dezembro",
+              "s": "serif-up",
               "size": 100
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "hora",
+      "from": "w126",
+      "to": "w128",
+      "enter": "cut",
+      "y": 628,
+      "padX": 70,
+      "align": "flex-start",
+      "end": 49.96,
+      "exit": "cut",
+      "sfx": "first",
+      "lines": [
         {
-          "gap": 40,
           "tokens": [
             {
-              "w": "w127",
-              "t": "18h",
-              "s": "num",
-              "size": 390,
-              "enter": "chars"
+              "w": "w126",
+              "t": "às 18h",
+              "s": "serif",
+              "size": 84
             }
           ]
         }
       ]
     }
   ],
-  "zooms": [
-    {
-      "t": 2.84,
-      "scale": 1.12,
-      "sfx": "whoosh"
-    },
-    {
-      "t": 6.6,
-      "scale": 1.0
-    },
-    {
-      "t": 11.9,
-      "scale": 1.18,
-      "origin": "62% 52%",
-      "sfx": "whoosh"
-    },
-    {
-      "t": 12.85,
-      "scale": 1.0
-    },
-    {
-      "t": 15.55,
-      "scale": 1.12,
-      "origin": "45% 50%",
-      "sfx": "whoosh"
-    },
+  "transitions": [
     {
       "t": 17.6,
-      "scale": 1.0,
-      "origin": "50% 50%"
-    },
-    {
-      "t": 33.2,
-      "scale": 1.12,
-      "origin": "30% 45%",
-      "sfx": "whoosh"
-    },
-    {
-      "t": 36.75,
-      "scale": 1.0
-    },
-    {
-      "t": 42.85,
-      "scale": 1.12,
-      "origin": "60% 45%",
-      "sfx": "whoosh"
-    },
-    {
-      "t": 45.55,
-      "scale": 1.0
-    },
-    {
-      "t": 49.94,
-      "scale": 1.12,
-      "origin": "55% 40%",
-      "sfx": "whoosh"
+      "type": "leak",
+      "sfx": "click",
+      "core": 0.6
     }
-  ],
-  "sfxVolume": {
-    "whoosh": 0.45
-  },
-  "transitions": []
+  ]
 }

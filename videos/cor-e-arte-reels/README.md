@@ -9,7 +9,7 @@ Cada vídeo tem o seu plano em `edits/<nome>.json`; os vídeos e renders ficam f
 | Mantas natalinas | `edits/mantas-natalinas.json` |
 | Live de Black Friday | `edits/black-friday.json` (voz tratada com `eq`) |
 | Tapetes de porta | `edits/tapetes-porta.json` (voz tratada com `eq`) |
-| Última live do ano (7 de dezembro) | `edits/loja.json` (estilo da ref B; voz tratada com `eq`; o vídeo já vem com transições de celular, que ficam livres) |
+| Última live do ano (7 de dezembro) | `edits/loja.json` (estilo da INID; voz tratada com `eq`; o vídeo já vem com transições de celular, que ficam livres) |
 
 ## Fluxo
 
@@ -52,15 +52,15 @@ de 2,4–4,3 kHz e compressão 2,2:1. É cerca de metade da diferença medida co
 | --- | --- |
 | `video.src`, `video.focus` | vídeo base e ponto de foco do zoom (rosto) |
 | `fix` | correções de palavras da transcrição: `{ "w4": "Cor e Arte" }`; `""` apaga a palavra |
-| `captions` | `mode: "type"` (ref B, padrão atual): blocos de 1–3 palavras escritos letra a letra, presos pela linha de baixo `bottom` (≈ 1470); `keys` marca a palavra que vende (`"w15"`, `"w57-w58"` ou `{ "k": "w99", "lead": 2, "align": "right" }`), que fica grande (`keySize`) com as palavras antes dela pequenas em cima (`leadSize`); `size`, `weight`, `keyWeight`, `leadWeight`, `maxWords`, `maxChars`, `target` (tamanho preferido do bloco), `weakCost`. Sem `mode`: legenda clássica por frase (`y`, `yAt`, `emph`). Sempre branca; `color` troca, e `"auto"` escolhe por plano |
+| `captions` | `mode: "type"` (ref B, loja de decoração): blocos de 1–3 palavras escritos letra a letra, presos pela linha de baixo `bottom` (≈ 1470); `keys` marca a palavra que vende (`"w15"`, `"w57-w58"` ou `{ "k": "w99", "lead": 2, "align": "right" }`), que fica grande (`keySize`) com as palavras antes dela pequenas em cima (`leadSize`); `size`, `weight`, `keyWeight`, `leadWeight`, `maxWords`, `maxChars`, `target` (tamanho preferido do bloco), `weakCost`. Sem `mode` (padrão atual, INID): legenda clássica por frase (`y`, `yAt`, `faceGap`, `maxY`, `emph`, `weight`, `fadeIn` em segundos). Sempre branca; `color` troca, e `"auto"` escolhe por plano |
 | `breakBefore` | força quebra de legenda antes dessas palavras |
 | `cutout` | recorte da pessoa: `src`, `dur` e `windows` (trechos em que ela fica na frente do texto; para o vídeo inteiro, `prepare.sh` com o fim do gancho igual à duração) |
 | `motionBlur` | `true` liga o desfoque de movimento do HyperFrames (chicotes e zooms) |
-| `titles[]` | gancho, destaques e tópicos: `from`/`to` (palavras que saem da legenda), `y`, `align`, `padX`, `enter` (`blur-rise`, `blur`, `type`, `chars` (um caractere por vez, para números), `cut`, `pop`), `exit` (`blur`, `cut`), `end` ou `hold`, `sfx` (`each`, `first`, `whoosh`, `none`), `captions: "after-speech"` (legenda volta logo depois da fala), `dim` (escurece o fundo; não usar, o cliente não gosta) e `lines[]` com `gap`, `justify` e `tokens[]` (`w` palavra que dispara, `t` texto, `s` estilo `sans`/`sans-sm`/`serif`/`serif-up`/`num` (número gigante em degradê)/`badge`, `size`, `enter` próprio) |
+| `titles[]` | gancho, destaques e tópicos: `from`/`to` (palavras que saem da legenda), `y`, `align`, `padX`, `enter` (`blur-rise`, `blur`, `type`, `type-sync` (letra a letra no ritmo da fala, cada letra desfocada → nítida), `chars` (um caractere por vez, para números), `cut`, `pop`), `exit` (`blur`, `cut`), `end` ou `hold`, `sfx` (`each`, `first`, `whoosh`, `none`), `captions: "after-speech"` (legenda volta logo depois da fala), `dim` (escurece o fundo; não usar, o cliente não gosta) e `lines[]` com `gap`, `justify` e `tokens[]` (`w` palavra que dispara, `t` texto, `s` estilo `sans`/`sans-sm`/`serif`/`serif-up`/`num` (número gigante em degradê)/`badge`, `size`, `enter` próprio) |
 | `cards[]` | trecho do vídeo num retângulo (não usado: o cliente não quer cards de B-roll) |
 | `zooms[]` | `{ t, scale, origin }` salto de zoom seco; com `dur` vira zoom suave; `sfx: "whoosh"` põe o som no salto |
 | `cuts[]` | instantes dos cortes que já existem no vídeo (a legenda não atravessa um corte depois que a fala acabou) |
-| `transitions[]` | `{ t, type }` com `flash`, `silhouette`, `leak`, `whip` (com `dir`: `left`/`right`) ou `zoom`, no instante do corte (as refs atuais não usam: cortes secos) |
+| `transitions[]` | `{ t, type }` com `flash`, `silhouette`, `leak`, `whip` (com `dir`: `left`/`right`) ou `zoom`, no instante do corte; `sfx` (`click`, `whoosh`, `none`) e `core` (força do estouro de luz) |
 | `sfx[]` | efeitos extras `{ t, name: "click" \| "whoosh" \| "pop", vol }` |
 | `sfxVolume` | muda o volume padrão (`click` 1, `whoosh` 0,6, `pop` 0,5) |
 

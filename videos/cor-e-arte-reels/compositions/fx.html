@@ -4,16 +4,19 @@
       .fx-flash, .fx-leak { position: absolute; inset: 0; }
       .fx-fill { position: absolute; inset: 0; background: #f7f3ef; opacity: 0; }
       .fx-glow { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen;
-                 background: radial-gradient(120% 80% at 70% 30%, rgba(255, 214, 140, 1) 0%, rgba(255, 170, 80, 0.85) 45%, rgba(255, 140, 60, 0.35) 100%); }
-      .fx-core { position: absolute; inset: 0; opacity: 0; background: #fff6e4; }
+                 background: radial-gradient(130% 90% at 30% 25%, rgba(255, 226, 150, 1) 0%, rgba(255, 186, 84, 0.9) 45%, rgba(240, 140, 50, 0.55) 100%); }
+      .fx-core { position: absolute; inset: 0; opacity: 0; background: #ffe3a6; }
   </style>
   <div id="root" data-composition-id="fx" data-width="1080" data-height="1920">
-
+      <div id="fx-0" class="clip fx-leak" data-start="17.44" data-duration="0.42" data-track-index="0"><div class="fx-glow" id="fx-0-g"></div><div class="fx-core" id="fx-0-c"></div></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-
+      tl.fromTo("#fx-0-g", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power2.in" }, 17.44);
+      tl.fromTo("#fx-0-c", { opacity: 0 }, { opacity: 0.6, duration: 0.08, ease: "power2.in" }, 17.52);
+      tl.to("#fx-0-c", { opacity: 0, duration: 0.12, ease: "power2.out" }, 17.62);
+      tl.to("#fx-0-g", { opacity: 0, duration: 0.22, ease: "power2.out" }, 17.64);
       window.__timelines["fx"] = tl;
     })();
   </script>

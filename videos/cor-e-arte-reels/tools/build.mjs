@@ -2,14 +2,13 @@
 //   node tools/build.mjs edits/<video>.json
 // Escreve: index.html, compositions/titles.html, compositions/captions.html, compositions/fx.html
 //
-// Estilo medido nas referências (ver STYLE.md):
-//   legendas  — modo "type" (ref B): 1–3 palavras escritas letra a letra no ritmo da fala, palavra-chave grande
-//               com as palavras antes dela pequenas em cima, na cintura; sem modo: frase curta em corte seco
-//   títulos   — número gigante em degradê (um caractere por vez), Playfair Display Italic com desfoque,
-//               Poppins Bold com tracking bem fechado
-//   zoom      — salto de zoom seco dentro do plano, com whoosh
-//   cortes    — secos (flash, luz, chicote e zoom de transição ficam para os vídeos antigos)
-//   som       — clique em cada entrada de título; whoosh nos saltos de zoom
+// Estilo medido nas referências (ver STYLE.md; a atual é a INID):
+//   legendas  — frase curta de 2–4 palavras, Poppins, fade de 0,1 s na entrada e corte seco na saída;
+//               modo "type" (ref B): letra a letra, com a palavra-chave grande
+//   títulos   — gancho em serifada escrito letra a letra no ritmo da fala, atrás da cabeça da pessoa;
+//               tópicos "1. …" em serifada itálica, secos; ainda: número gigante, Poppins Bold, blur-rise
+//   cortes    — secos, com um estouro de luz dourada no primeiro corte de plano
+//   som       — clique seco nos tópicos, na palavra solta do gancho e no estouro de luz
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -143,10 +142,10 @@ titles.forEach((ti, n) => {
           const text = tk.t ?? wordAt(tk.w).text;
           const en = tk.enter || ti.enter;
           const inner =
-            en === "type" || en === "chars"
+            en === "type" || en === "chars" || en === "type-sync"
               ? [...text].map((ch, ci) => `<span class="ch" id="${t.kid}-c${ci}">${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("")
               : esc(text);
-          return `<span class="tk ${cls}${en === "chars" ? " chars" : ""}" id="${t.kid}" style="${style.join(";")}">${inner}</span>`;
+          return `<span class="tk ${cls}${en === "chars" || en === "type-sync" ? " chars" : ""}" id="${t.kid}" style="${style.join(";")}">${inner}</span>`;
         })
         .join("");
       const ls = [`justify-content:${line.justify || ti.align || "center"}`];
@@ -168,7 +167,19 @@ ${lines}
   for (const tk of ti.tokens) {
     const sel = `"#${tk.kid}"`;
     const enter = tk.enter || ti.enter;
-    if (enter === "type") {
+    if (enter === "type-sync") {
+      // ref A: letra a letra ao longo do tempo em que a palavra é dita; cada letra entra desfocada → nítida
+      const text = tk.t ?? wordAt(tk.w).text;
+      const n = [...text].length;
+      const span = tk.dur ?? (tk.w ? wordAt(tk.w).end - wordAt(tk.w).start : n * 0.05);
+      const per = Math.min(0.07, Math.max(0.025, (span * 0.9) / Math.max(1, n)));
+      titleScript.push(`      tl.set("#${tk.kid}", { opacity: 1 }, ${r3(tk.appear)});`);
+      [...text].forEach((_, ci) =>
+        titleScript.push(
+          `      tl.fromTo("#${tk.kid}-c${ci}", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, ${r3(tk.appear + ci * per)});`,
+        ),
+      );
+    } else if (enter === "type") {
       const text = tk.t ?? wordAt(tk.w).text;
       const per = ti.typeSpeed ?? 0.045;
       titleScript.push(`      tl.set("#${tk.kid}", { opacity: 1 }, ${r3(tk.appear)});`);
@@ -449,10 +460,10 @@ const cutWindows = [...((edit.cutout && edit.cutout.windows) || [])];
     const s = r3(t - 0.16);
     fxMarkup.push(`      <div id="${id}" class="clip fx-leak" data-start="${s}" data-duration="${r3(0.42)}" data-track-index="${i % 2}"><div class="fx-glow" id="${id}-g"></div><div class="fx-core" id="${id}-c"></div></div>`);
     fxScript.push(`      tl.fromTo("#${id}-g", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power2.in" }, ${s});`);
-    fxScript.push(`      tl.fromTo("#${id}-c", { opacity: 0 }, { opacity: 0.85, duration: 0.08, ease: "power2.in" }, ${r3(t - 0.08)});`);
+    fxScript.push(`      tl.fromTo("#${id}-c", { opacity: 0 }, { opacity: ${tr.core ?? 0.85}, duration: 0.08, ease: "power2.in" }, ${r3(t - 0.08)});`);
     fxScript.push(`      tl.to("#${id}-c", { opacity: 0, duration: 0.12, ease: "power2.out" }, ${r3(t + 0.02)});`);
     fxScript.push(`      tl.to("#${id}-g", { opacity: 0, duration: 0.22, ease: "power2.out" }, ${r3(t + 0.04)});`);
-    cue("whoosh", t - 0.04);
+    if ((tr.sfx ?? "whoosh") !== "none") cue(tr.sfx ?? "whoosh", tr.sfx === "click" ? t : t - 0.04);
   } else if (tr.type === "whip") {
     // chicote: o quadro dispara para o lado (ampliado para não mostrar borda) e o próximo chega do outro lado
     const dx = Math.round(W * 0.18) * (tr.dir === "right" ? 1 : -1);
@@ -610,7 +621,7 @@ const captionsHtml = `<template>
   <style>${FONT_FACES}
       #root { position: absolute; inset: 0; }
       .cap { position: absolute; left: 0; right: 0; padding: 0 ${Math.round(W * 0.1)}px; text-align: center; }
-      .cap-t { display: inline-block; font-family: "Poppins", sans-serif; font-weight: 600; font-size: ${C.size}px; line-height: 1.04;
+      .cap-t { display: inline-block; font-family: "Poppins", sans-serif; font-weight: ${C.weight ?? 600}; font-size: ${C.size}px; line-height: 1.04;
                letter-spacing: -0.045em; color: #fff; }
       .cap-t .em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 1.3em; line-height: 0.8;
                    letter-spacing: -0.03em; }
@@ -626,10 +637,12 @@ ${captionMarkup}
   </div>
   <script>
     (function () {
-      // legendas entram e saem no corte seco, como nas referências${TYPE ? "; no modo type as letras aparecem uma a uma" : ""}
+      // legendas: fade curto na entrada (ref A) e corte seco na saída${TYPE ? "; no modo type as letras aparecem uma a uma" : ""}
       const tl = gsap.timeline({ paused: true });
       const cues = ${JSON.stringify(typeCues)};
       for (const [id, t] of cues) tl.set("#" + id, { opacity: 1 }, t);
+      const fades = ${JSON.stringify(TYPE || !C.fadeIn ? [] : capGroups.map((g, i) => [`cap-${i}`, r3(g.start)]))};
+      for (const [id, t] of fades) tl.fromTo("#" + id + " .cap-t", { opacity: 0 }, { opacity: 1, duration: ${C.fadeIn || 0.1}, ease: "none", immediateRender: false }, t);
       window.__timelines["captions"] = tl;
     })();
   </script>
@@ -642,8 +655,8 @@ const fxHtml = `<template>
       .fx-flash, .fx-leak { position: absolute; inset: 0; }
       .fx-fill { position: absolute; inset: 0; background: #f7f3ef; opacity: 0; }
       .fx-glow { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen;
-                 background: radial-gradient(120% 80% at 70% 30%, rgba(255, 214, 140, 1) 0%, rgba(255, 170, 80, 0.85) 45%, rgba(255, 140, 60, 0.35) 100%); }
-      .fx-core { position: absolute; inset: 0; opacity: 0; background: #fff6e4; }
+                 background: radial-gradient(130% 90% at 30% 25%, rgba(255, 226, 150, 1) 0%, rgba(255, 186, 84, 0.9) 45%, rgba(240, 140, 50, 0.55) 100%); }
+      .fx-core { position: absolute; inset: 0; opacity: 0; background: #ffe3a6; }
   </style>
   <div id="root" data-composition-id="fx" data-width="${W}" data-height="${H}">
 ${fxMarkup.join("\n")}
