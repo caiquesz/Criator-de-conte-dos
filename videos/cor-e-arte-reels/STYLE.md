@@ -7,9 +7,10 @@ tempo, só adiciona camadas por cima.
 
 Pedidos do cliente que valem sempre, acima da referência:
 
-- legenda **sempre branca**, **sem sombra nenhuma**, em **Poppins** com letras bem juntas (a INID usa
-  Montserrat espaçada; o cliente prefere Poppins);
-- legenda **baixa**, longe do rosto;
+- legenda **sempre branca**, **sem sombra nenhuma**, em **Poppins** com letras **bem estreitinhas, mas
+  legíveis** (−0,06 em; a INID usa Montserrat espaçada, o cliente prefere Poppins);
+- legenda **acima da cabeça** da Luana (a blusa listrada apaga a legenda embaixo) e, nos takes de produto,
+  **no meio da tela**;
 - **nunca texto no rosto** da Luana; título que cruza o corpo dela fica **atrás** dela (é o que a INID faz);
 - **nunca escurecer** a imagem;
 - datas **por extenso** ("Dia 7 de dezembro"), nunca "7/12";
@@ -23,17 +24,20 @@ Pedidos do cliente que valem sempre, acima da referência:
 | Bloco | frase curta, 2–4 palavras, até 26 letras, com vírgula e ponto | "Esses são os", "A primeira peça", "é um móvel multifuncional," |
 | Entrada | **fade de 0,1 s** (3 quadros) | igual |
 | Saída | corte seco quando entra a próxima | igual |
-| Fonte | Poppins Bold 48 px, letras −0,045 em (INID: Montserrat SemiBold ~42 px, espaçada) | pedido do cliente |
-| Posição | centralizada, y ≈ 1450 (INID: 62% da altura, no colo); nunca a menos de 100 px do queixo | pedido "abaixar mais" |
+| Fonte | Poppins SemiBold 44 px, letras −0,06 em (INID: Montserrat SemiBold ~42 px, espaçada) | pedido do cliente |
+| Posição | centralizada, **acima da cabeça**: altura fixa por plano, 40 px acima do topo da cabeça; nos takes sem a Luana (produtos), **no meio da tela** (y ≈ 960) | pedido do cliente (a INID põe no colo) |
 | Cor | branca, sem sombra, sem caixa | igual |
 
-Bold em vez de SemiBold por causa da blusa listrada da Luana: em SemiBold a legenda some nas listras.
+`captions.place: "above"` faz isso sozinho com o rastreio da cabeça (`tools/facetrack.py`) e as janelas do
+recorte: plano com a pessoa → acima da cabeça; plano sem a pessoa → meio da tela; trecho curto entre cortes
+(transição de celular) mantém a altura do plano anterior.
 
 ## Gancho (0 a ~3,4 s)
 
-- Serifada (Playfair Display), alinhada à esquerda, a partir de x ≈ 70.
-  - Linha 1, reta, ~100 px: a frase principal ("Se eu estivesse" → "Dia 7 de dezembro").
-  - Linha 2, itálica, ~84 px, encostada na de cima ("Montando a sala" → "Cor e Arte").
+- Serifada (Playfair Display, letras −0,05 em), alinhada à esquerda, a partir de x ≈ 70, em três tamanhos:
+  - linha 1, reta, ~100 px: a frase principal ("Se eu estivesse" → "Dia 7 de dezembro");
+  - linha 2, itálica, ~84 px, encostada na de cima ("Montando a" → "é dia de");
+  - linha 3, reta e pequena, ~56 px ("Sala de jantar" → "Cor e Arte").
 - **Letra a letra no ritmo da fala**: cada palavra é escrita enquanto é dita, e cada letra entra desfocada → nítida
   em 0,14 s (`enter: "type-sync"`).
 - A linha 1 fica **na altura do topo da cabeça e passa por trás dela** (a pessoa recortada fica na frente).
@@ -44,9 +48,10 @@ Bold em vez de SemiBold por causa da blusa listrada da Luana: em SemiBold a lege
 
 ## Tópicos
 
-"1. Buffet", "3. Mesa", "3. Cristaleira": Playfair Display Italic ~96 px, à esquerda, aparecem **secos**
-com um **clique** quando a palavra é dita e trocam secos pelo próximo. A legenda continua embaixo, sem a
-palavra do tópico. Aqui: "1. Tapetes", "2. Cama posta", "3. Mesa posta", "4. Almofadas".
+"1. Buffet", "3. Mesa", "3. Cristaleira": Playfair Display Italic ~96 px, aparecem **secos** com um
+**clique** quando a palavra é dita e trocam secos pelo próximo. A legenda continua embaixo, sem a palavra do
+tópico. Nos takes de produto o tópico fica **centralizado no meio da tela**, com a legenda logo abaixo.
+Aqui: "1. Tapetes", "2. Cama posta", "3. Mesa posta", "4. Almofadas".
 **Sem os cards de B-roll** que a INID põe embaixo (pedido do cliente).
 
 ## Cortes e transição

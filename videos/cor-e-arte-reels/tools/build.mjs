@@ -361,7 +361,34 @@ const chinFor = (g) => {
   const sorted = fs_.map((f) => { const z = zoomAt(f.t); return z.oy + (f.chin - z.oy) * z.s; }).sort((a, b) => a - b);
   return sorted[Math.floor((sorted.length - 1) * 0.9)]; // ignora um quadro solto do recorte
 };
+// "place": "above" (pedido do cliente): a legenda fica acima da cabeça, numa altura fixa por plano (10% mais alto
+// do topo da cabeça no plano, menos "aboveGap"); plano sem pessoa (B-roll) põe a legenda no meio da tela
+// ("centerY"); trecho curto entre cortes (transição de celular) herda a altura do plano anterior.
+const shotBounds = [...new Set([0, ...(edit.cuts || []), ...(edit.transitions || []).map((tr) => tr.t), D])].sort((a, b) => a - b);
+const aboveY = [];
+{
+  let prev = null;
+  for (let k = 0; k < shotBounds.length - 1; k++) {
+    const a = shotBounds[k], b = shotBounds[k + 1];
+    const tops = faces
+      .filter((f) => f.t >= a && f.t < b && f.top > (C.minHead ?? 500))
+      .map((f) => { const z = zoomAt(f.t); return z.oy + (f.top - z.oy) * z.s; })
+      .sort((x, y) => x - y);
+    const person = ((edit.cutout && edit.cutout.windows) || [[0, D]]).some(([wa, wb]) => a >= wa - 0.05 && a < wb);
+    let y = null;
+    if (!person) y = null;
+    else if (b - a < 1.3 && prev != null) y = prev;
+    else if (tops.length >= 3) y = tops[Math.floor(tops.length * 0.1)] - (C.aboveGap ?? 40) - C.size * 1.05;
+    aboveY.push(y);
+    if (y != null) prev = y;
+  }
+}
 const capYFor = (g) => {
+  if (C.place === "above") {
+    const k = Math.max(0, shotBounds.findIndex((a, i) => g.start >= a && g.start < shotBounds[i + 1]));
+    const y = aboveY[k] ?? (C.centerY ?? H / 2) - (C.size * 1.05) / 2;
+    return Math.round(Math.max(C.minY ?? 230, y));
+  }
   let y = baseY(g.start);
   const chin = chinFor(g);
   if (chin != null) y = Math.max(y, chin + (C.faceGap ?? 70));
@@ -588,10 +615,10 @@ const titlesHtml = `<template>
       .ch { opacity: 0; }
       .sans { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: -0.055em; line-height: 0.86; }
       .sans.sm { font-weight: 600; letter-spacing: -0.03em; }
-      .serif { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; letter-spacing: -0.035em; line-height: 0.82;
+      .serif { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; letter-spacing: -0.045em; line-height: 0.82;
                font-variant-numeric: lining-nums;
                color: rgba(255, 255, 255, var(--tk-o, 0.94)); }
-      .serif.up { font-style: normal; letter-spacing: -0.045em; }
+      .serif.up { font-style: normal; letter-spacing: -0.055em; }
       .badge { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: 0.01em; line-height: 1; color: #fff;
                display: inline-flex; align-items: center; gap: 0.36em; padding: 0.34em 0.7em 0.3em; border-radius: 999px;
                background: #e3264a; text-shadow: none; }
@@ -622,7 +649,7 @@ const captionsHtml = `<template>
       #root { position: absolute; inset: 0; }
       .cap { position: absolute; left: 0; right: 0; padding: 0 ${Math.round(W * 0.1)}px; text-align: center; }
       .cap-t { display: inline-block; font-family: "Poppins", sans-serif; font-weight: ${C.weight ?? 600}; font-size: ${C.size}px; line-height: 1.04;
-               letter-spacing: -0.045em; color: #fff; }
+               letter-spacing: ${C.tracking ?? -0.045}em; color: #fff; }
       .cap-t .em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 1.3em; line-height: 0.8;
                    letter-spacing: -0.03em; }
       .ty .cap-t { line-height: 1; white-space: nowrap; font-weight: ${C.weight ?? 600}; }
