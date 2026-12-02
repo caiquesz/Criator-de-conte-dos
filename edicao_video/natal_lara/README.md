@@ -6,8 +6,7 @@ Reels de 24,8 s em **1.1x** (1080x1920, 30 fps, -14 LUFS) feito com os 5 takes d
   fala com `atempo`, sem mudar o tom) e junta tudo em 1080x1920 / 30 fps (`base.mov`). Cada take fecha num número
   inteiro de quadros; o `timeline.py` lê esses quadros do `prep.py`, então os cortes caem no quadro certo.
 - **Tempo das palavras**: alinhamento forçado (`../alinhar.py`, texto em `dados/texto.txt`) feito na base já em 1.1x.
-- **Gancho**: só a legenda (sem título) (o zoom do take 1 fica ancorado no
-  topo da cabeça pra sobrar espaço) e a legenda.
+- **Gancho**: só a legenda, sem título nem desenhos (zoom leve no take 1, com um "soco" na abertura).
 - **"Não é sorteio"**: legenda normal (sem card).
 - **Cena verde (paleta da Lara)** abrindo e fechando em círculo:
   "matriculados de DEZEMBRO" → pacote de **5 aulas** (bolinhas numeradas 1–5) **+1 aula grátis** (bolinha laranja
