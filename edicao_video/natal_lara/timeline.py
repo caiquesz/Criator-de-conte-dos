@@ -11,7 +11,7 @@ words = json.load(open(sys.argv[1]))
 W = lambda i: words[i]["s"]
 E = lambda i: words[i]["e"]
 
-# ---- legenda constante: (pequenas, destaques, posição) ----
+# ---- legenda constante: (palavras, palavras, posição) — tudo no mesmo estilo simples, sem destaque ----
 #  pos: "gancho" (abaixo do selo), "normal" (peito), "alto" (acima da cabeça, durante o calendário) | hidden: escondida
 PH = [
     (range(0, 4), [4, 5, 6], "gancho"),        # e se o seu PRESENTE DE NATAL
@@ -30,16 +30,12 @@ PH = [
     (range(90, 94), [94, 95, 96], "normal"),   # e aproveite o nosso PRESENTE DE NATAL
     (range(97, 99), [], "normal"),             # para você
 ]
-def small_txt(t):
-    return t.lower().rstrip(".")
-def hl_txt(t):
-    return re.sub(r"[.,]+$", "", t).upper()
+def txt(t):                                  # texto como foi falado, sem ponto/vírgula no fim
+    return re.sub(r"[.,]+$", "", t)
 
 # ---- cenas ----
 SC = {
     "badge": 0.0,                         # selo PROMOÇÃO DE NATAL (acima da cabeça) entra no 1º quadro
-    "giftDrop": W(4) - 0.45,              # presente cai e aterrissa no "presente"
-    "cnh": W(15),                         # CNH sai da caixa
     "irisIn": [W(19) - 0.25, W(19) + 0.12],   # círculo verde abre a cena informativa
     "irisOut": [W(55) - 0.25, W(55) + 0.10],  # e fecha em "aí" (ele volta pra câmera)
     "calIn": W(56) - 0.05,                # calendário entra em "que vai repetir..."
@@ -50,9 +46,8 @@ SC = {
 
 phrases = []
 for sm, hl, pos in PH:
-    ws = [{"t": small_txt(words[i]["w"]), "s": W(i), "hl": False} for i in sm]
-    ws += [{"t": hl_txt(words[i]["w"]), "s": W(i), "hl": True} for i in hl]
     idx = list(sm) + hl
+    ws = [{"t": txt(words[i]["w"]), "s": W(i), "hl": False} for i in idx]
     st = ws[0]["s"] - 0.06
     if idx[0] == 83:                       # "entre em contato…": espera o calendário sair de cena
         st = max(st, SC["calOut"] + 0.24)
@@ -99,13 +94,6 @@ def add(name, t, vol, align=0.0):
 add("natal_revela", 0.0, 0.45)
 add("pop_soft", 0.04, 0.5)                           # selo PROMOÇÃO DE NATAL
 add("whoosh", 0.12, 0.35, align=1.07)
-add("swish", SC["giftDrop"] + 0.05, 0.25, align=0.41)
-add("pop", SC["giftDrop"] + 0.30, 0.8)               # presente aterrissa
-for k in range(4):
-    add("tick", W(9) + k * 0.28, 0.35)              # caixa tremendo (ansiedade)
-add("sino_natal", SC["cnh"] - 0.02, 0.7)            # CNH sai do presente
-add("pop", SC["cnh"] + 0.05, 0.6)
-add("swish", CLIPS[1] - 0.05, 0.25, align=0.41)
 add("brilho", SC["irisIn"][0] + 0.15, 0.5, align=0.45)
 add("pop_soft", W(24) - 0.02, 0.5)                  # DEZEMBRO
 add("click", W(28) - 0.02, 0.5)                     # PACOTE DE 5

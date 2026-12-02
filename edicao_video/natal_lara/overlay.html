@@ -15,14 +15,10 @@ html, body { margin: 0; background: transparent; }
 .sm { font-family: "Montserrat"; font-weight: 600; white-space: nowrap; }
 
 /* legenda constante */
-.phrase { position: absolute; left: 0; width: 1080px; text-align: center; }
-.phrase .l1 { font-family: "Montserrat"; font-weight: 600; font-size: 46px; line-height: 1.15; color: #fff;
-  text-shadow: 0 2px 12px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.4); white-space: nowrap; }
-.phrase .l1 .w { margin: 0 .13em; }
-.phrase .l2 { font-family: "Montserrat"; font-weight: 800; font-size: 76px; line-height: 1.05; color: var(--verde); text-transform: uppercase;
-  -webkit-text-stroke: 8px #fff; paint-order: stroke fill; white-space: nowrap; margin-top: 2px; letter-spacing: -.005em;
-  filter: drop-shadow(0 4px 10px rgba(0,0,0,.28)); }
-.phrase .l2 .w { margin: 0 .12em; }
+.phrase { position: absolute; left: 90px; width: 900px; text-align: center; }
+.phrase .l1 { font-family: "Montserrat"; font-weight: 600; font-size: 50px; line-height: 1.2; color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.4); white-space: normal; text-wrap: balance; }
+.phrase .l1 .w { margin: 0 .12em; }
 
 
 /* painel verde (cena informativa) */
@@ -107,27 +103,6 @@ function pop(t, tin, tout = 1e9, d = .36) {
 }
 
 /* ---------- desenhos ---------- */
-let GB = 0;
-function giftBox(w = 320) {
-  const id = 'gb' + (GB++);
-  // caixa verde com fita laranja; a tampa é um elemento separado (voa no "CNH")
-  return {
-    box: `<svg width="${w}" height="${w * .78}" viewBox="0 0 320 250"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#3F8D5B"/><stop offset="1" stop-color="#25603C"/></linearGradient></defs>
-      <rect x="20" y="10" width="280" height="235" rx="16" fill="url(#${id})"/><rect x="140" y="10" width="40" height="235" fill="#E2733A"/>
-      <rect x="20" y="10" width="280" height="22" fill="#000" opacity=".12"/></svg>`,
-    lid: `<svg width="${w * 1.1}" height="${w * .6}" viewBox="0 0 352 190"><rect x="6" y="90" width="340" height="80" rx="16" fill="#3F8D5B"/>
-      <rect x="156" y="90" width="40" height="80" fill="#E2733A"/>
-      <path d="M176 92 C 120 0, 50 40, 120 92 Z" fill="#E2733A"/><path d="M176 92 C 232 0, 302 40, 232 92 Z" fill="#E2733A"/>
-      <path d="M176 92 C 140 40, 100 60, 128 88" fill="none" stroke="#B9562A" stroke-width="6"/><path d="M176 92 C 212 40, 252 60, 224 88" fill="none" stroke="#B9562A" stroke-width="6"/>
-      <circle cx="176" cy="92" r="20" fill="#C95F2C"/></svg>`,
-  };
-}
-const CNH = `<svg width="400" height="260" viewBox="0 0 400 260"><rect x="4" y="4" width="392" height="252" rx="24" fill="#34774C" stroke="#FFF7EE" stroke-width="6"/>
-  <text x="34" y="64" font-family="Archivo Black" font-size="46" fill="#FFF7EE">CNH</text>
-  <rect x="34" y="92" width="200" height="16" rx="8" fill="#FFF7EE" opacity=".9"/><rect x="34" y="124" width="160" height="14" rx="7" fill="#FFF7EE" opacity=".6"/>
-  <rect x="34" y="152" width="180" height="14" rx="7" fill="#FFF7EE" opacity=".6"/><rect x="34" y="200" width="240" height="12" rx="6" fill="#FFF7EE" opacity=".4"/>
-  <rect x="270" y="40" width="96" height="124" rx="12" fill="#FFF7EE"/><circle cx="318" cy="88" r="22" fill="#34774C"/><path d="M 284 160 q 34 -50 68 0" fill="#34774C"/>
-  <circle cx="350" cy="214" r="24" fill="#E2733A"/><path d="M 338 214 l 8 8 l 15 -16" fill="none" stroke="#FFF7EE" stroke-width="6" stroke-linecap="round"/></svg>`;
 // tachinha (pushpin) inclinada; a ponta da agulha fica no centro de baixo do SVG
 const PIN = `<svg width="150" height="230" viewBox="0 0 150 230" style="overflow:visible">
   <defs><linearGradient id="pinG" x1="0" x2="1"><stop offset="0" stop-color="#F59A63"/><stop offset=".45" stop-color="#E2733A"/><stop offset="1" stop-color="#A9481C"/></linearGradient>
@@ -152,10 +127,6 @@ function build() {
   const S = document.getElementById('stage');
   const over = document.getElementById('over'), panel = document.getElementById('panel');
 
-  // ===== gancho: presente + CNH =====
-  const g = giftBox(230);
-  N.gBox = el(g.box, over); N.gLid = el(g.lid, over);
-  N.cnh = el(CNH, over);
 
   // ===== selo do gancho (minimalista, acima da cabeça) =====
   N.badge = el(`<div class="selo"><i></i>PROMOÇÃO DE NATAL<i></i></div>`, over);
@@ -222,22 +193,18 @@ function build() {
 /* ---------- legenda ---------- */
 const capIts = [];
 function buildCaptions() {
+  // legenda simples: uma frase por vez, branca, palavra por palavra (quebra em 2 linhas se precisar)
   const caps = document.getElementById('caps');
   TL.phrases.forEach(p => {
     if (p.hidden) return;
     const d = document.createElement('div'); d.className = 'phrase';
     const l1 = document.createElement('div'); l1.className = 'l1';
-    const l2 = document.createElement('div'); l2.className = 'l2';
     const ws = [];
-    p.words.forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w.t; (w.hl ? l2 : l1).appendChild(s); ws.push({ n: s, t: w.s, hl: w.hl }); });
-    if (l1.childNodes.length) d.appendChild(l1);
-    if (l2.childNodes.length) d.appendChild(l2);
-    caps.appendChild(d);
-    if (l2.childNodes.length && l2.scrollWidth > 940) l2.style.fontSize = (76 * 940 / l2.scrollWidth) + 'px';
-    const Y = p.pos === 'alto' ? 268 : p.pos === 'gancho' ? 880 : 1120;
-    if (p.pos === 'alto') l1.style.textShadow = '0 2px 10px rgba(0,0,0,.8), 0 0 4px rgba(0,0,0,.6)';
-    const l1h = l1.childNodes.length ? l1.offsetHeight : 0;
-    d.style.top = (Y - (l1h ? l1h / 2 : 0)) + 'px';
+    p.words.forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w.t; l1.appendChild(s); ws.push({ n: s, t: w.s }); });
+    d.appendChild(l1); caps.appendChild(d);
+    if (p.pos === 'alto') l1.style.textShadow = '0 2px 10px rgba(0,0,0,.8), 0 0 4px rgba(0,0,0,.6)';   // parede clara atrás
+    const Y = p.pos === 'alto' ? 290 : 1180;
+    d.style.top = (Y - l1.offsetHeight / 2) + 'px';
     capIts.push({ d, p, ws });
   });
 }
@@ -248,15 +215,12 @@ function renderCaptions(t) {
     const q = clamp((t - p.end) / .2);
     d.style.opacity = (1 - eo(q)).toFixed(3); d.style.transform = `translateY(${(-ei(q) * 18).toFixed(1)}px)`;
     ws.forEach(w => {
-      const pr = prog(t, w.t - .05, w.hl ? .3 : .26);
-      // destaques entram centralizados (a linha cresce a partir do meio)
-      if (pr <= 0) { if (w.hl) w.n.style.display = 'none'; else w.n.style.visibility = 'hidden'; return; }
-      if (w.hl) w.n.style.display = 'inline-block';
+      const pr = prog(t, w.t - .05, .26);
+      if (pr <= 0) { w.n.style.visibility = 'hidden'; return; }
       w.n.style.visibility = 'visible';
-      const s = w.hl ? .5 + .5 * eback(pr, 2.4) : 1;
-      w.n.style.transform = `translateY(${((1 - eo(pr)) * (w.hl ? 0 : 26)).toFixed(1)}px) scale(${s.toFixed(3)})`;
+      w.n.style.transform = `translateY(${((1 - eo(pr)) * 16).toFixed(1)}px)`;
       w.n.style.opacity = clamp(pr * 2).toFixed(3);
-      w.n.style.filter = pr < 1 ? `blur(${((1 - eo(pr)) * 10).toFixed(1)}px)` : 'none';
+      w.n.style.filter = pr < 1 ? `blur(${((1 - eo(pr)) * 6).toFixed(1)}px)` : 'none';
     });
   });
 }
@@ -264,19 +228,6 @@ function renderCaptions(t) {
 /* ---------- render ---------- */
 function render(f) {
   const t = f / TL.fps;
-  // ===== gancho =====
-  const gd = prog(t, SC.giftDrop, .55), gOut = ei(prog(t, TL.clips[1] - .08, .3));
-  const shake = t > W(9) && t < SC.cnh ? Math.sin(t * 46) * 3 * clamp((t - W(9)) / 1.2) : 0;
-  const bx = 540, by = 1590;
-  const land = gd < 1 ? (1 - ebounce(gd)) : 0;
-  const squash = gd > .35 && gd < .62 ? Math.sin((gd - .35) / .27 * Math.PI) * .12 : 0;
-  set(N.gBox, { x: bx + shake, y: by - land * 1500 + gOut * 600, sx: 1 + squash, sy: 1 - squash, o: gd > 0 ? 1 - clamp(gOut * 2) : 0, r: shake * .6 });
-  const lidT = prog(t, SC.cnh - .04, .5);
-  set(N.gLid, { x: bx + shake - lidT * 250, y: by - 105 - land * 1500 - lidT * 440 + lidT * lidT * 350 + gOut * 600, r: -lidT * 75 + shake,
-                sx: 1 + squash * .6, sy: 1 - squash * .6, o: gd > 0 ? (1 - clamp(lidT * 1.4 - .4)) * (1 - clamp(gOut * 2)) : 0 });
-  const cp = prog(t, SC.cnh, .5);
-  set(N.cnh, { x: 540, y: 1540 - eback(cp, 1.4) * 200 + gOut * 600, s: (.25 + .5 * eback(cp, 1.6)) * (1 - .3 * gOut), r: (1 - eo(cp)) * -25 + Math.sin(t * 3) * 2,
-               o: cp > 0 ? clamp(cp * 4) * (1 - clamp(gOut * 2)) : 0 });
 
   // ===== selo do gancho (entra no 1º quadro, balança, sai no corte) =====
   const bp = prog(t, SC.badge, .45), bo = ei(prog(t, TL.clips[1] - .12, .25));
