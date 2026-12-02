@@ -6,6 +6,8 @@
 @font-face { font-family: "Montserrat"; src: url("assets/Montserrat.ttf"); font-weight: 100 900; }
 @font-face { font-family: "Archivo Black"; src: url("assets/ArchivoBlack.ttf"); }
 @font-face { font-family: "Kaushan"; src: url("assets/Kaushan.ttf"); }
+@font-face { font-family: "Inter Display"; src: url("assets/InterDisplay-Light.otf"); font-weight: 300; }
+@font-face { font-family: "Inter"; src: url("assets/Inter-SemiBold.otf"); font-weight: 600; }
 :root { --verde: #34774C; --verde2: #1E4A30; --verdeC: #4FA06C; --pessego: #F4C3A2; --laranja: #E2733A; --creme: #FFF7EE; --azul: #30318A; }
 html, body { margin: 0; background: transparent; }
 #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
@@ -29,10 +31,8 @@ html, body { margin: 0; background: transparent; }
 .tok.bonus { background: var(--laranja); }
 .tok span { font-family: "Archivo Black"; color: var(--verde); line-height: 1; }
 .tok.bonus span { color: var(--creme); }
-.selo { display: flex; align-items: center; gap: 14px; padding: 11px 26px 9px; border-radius: 60px;
-  background: rgba(30,74,48,.78); border: 2px solid rgba(255,247,238,.85); box-shadow: 0 8px 20px rgba(0,0,0,.22);
-  font-family: "Montserrat"; font-weight: 800; font-size: 30px; letter-spacing: .16em; color: var(--creme); white-space: nowrap; }
-.selo i { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--pessego); }
+.titulo { font-family: "Montserrat"; font-weight: 600; font-size: 50px; color: #fff; white-space: nowrap;
+  text-shadow: 0 2px 12px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.4); }
 .pill { display: inline-block; background: var(--laranja); color: var(--creme); font-family: "Archivo Black"; font-size: 76px;
   padding: 22px 46px 18px; border-radius: 80px; box-shadow: 0 14px 30px rgba(0,0,0,.28); white-space: nowrap; }
 .ring { position: absolute; border-radius: 50%; border: 8px solid var(--pessego); }
@@ -52,16 +52,15 @@ html, body { margin: 0; background: transparent; }
   padding: 11px 24px 9px; border-radius: 40px; box-shadow: 0 8px 20px rgba(0,0,0,.22); white-space: nowrap; }
 .banner { background: var(--verde); color: var(--creme); font-family: "Montserrat"; font-weight: 800; font-size: 38px; letter-spacing: .03em;
   padding: 12px 28px 10px; border-radius: 40px; box-shadow: 0 8px 20px rgba(0,0,0,.25); white-space: nowrap; }
-/* calendário de um dia só (folhinha) */
-.dia { width: 400px; height: 400px; border-radius: 30px; background: var(--creme); box-shadow: 0 24px 50px rgba(0,0,0,.35); position: relative; }
-.dia .dhd { position: relative; z-index: 3; height: 100px; border-radius: 30px 30px 0 0; background: var(--verde); display: flex; align-items: center;
-  justify-content: center; font-family: "Montserrat"; font-weight: 800; font-size: 44px; letter-spacing: .1em; color: var(--creme); }
-.dia .pg { position: absolute; left: 0; top: 100px; width: 400px; height: 300px; border-radius: 0 0 30px 30px; background: var(--creme);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; transform-origin: 50% 0; backface-visibility: hidden;
-  border-top: 3px dashed rgba(52,119,76,.25); box-sizing: border-box; }
-.dia .num { font-family: "Montserrat"; font-weight: 800; font-size: 178px; line-height: .9; letter-spacing: -.03em; color: #2B2A3A; }
-.dia .wdn { font-family: "Montserrat"; font-weight: 700; font-size: 28px; letter-spacing: .14em; color: var(--verde); margin-top: 12px; }
-.dia .dring { position: absolute; left: 0; top: 0; overflow: visible; z-index: 2; }
+/* calendário de um dia só, no estilo do ícone do Calendário do iPhone */
+.ios { width: 360px; height: 360px; border-radius: 84px; background: #fff; box-shadow: 0 18px 44px rgba(0,0,0,.3); position: relative; }
+.ios .clip { position: absolute; inset: 0; border-radius: 84px; overflow: hidden; }
+.ios .dd { position: absolute; inset: 0; }
+.ios .wk { position: absolute; left: 0; right: 0; top: 40px; text-align: center; font-family: "Inter"; font-weight: 600;
+  font-size: 40px; color: #FF3B30; letter-spacing: .005em; }
+.ios .nm { position: absolute; left: 0; right: 0; top: 104px; text-align: center; font-family: "Inter Display"; font-weight: 300;
+  font-size: 196px; line-height: 1; color: #1C1C1E; letter-spacing: -.045em; }
+.ios .rg { position: absolute; left: 0; top: 0; overflow: visible; }
 </style>
 </head>
 <body>
@@ -128,8 +127,8 @@ function build() {
   const over = document.getElementById('over'), panel = document.getElementById('panel');
 
 
-  // ===== selo do gancho (minimalista, acima da cabeça) =====
-  N.badge = el(`<div class="selo"><i></i>PROMOÇÃO DE NATAL<i></i></div>`, over);
+  // ===== título do gancho: texto simples, como a legenda, acima da cabeça =====
+  N.badge = el(`<div class="titulo">Promoção de Natal</div>`, over);
 
   // ===== painel verde =====
   // A1: dezembro
@@ -156,20 +155,19 @@ function build() {
 
   // ===== calendário (dezembro/2026 começa numa terça) =====
   if (CALMODE === 'dia') {
-    N.day = el(`<div class="dia"><div class="ringb" style="left:96px"></div><div class="ringb" style="left:278px"></div>
-        <div class="dhd">DEZEMBRO</div>
-        <div class="pg" id="pg15"><div class="num">15</div><div class="wdn">TERÇA-FEIRA</div></div>
-        <div class="pg" id="pg7"><div class="num">07</div><div class="wdn">SEGUNDA-FEIRA</div></div>
-        <svg id="r15" class="dring" width="400" height="400"><path d="" fill="none" stroke="#E2733A" stroke-width="9" stroke-linecap="round"/></svg>
-        <svg id="r7" class="dring" width="400" height="400"><path d="" fill="none" stroke="#34774C" stroke-width="10" stroke-linecap="round"/></svg>
+    N.day = el(`<div class="ios"><div class="clip">
+        <div class="dd" id="d15"><div class="wk">Terça-feira</div><div class="nm">15</div></div>
+        <div class="dd" id="d7"><div class="wk">Segunda-feira</div><div class="nm">7</div></div></div>
+        <svg class="rg" id="r15" width="360" height="360"><path d="" fill="none" stroke="#FF3B30" stroke-width="7" stroke-linecap="round"/></svg>
+        <svg class="rg" id="r7" width="360" height="360"><path d="" fill="none" stroke="#FF3B30" stroke-width="7" stroke-linecap="round"/></svg>
       </div>`, over);
     const D = N.day.firstChild;
-    N.pg15 = D.querySelector('#pg15'); N.pg7 = D.querySelector('#pg7');
+    N.d15 = D.querySelector('#d15'); N.d7 = D.querySelector('#d7');
     N.dayTag = el(`<div class="tag">1 AULA DE BRINDE</div>`, over);
     N.dayBanner = el(`<div class="banner">MARCAÇÃO ATÉ 07/12</div>`, over);
     N.pinSh = el(`<div style="width:70px;height:22px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(5px)"></div>`, D, 'abs');
     N.pin = el(PIN, D, 'abs'); N.pin.style.transformOrigin = '50% 100%'; N.pin.style.zIndex = 5; N.pinSh.style.zIndex = 5;
-    N.pin.firstChild.style.transform = 'scaleX(-1)';   // cabeça da tachinha pra direita, sem cobrir o "DEZEMBRO"
+    N.pin.firstChild.style.transform = 'scaleX(-1)';   // cabeça da tachinha pra direita
     return;
   }
   const wd = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
@@ -229,9 +227,9 @@ function renderCaptions(t) {
 function render(f) {
   const t = f / TL.fps;
 
-  // ===== selo do gancho (entra no 1º quadro, balança, sai no corte) =====
+  // ===== título do gancho (entra no 1º quadro, sai no corte) =====
   const bp = prog(t, SC.badge, .45), bo = ei(prog(t, TL.clips[1] - .12, .25));
-  set(N.badge, { x: 540, y: 330 + (1 - eo(bp)) * 24 - bo * 24, s: .85 + .15 * eo(bp),
+  set(N.badge, { x: 540, y: 330 + (1 - eo(bp)) * 16 - bo * 18, s: 1,
                  o: clamp(bp * 2) * (1 - bo), b: (1 - eo(bp)) * 10 + bo * 8 });
 
   // ===== painel verde (abre/fecha em círculo) =====
@@ -285,27 +283,30 @@ function render(f) {
     svg.querySelector('path').setAttribute('d', dd);
   };
   if (CALMODE === 'dia') {
-    // folhinha de um dia: 15 (brinde) -> vira a página pro 07 (marcação) -> tachinha crava
-    const DS = .9, cy0 = 1250 + (1 - eback(ci, 1.3)) * 900 + co * 900;
-    set(N.day, { x: 540 + calShake, y: cy0, s: DS, r: -2 - 8 * (1 - eo(ci)) + co * 12, o: ci > 0 ? 1 - clamp(co * 1.5) : 0 });
-    if (ci > 0) {
+    // ícone do Calendário do iPhone: 15 (brinde) -> troca pro 7 (marcação) -> tachinha crava
+    const DS = .9, ip = prog(t, SC.calIn, .5);
+    const cy0 = 1250 + (1 - eo(ip)) * 60 + co * 120;
+    set(N.day, { x: 540 + calShake, y: cy0, s: DS * (.55 + .45 * eback(ip, 1.6)) * (1 - .15 * co), o: ip > 0 ? clamp(ip * 3) * (1 - clamp(co * 1.4)) : 0,
+                 b: (1 - eo(ip)) * 8 + co * 8 });
+    if (ip > 0) {
       const D = N.day.firstChild;
-      const p15 = eo(prog(t, SC.circ15 - .05, .4)), flip = prog(t, SC.circ7 - .02, .38);
-      ringPath(D.querySelector('#r15'), 200, 225, p15, 150, 102, .3);
-      D.querySelector('#r15').style.opacity = (1 - clamp(flip * 2.5)).toFixed(3);
-      N.pg15.querySelector('.num').style.color = t > SC.circ15 + .1 ? '#E2733A' : '';
-      const ang = flip <= 0 ? 91 : 91 * (1 - eback(flip, 1.6));
-      N.pg7.style.display = flip > 0 ? 'flex' : 'none';
-      N.pg7.style.transform = `perspective(1100px) rotateX(${ang.toFixed(2)}deg)`;
-      N.pg7.style.boxShadow = `0 ${(10 * (1 - flip)).toFixed(1)}px 30px rgba(0,0,0,${(.25 * (1 - flip)).toFixed(3)})`;
-      const p7 = eo(prog(t, SC.dia7 - .05, .4));
-      ringPath(D.querySelector('#r7'), 200, 225, p7, 150, 102, -.2);
-      N.pg7.querySelector('.num').style.color = t > SC.pin ? '#34774C' : '';
-      const tipX = 348, tipY = 132;
-      set(N.pin, { x: tipX, y: tipY - (1 - pinLand) * 340, s: .95 * (1 + .5 * (1 - pinLand)) * (1 - pinBob), o: gr > 0 ? clamp(gr * 5) : 0, b: (1 - pinLand) * 6, ax: '-50%', ay: '-100%' });
+      const circle = (svg, p, rot) => {   // círculo limpo, desenhado a partir do topo
+        let dd = ''; const n = 64, cx = 180, cy = 206, r = 110;
+        for (let k = 0; k <= n * p; k++) { const a = -Math.PI / 2 + rot + k / n * Math.PI * 2;
+          dd += (k ? 'L' : 'M') + (cx + Math.cos(a) * r).toFixed(1) + ' ' + (cy + Math.sin(a) * r).toFixed(1) + ' '; }
+        svg.querySelector('path').setAttribute('d', dd);
+      };
+      const sw = eio(prog(t, SC.circ7 - .02, .32));     // troca do dia: 15 sobe e some, 7 sobe de baixo
+      N.d15.style.transform = `translateY(${(-70 * sw).toFixed(1)}px)`; N.d15.style.opacity = (1 - sw).toFixed(3);
+      N.d7.style.transform = `translateY(${(70 * (1 - sw)).toFixed(1)}px)`; N.d7.style.opacity = sw.toFixed(3);
+      circle(D.querySelector('#r15'), eo(prog(t, SC.circ15 - .05, .4)), 0);
+      D.querySelector('#r15').style.opacity = (1 - clamp(sw * 2)).toFixed(3);
+      circle(D.querySelector('#r7'), eo(prog(t, SC.dia7 - .05, .4)), 0);
+      const tipX = 322, tipY = 118;
+      set(N.pin, { x: tipX, y: tipY - (1 - pinLand) * 340, s: .9 * (1 + .5 * (1 - pinLand)) * (1 - pinBob), o: gr > 0 ? clamp(gr * 5) : 0, b: (1 - pinLand) * 6, ax: '-50%', ay: '-100%' });
       set(N.pinSh, { x: tipX - 14 - (1 - pinLand) * 60, y: tipY + 4, s: .5 + .5 * pinLand, o: gr > 0 ? .9 * pinLand : 0 });
     }
-    const below = cy0 + 200 * DS + 58;
+    const below = cy0 + 180 * DS + 58;
     let pp = pop(t, SC.brinde - .03, SC.circ7 - .05, .42);
     set(N.dayTag, { x: 540 + calShake, y: below, s: pp.s, o: pp.o * (1 - clamp(co * 1.5)), b: pp.b });
     pp = pop(t, SC.circ7 + .3, 1e9, .42);
@@ -351,6 +352,7 @@ function render(f) {
 window.__ready = (async () => {
   await document.fonts.load('600 50px Montserrat'); await document.fonts.load('800 50px Montserrat');
   await document.fonts.load('50px "Archivo Black"'); await document.fonts.load('50px Kaushan');
+  await document.fonts.load('300 50px "Inter Display"'); await document.fonts.load('600 50px Inter');
   await document.fonts.ready;
   build(); buildCaptions();
   // títulos grandes cabem em 960 px

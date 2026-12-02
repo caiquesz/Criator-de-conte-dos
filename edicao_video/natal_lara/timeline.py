@@ -94,15 +94,13 @@ sfx = []
 def add(name, t, vol, align=0.0):
     sfx.append({"name": name, "t": round(t - align, 3), "vol": vol})
 
-add("natal_revela", 0.0, 0.45)
-add("pop_soft", 0.04, 0.5)                           # selo PROMOÇÃO DE NATAL
+add("pop_soft", 0.04, 0.5)                           # título Promoção de Natal
 add("whoosh", 0.12, 0.35, align=1.07)
-add("brilho", SC["irisIn"][0] + 0.15, 0.5, align=0.45)
 add("pop_soft", W(24) - 0.02, 0.5)                  # DEZEMBRO
 add("click", W(28) - 0.02, 0.5)                     # PACOTE DE 5
 for k in range(5):
     add("tick", W(30) + k * 0.1, 0.45)              # 5 aulas
-add("pop", W(36) + 0.05, 0.75); add("brilho_curto", W(36) + 0.1, 0.6)   # +1
+add("pop", W(36) + 0.05, 0.75)                      # +1
 add("pop", W(37) + 0.1, 0.6)                        # pílula +1 AULA GRÁTIS
 add("swish", CLIPS[2] + 0.05, 0.22, align=0.41)
 add("click", W(43) - 0.02, 0.5)                     # PACOTE DE 10
@@ -110,12 +108,10 @@ for k in range(10):
     add("tick", W(45) + k * 0.06, 0.35)             # 10 aulas
 for k in range(3):
     add("pop", W(51) + 0.08 + k * 0.1, 0.7)         # +3
-add("brilho_curto", W(52), 0.6)
-add("brilho", SC["irisOut"][0] + 0.1, 0.4, align=0.45)
 add("whoosh", SC["calIn"] + 0.2, 0.4, align=1.07)   # calendário entra
 add("click", SC["circ15"] + 0.02, 0.6)              # círculo no 15
-add("pop", SC["brinde"] - 0.02, 0.7); add("brilho_curto", SC["brinde"] + 0.05, 0.5)
-add("click", SC["circ7"] + 0.02, 0.6)               # círculo no 7 / página vira pro 07
+add("pop", SC["brinde"] - 0.02, 0.7)                # 1 AULA DE BRINDE
+add("click", SC["circ7"] + 0.02, 0.6)               # troca do 15 pro 7
 add("swish", SC["circ7"] - 0.02, 0.15, align=0.41)
 add("pop", SC["circ7"] + 0.32, 0.5)                 # faixa MARCAÇÃO ATÉ 07/12
 add("swish", SC["pin"] - 0.14, 0.2, align=0.41)     # tachinha caindo
