@@ -4,19 +4,19 @@ Reels de 27 s (1080x1920, 30 fps, -14 LUFS) feito com os 5 takes do Drive (4K 12
 
 - **Base**: `prep.py` corta as sobras de cada take e junta tudo em 1080x1920 / 30 fps (`base.mov`).
 - **Tempo das palavras**: alinhamento forçado (`../alinhar.py`, texto em `dados/texto.txt`).
-- **Gancho**: selo "PROMOÇÃO DE NATAL" já entra no 1º quadro, presente cai no "presente de Natal", treme e solta a
-  **CNH** com raios e brilho no "tão sonhada CNH?". Zoom de impacto na abertura.
+- **Gancho**: selo minimalista "PROMOÇÃO DE NATAL" abaixo do rosto (não cobre a cabeça), presente cai no
+  "presente de Natal", treme e solta a **CNH** no "tão sonhada CNH?". Zoom de impacto na abertura.
 - **"Não é sorteio"**: carimbo com tremida da câmera.
-- **Cena verde (paleta da Lara, com luzinhas, neve e bokeh)** abrindo e fechando em círculo:
-  "matriculados de DEZEMBRO" → pacote de **5 aulas** (5 volantes) **+1 aula grátis** (presente laranja com anéis) →
-  pacote de **10 aulas** (10 volantes) **+3 aulas grátis**.
-- **Calendário de dezembro/2026** entra no "repetir o exame": o **15** é circulado e ganha a etiqueta
-  "1 AULA DE BRINDE"; no "marcação vai até o dia 7" o **7** é circulado, o **grampo** fixa o dia (som de grampeador) e
-  entra a faixa "MARCAÇÃO ATÉ 07/12".
-- **Final**: logo da Lara + presente que abre com confete.
+- **Cena verde (paleta da Lara, limpa, só com neve leve)** abrindo e fechando em círculo:
+  "matriculados de DEZEMBRO" → pacote de **5 aulas** (bolinhas numeradas 1–5) **+1 aula grátis** (bolinha laranja
+  com anéis) → pacote de **10 aulas** (1–10) **+3 aulas grátis**.
+- **Calendário de dezembro/2026** entra no "repetir o exame", com a legenda passando para **acima da cabeça**:
+  o **15** é circulado e ganha a etiqueta "1 AULA DE BRINDE"; no "marcação" o **7** é circulado e entra a faixa
+  "MARCAÇÃO ATÉ 07/12"; no "dia 7" uma **tachinha** cai e crava no dia.
+- **Final**: logo da Lara.
 - **Legenda constante**: Montserrat + destaques em Archivo Black verde com contorno branco.
 - **Áudio**: voz tratada, trilha "Christmas Gifts" (Mixkit) ~17 dB abaixo da voz, pops, cliques, sino, brilho,
-  carimbo e grampeador.
+  carimbo e tachinha (clique + batida).
 
 ## Render
 ```bash

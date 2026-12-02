@@ -12,7 +12,7 @@ W = lambda i: words[i]["s"]
 E = lambda i: words[i]["e"]
 
 # ---- legenda constante: (pequenas, destaques, posição) ----
-#  pos: "normal" (peito), "alto" (acima do calendário) | hidden: escondida (cena cobre)
+#  pos: "gancho" (abaixo do selo), "normal" (peito), "alto" (acima da cabeça, durante o calendário) | hidden: escondida
 PH = [
     (range(0, 4), [4, 5, 6], "gancho"),        # e se o seu PRESENTE DE NATAL
     (range(7, 9), [9, 10], "gancho"),          # fosse mais UM PASSO
@@ -35,22 +35,9 @@ def small_txt(t):
 def hl_txt(t):
     return re.sub(r"[.,]+$", "", t).upper()
 
-phrases = []
-for sm, hl, pos in PH:
-    ws = [{"t": small_txt(words[i]["w"]), "s": W(i), "hl": False} for i in sm]
-    ws += [{"t": hl_txt(words[i]["w"]), "s": W(i), "hl": True} for i in hl]
-    idx = list(sm) + hl
-    phrases.append({"start": round(ws[0]["s"] - 0.06, 3), "lastEnd": E(idx[-1]), "words": ws, "pos": pos,
-                    "hidden": pos == "hidden"})
-for k, p in enumerate(phrases):
-    nxt = phrases[k + 1]["start"] if k + 1 < len(phrases) else 999
-    p["end"] = round(min(nxt - 0.08, p["lastEnd"] + 0.6), 3)
-phrases[2]["end"] = round(CLIPS[1] + 0.05, 3)      # "CNH?" sai no corte
-phrases[-1]["end"] = NFRAMES / FPS + 1
-
 # ---- cenas ----
 SC = {
-    "badge": -0.12,                       # selo PROMOÇÃO DE NATAL já entrando no 1º quadro
+    "badge": 0.0,                         # selo PROMOÇÃO DE NATAL (abaixo do rosto) entra no 1º quadro
     "giftDrop": W(4) - 0.45,              # presente cai e aterrissa no "presente"
     "cnh": W(15),                         # CNH sai da caixa
     "stamp": W(16),                       # carimbo NÃO É SORTEIO
@@ -58,10 +45,26 @@ SC = {
     "irisOut": [W(55) - 0.25, W(55) + 0.10],  # e fecha em "aí" (ele volta pra câmera)
     "calIn": W(56) - 0.05,                # calendário entra em "que vai repetir..."
     "circ15": W(63), "brinde": W(70),
-    "circ7": W(77), "grampo": W(82),
-    "calOut": CLIPS[4] + 0.38,            # segura o calendário pra faixa MARCAÇÃO ATÉ 07/12 ser lida
-    "logo": W(89), "giftEnd": W(94), "confete": W(96),
+    "circ7": W(77), "pin": W(82),         # tachinha crava no "7"
+    "calOut": CLIPS[4] + 0.35,            # segura o calendário (atravessa o corte) e sai antes da próxima legenda
+    "logo": W(89),
 }
+
+phrases = []
+for sm, hl, pos in PH:
+    ws = [{"t": small_txt(words[i]["w"]), "s": W(i), "hl": False} for i in sm]
+    ws += [{"t": hl_txt(words[i]["w"]), "s": W(i), "hl": True} for i in hl]
+    idx = list(sm) + hl
+    st = ws[0]["s"] - 0.06
+    if idx[0] == 83:                       # "entre em contato…": espera o calendário sair de cena
+        st = max(st, SC["calOut"] + 0.24)
+    phrases.append({"start": round(st, 3), "lastEnd": E(idx[-1]), "words": ws, "pos": pos,
+                    "hidden": pos == "hidden"})
+for k, p in enumerate(phrases):
+    nxt = phrases[k + 1]["start"] if k + 1 < len(phrases) else 999
+    p["end"] = round(min(nxt - 0.08, p["lastEnd"] + 0.6), 3)
+phrases[2]["end"] = round(CLIPS[1] + 0.05, 3)      # "CNH?" sai no corte
+phrases[-1]["end"] = NFRAMES / FPS + 1
 
 # ---- zoom do vídeo por take (centro no rosto/tronco) ----
 zoom, cy = [], []
@@ -103,7 +106,7 @@ def add(name, t, vol, align=0.0):
     sfx.append({"name": name, "t": round(t - align, 3), "vol": vol})
 
 add("natal_revela", 0.0, 0.45)
-add("pop", 0.02, 0.7)                                # selo PROMOÇÃO DE NATAL
+add("pop_soft", 0.04, 0.5)                           # selo PROMOÇÃO DE NATAL
 add("whoosh", 0.12, 0.35, align=1.07)
 add("swish", SC["giftDrop"] + 0.05, 0.25, align=0.41)
 add("pop", SC["giftDrop"] + 0.30, 0.8)               # presente aterrissa
@@ -133,14 +136,14 @@ add("whoosh", SC["calIn"] + 0.2, 0.4, align=1.07)   # calendário entra
 add("click", SC["circ15"] + 0.02, 0.6)              # círculo no 15
 add("pop", SC["brinde"] - 0.02, 0.7); add("brilho_curto", SC["brinde"] + 0.05, 0.5)
 add("click", SC["circ7"] + 0.02, 0.6)               # círculo no 7
-add("grampeador", SC["grampo"] - 0.05, 1.0)         # grampo fixa o 7
-add("pop_soft", SC["grampo"] + 0.15, 0.5)
+add("pop", SC["circ7"] + 0.32, 0.5)                 # faixa MARCAÇÃO ATÉ 07/12
+add("swish", SC["pin"] - 0.14, 0.2, align=0.41)     # tachinha caindo
+add("click", SC["pin"], 0.85)                       # tachinha crava no 7
+add("carimbo", SC["pin"], 0.3)
+add("pop_soft", SC["pin"] + 0.12, 0.4)
 add("swish", SC["calOut"], 0.3, align=0.41)
 add("sino_natal", SC["logo"] - 0.05, 0.45)          # logo
 add("pop", SC["logo"], 0.6)
-add("swish", SC["giftEnd"], 0.25, align=0.41)
-add("poof", SC["confete"] - 0.02, 0.8)              # confete
-add("pop", SC["confete"], 0.6)
 
 out = {"fps": FPS, "nframes": NFRAMES, "segs": [[0, NFRAMES]], "clips": CLIPS, "words": words, "phrases": phrases,
        "sc": SC, "zoom": zoom, "cy": cy, "videoX": videoX, "videoY": videoY, "speed": [0] * NFRAMES, "sfx": sfx}
