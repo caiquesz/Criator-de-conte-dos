@@ -4,19 +4,23 @@ Reels de 27 s (1080x1920, 30 fps, -14 LUFS) feito com os 5 takes do Drive (4K 12
 
 - **Base**: `prep.py` corta as sobras de cada take e junta tudo em 1080x1920 / 30 fps (`base.mov`).
 - **Tempo das palavras**: alinhamento forçado (`../alinhar.py`, texto em `dados/texto.txt`).
-- **Gancho**: selo minimalista "PROMOÇÃO DE NATAL" abaixo do rosto (não cobre a cabeça), presente cai no
-  "presente de Natal", treme e solta a **CNH** no "tão sonhada CNH?". Zoom de impacto na abertura.
-- **"Não é sorteio"**: carimbo com tremida da câmera.
-- **Cena verde (paleta da Lara, limpa, só com neve leve)** abrindo e fechando em círculo:
+- **Gancho**: selo minimalista "PROMOÇÃO DE NATAL" acima da cabeça do Bruno (o zoom do take 1 fica ancorado no
+  topo da cabeça pra sobrar espaço), presente pequeno cai no "presente de Natal", treme e solta a **CNH** no
+  "tão sonhada CNH?".
+- **"Não é sorteio"**: legenda normal (sem card).
+- **Cena verde (paleta da Lara)** abrindo e fechando em círculo:
   "matriculados de DEZEMBRO" → pacote de **5 aulas** (bolinhas numeradas 1–5) **+1 aula grátis** (bolinha laranja
   com anéis) → pacote de **10 aulas** (1–10) **+3 aulas grátis**.
-- **Calendário de dezembro/2026** entra no "repetir o exame", com a legenda passando para **acima da cabeça**:
-  o **15** é circulado e ganha a etiqueta "1 AULA DE BRINDE"; no "marcação" o **7** é circulado e entra a faixa
-  "MARCAÇÃO ATÉ 07/12"; no "dia 7" uma **tachinha** cai e crava no dia.
-- **Final**: logo da Lara.
-- **Legenda constante**: Montserrat + destaques em Archivo Black verde com contorno branco.
-- **Áudio**: voz tratada, trilha "Christmas Gifts" (Mixkit) ~17 dB abaixo da voz, pops, cliques, sino, brilho,
-  carimbo e tachinha (clique + batida).
+- **Calendário** pequeno, no peito (não cobre o rosto), com a legenda passando para **acima da cabeça**. Dois modos
+  (`overlay.html?cal=dia` é o padrão; `OV_QS=cal=mes node render_overlay.js …` gera o outro):
+  - `dia`: folhinha "DEZEMBRO / 15 / terça-feira"; o 15 é circulado e entra "1 AULA DE BRINDE"; no "marcação" a
+    página vira pro **07**, entra "MARCAÇÃO ATÉ 07/12"; no "dia 7" o 07 é circulado e uma **tachinha** crava a folha.
+  - `mes`: o mês inteiro em ~60% do tamanho, com 15 e 7 circulados e a mesma tachinha no 7.
+- **Final**: sem logo.
+- **Legenda constante**: Montserrat; destaques em Montserrat ExtraBold verde com contorno branco fino. Os destaques
+  entram centralizados (a linha cresce a partir do meio).
+- **Áudio**: voz tratada, trilha "Christmas Gifts" (Mixkit) ~17 dB abaixo da voz, efeitos baixos (pops, cliques,
+  sino, brilho, tachinha).
 
 ## Render
 ```bash
@@ -27,5 +31,6 @@ python3 timeline.py dados/palavras.json timeline.json
 node render_overlay.js /tmp/ov 4
 python3 audio.py base.mov /tmp/audio.wav
 python3 composite.py base.mov /tmp/ov /tmp/audio.wav promo_natal_lara.mp4
+# versão com o mês inteiro: OV_QS=cal=mes node render_overlay.js /tmp/ov_mes 4
 ```
 Ajustes: tempos das cenas em `SC` (`timeline.py`), visual em `overlay.html` (`build`/`render`).

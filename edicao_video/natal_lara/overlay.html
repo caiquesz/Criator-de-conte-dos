@@ -16,16 +16,14 @@ html, body { margin: 0; background: transparent; }
 
 /* legenda constante */
 .phrase { position: absolute; left: 0; width: 1080px; text-align: center; }
-.phrase .l1 { font-family: "Montserrat"; font-weight: 600; font-size: 52px; line-height: 1.15; color: #fff;
+.phrase .l1 { font-family: "Montserrat"; font-weight: 600; font-size: 46px; line-height: 1.15; color: #fff;
   text-shadow: 0 2px 12px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.4); white-space: nowrap; }
 .phrase .l1 .w { margin: 0 .13em; }
-.phrase .l2 { font-family: "Archivo Black"; font-size: 104px; line-height: 1; color: var(--verde); text-transform: uppercase;
-  -webkit-text-stroke: 14px #fff; paint-order: stroke fill; white-space: nowrap; margin-top: 8px;
-  filter: drop-shadow(0 8px 16px rgba(0,0,0,.35)); }
-.phrase .l2 .w { margin: 0 .17em; }
+.phrase .l2 { font-family: "Montserrat"; font-weight: 800; font-size: 76px; line-height: 1.05; color: var(--verde); text-transform: uppercase;
+  -webkit-text-stroke: 8px #fff; paint-order: stroke fill; white-space: nowrap; margin-top: 2px; letter-spacing: -.005em;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.28)); }
+.phrase .l2 .w { margin: 0 .12em; }
 
-/* neve */
-.flake { position: absolute; border-radius: 50%; background: #fff; }
 
 /* painel verde (cena informativa) */
 #panel { position: absolute; inset: 0; display: none;
@@ -35,10 +33,10 @@ html, body { margin: 0; background: transparent; }
 .tok.bonus { background: var(--laranja); }
 .tok span { font-family: "Archivo Black"; color: var(--verde); line-height: 1; }
 .tok.bonus span { color: var(--creme); }
-.selo { display: flex; align-items: center; gap: 18px; padding: 16px 34px 14px; border-radius: 60px;
-  background: rgba(30,74,48,.78); border: 3px solid rgba(255,247,238,.85); box-shadow: 0 10px 26px rgba(0,0,0,.25);
-  font-family: "Montserrat"; font-weight: 800; font-size: 38px; letter-spacing: .16em; color: var(--creme); white-space: nowrap; }
-.selo i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--pessego); }
+.selo { display: flex; align-items: center; gap: 14px; padding: 11px 26px 9px; border-radius: 60px;
+  background: rgba(30,74,48,.78); border: 2px solid rgba(255,247,238,.85); box-shadow: 0 8px 20px rgba(0,0,0,.22);
+  font-family: "Montserrat"; font-weight: 800; font-size: 30px; letter-spacing: .16em; color: var(--creme); white-space: nowrap; }
+.selo i { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--pessego); }
 .pill { display: inline-block; background: var(--laranja); color: var(--creme); font-family: "Archivo Black"; font-size: 76px;
   padding: 22px 46px 18px; border-radius: 80px; box-shadow: 0 14px 30px rgba(0,0,0,.28); white-space: nowrap; }
 .ring { position: absolute; border-radius: 50%; border: 8px solid var(--pessego); }
@@ -47,27 +45,32 @@ html, body { margin: 0; background: transparent; }
 .cal { width: 880px; border-radius: 36px; background: var(--creme); box-shadow: 0 30px 70px rgba(0,0,0,.4); overflow: visible; position: relative; }
 .cal .hd { height: 150px; border-radius: 36px 36px 0 0; background: var(--verde); display: flex; align-items: center; justify-content: center;
   font-family: "Archivo Black"; color: var(--creme); font-size: 74px; letter-spacing: .02em; position: relative; }
-.cal .ringb { position: absolute; top: -28px; width: 26px; height: 70px; border-radius: 13px; background: #C9CDD3; box-shadow: inset -5px 0 0 #9AA0A8; }
+.ringb { z-index: 4;  position: absolute; top: -28px; width: 26px; height: 70px; border-radius: 13px; background: #C9CDD3; box-shadow: inset -5px 0 0 #9AA0A8; }
 .cal .wd, .cal .row { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 30px; }
 .cal .wd div { text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 34px; color: var(--verde); padding: 22px 0 8px; }
 .cal .row div { text-align: center; font-family: "Montserrat"; font-weight: 700; font-size: 50px; color: #2B2A3A; height: 96px; line-height: 96px; position: relative; }
 .cal .row div.dom { color: var(--laranja); }
 .cal .row div.vazio { color: transparent; }
 .cal .ft { height: 30px; }
-.tag { background: var(--laranja); color: var(--creme); font-family: "Archivo Black"; font-size: 40px; padding: 14px 26px 10px; border-radius: 14px;
-  box-shadow: 0 10px 22px rgba(0,0,0,.25); white-space: nowrap; }
-.banner { background: var(--verde); color: var(--creme); font-family: "Archivo Black"; font-size: 64px; padding: 20px 40px 14px; border-radius: 22px;
-  box-shadow: 0 14px 30px rgba(0,0,0,.3); white-space: nowrap; }
-.stamp { font-family: "Archivo Black"; font-size: 112px; line-height: .95; color: var(--laranja); text-align: center;
-  border: 12px solid var(--laranja); border-radius: 22px; padding: 26px 40px 20px; background: rgba(255,247,238,.92);
-  box-shadow: 0 16px 40px rgba(0,0,0,.35); white-space: nowrap; }
-.logo { background: #fff; border-radius: 40px; padding: 26px 44px; box-shadow: 0 14px 34px rgba(0,0,0,.3); }
+.tag { background: var(--verde); color: var(--creme); font-family: "Montserrat"; font-weight: 800; font-size: 34px; letter-spacing: .04em;
+  padding: 11px 24px 9px; border-radius: 40px; box-shadow: 0 8px 20px rgba(0,0,0,.22); white-space: nowrap; }
+.banner { background: var(--verde); color: var(--creme); font-family: "Montserrat"; font-weight: 800; font-size: 38px; letter-spacing: .03em;
+  padding: 12px 28px 10px; border-radius: 40px; box-shadow: 0 8px 20px rgba(0,0,0,.25); white-space: nowrap; }
+/* calendário de um dia só (folhinha) */
+.dia { width: 400px; height: 400px; border-radius: 30px; background: var(--creme); box-shadow: 0 24px 50px rgba(0,0,0,.35); position: relative; }
+.dia .dhd { position: relative; z-index: 3; height: 100px; border-radius: 30px 30px 0 0; background: var(--verde); display: flex; align-items: center;
+  justify-content: center; font-family: "Montserrat"; font-weight: 800; font-size: 44px; letter-spacing: .1em; color: var(--creme); }
+.dia .pg { position: absolute; left: 0; top: 100px; width: 400px; height: 300px; border-radius: 0 0 30px 30px; background: var(--creme);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; transform-origin: 50% 0; backface-visibility: hidden;
+  border-top: 3px dashed rgba(52,119,76,.25); box-sizing: border-box; }
+.dia .num { font-family: "Montserrat"; font-weight: 800; font-size: 178px; line-height: .9; letter-spacing: -.03em; color: #2B2A3A; }
+.dia .wdn { font-family: "Montserrat"; font-weight: 700; font-size: 28px; letter-spacing: .14em; color: var(--verde); margin-top: 12px; }
+.dia .dring { position: absolute; left: 0; top: 0; overflow: visible; z-index: 2; }
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="panel"></div>
-  <div id="snow"></div>
   <div id="over"></div>
   <div id="caps"></div>
 </div>
@@ -83,6 +86,7 @@ const ebounce = p => { p = clamp(p); const n = 7.5625, d = 2.75;
 const prog = (t, t0, d) => clamp((t - t0) / d);
 const W = i => TL.words[i].s;
 const SC = TL.sc;
+const CALMODE = new URLSearchParams(location.search).get('cal') || 'dia';   // 'dia' (folhinha) ou 'mes' (mês inteiro)
 
 function el(html, parent, cls = 'abs') { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; parent.appendChild(d); return d; }
 function set(n, { x = 0, y = 0, s = 1, sx = 1, sy = 1, r = 0, o = 1, b = 0, ax = '-50%', ay = '-50%' } = {}) {
@@ -103,11 +107,6 @@ function pop(t, tin, tout = 1e9, d = .36) {
 }
 
 /* ---------- desenhos ---------- */
-const WHEEL = (c = '#34774C', sz = 84) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="11"/>
-  <circle cx="50" cy="50" r="11" fill="${c}"/><path d="M 12 46 Q 50 36 88 46" fill="none" stroke="${c}" stroke-width="10"/><path d="M 50 58 L 50 88" stroke="${c}" stroke-width="10"/></svg>`;
-const GIFT_ICON = (sz = 80) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><rect x="14" y="44" width="72" height="46" rx="6" fill="#FFF7EE"/>
-  <rect x="8" y="30" width="84" height="18" rx="5" fill="#FFF7EE"/><rect x="45" y="30" width="10" height="60" fill="#34774C"/>
-  <path d="M50 30 C 36 10, 18 18, 30 30 Z M50 30 C 64 10, 82 18, 70 30 Z" fill="#FFF7EE"/></svg>`;
 let GB = 0;
 function giftBox(w = 320) {
   const id = 'gb' + (GB++);
@@ -129,9 +128,6 @@ const CNH = `<svg width="400" height="260" viewBox="0 0 400 260"><rect x="4" y="
   <rect x="34" y="152" width="180" height="14" rx="7" fill="#FFF7EE" opacity=".6"/><rect x="34" y="200" width="240" height="12" rx="6" fill="#FFF7EE" opacity=".4"/>
   <rect x="270" y="40" width="96" height="124" rx="12" fill="#FFF7EE"/><circle cx="318" cy="88" r="22" fill="#34774C"/><path d="M 284 160 q 34 -50 68 0" fill="#34774C"/>
   <circle cx="350" cy="214" r="24" fill="#E2733A"/><path d="M 338 214 l 8 8 l 15 -16" fill="none" stroke="#FFF7EE" stroke-width="6" stroke-linecap="round"/></svg>`;
-const RAYS_UNUSED = `<svg width="900" height="900" viewBox="-450 -450 900 900">${[...Array(16)].map((_, k) => {
-  const a = k / 16 * Math.PI * 2, b = a + .09; return `<path d="M0 0 L ${450 * Math.cos(a)} ${450 * Math.sin(a)} L ${450 * Math.cos(b)} ${450 * Math.sin(b)} Z" fill="#FFF3C8" opacity=".55"/>`; }).join('')}
-  <circle r="120" fill="#FFF3C8" opacity=".5"/></svg>`;
 // tachinha (pushpin) inclinada; a ponta da agulha fica no centro de baixo do SVG
 const PIN = `<svg width="150" height="230" viewBox="0 0 150 230" style="overflow:visible">
   <defs><linearGradient id="pinG" x1="0" x2="1"><stop offset="0" stop-color="#F59A63"/><stop offset=".45" stop-color="#E2733A"/><stop offset="1" stop-color="#A9481C"/></linearGradient>
@@ -156,26 +152,13 @@ function build() {
   const S = document.getElementById('stage');
   const over = document.getElementById('over'), panel = document.getElementById('panel');
 
-  // neve (determinística)
-  N.flakes = [];
-  const snow = document.getElementById('snow');
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let k = 0; k < 70; k++) {
-    const d = document.createElement('div'); d.className = 'flake'; const r = 4 + rnd() * 9;
-    d.style.width = d.style.height = r + 'px'; snow.appendChild(d);
-    N.flakes.push({ n: d, x: rnd() * 1080, y: rnd() * 1920, v: 60 + rnd() * 110, a: 10 + rnd() * 30, f: .5 + rnd(), ph: rnd() * 6, o: .45 + rnd() * .5, r });
-  }
-
   // ===== gancho: presente + CNH =====
-  const g = giftBox(330);
+  const g = giftBox(230);
   N.gBox = el(g.box, over); N.gLid = el(g.lid, over);
   N.cnh = el(CNH, over);
 
-  // ===== selo do gancho (minimalista, abaixo do rosto) =====
+  // ===== selo do gancho (minimalista, acima da cabeça) =====
   N.badge = el(`<div class="selo"><i></i>PROMOÇÃO DE NATAL<i></i></div>`, over);
-
-  // ===== carimbo =====
-  N.stamp = el(`<div class="stamp">NÃO É<br>SORTEIO!</div>`, over);
 
   // ===== painel verde =====
   // A1: dezembro
@@ -201,6 +184,23 @@ function build() {
   N.pill3 = el(`<div class="pill">+3 AULAS GRÁTIS</div>`, panel);
 
   // ===== calendário (dezembro/2026 começa numa terça) =====
+  if (CALMODE === 'dia') {
+    N.day = el(`<div class="dia"><div class="ringb" style="left:96px"></div><div class="ringb" style="left:278px"></div>
+        <div class="dhd">DEZEMBRO</div>
+        <div class="pg" id="pg15"><div class="num">15</div><div class="wdn">TERÇA-FEIRA</div></div>
+        <div class="pg" id="pg7"><div class="num">07</div><div class="wdn">SEGUNDA-FEIRA</div></div>
+        <svg id="r15" class="dring" width="400" height="400"><path d="" fill="none" stroke="#E2733A" stroke-width="9" stroke-linecap="round"/></svg>
+        <svg id="r7" class="dring" width="400" height="400"><path d="" fill="none" stroke="#34774C" stroke-width="10" stroke-linecap="round"/></svg>
+      </div>`, over);
+    const D = N.day.firstChild;
+    N.pg15 = D.querySelector('#pg15'); N.pg7 = D.querySelector('#pg7');
+    N.dayTag = el(`<div class="tag">1 AULA DE BRINDE</div>`, over);
+    N.dayBanner = el(`<div class="banner">MARCAÇÃO ATÉ 07/12</div>`, over);
+    N.pinSh = el(`<div style="width:70px;height:22px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(5px)"></div>`, D, 'abs');
+    N.pin = el(PIN, D, 'abs'); N.pin.style.transformOrigin = '50% 100%'; N.pin.style.zIndex = 5; N.pinSh.style.zIndex = 5;
+    N.pin.firstChild.style.transform = 'scaleX(-1)';   // cabeça da tachinha pra direita, sem cobrir o "DEZEMBRO"
+    return;
+  }
   const wd = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
   let cells = [], day = 1;
   for (let r = 0; r < 5; r++) { const row = [];
@@ -212,13 +212,11 @@ function build() {
       <svg id="c15" style="position:absolute;overflow:visible" width="10" height="10"><path d="" fill="none" stroke="#E2733A" stroke-width="9" stroke-linecap="round"/></svg>
       <svg id="c7" style="position:absolute;overflow:visible" width="10" height="10"><path d="" fill="none" stroke="#34774C" stroke-width="10" stroke-linecap="round"/></svg>
     </div>`, over);
-  N.calGift = el(`<div class="tag" style="font-size:42px;background:var(--verde)">1 AULA DE BRINDE</div>`, N.cal.firstChild, 'abs');
+  N.calGift = el(`<div class="tag" style="font-size:56px">1 AULA DE BRINDE</div>`, N.cal.firstChild, 'abs');
   N.pinSh = el(`<div style="width:70px;height:22px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(5px)"></div>`, N.cal.firstChild, 'abs');
   N.pin = el(PIN, N.cal.firstChild, 'abs'); N.pin.style.transformOrigin = '50% 100%';
-  N.banner = el(`<div class="banner">MARCAÇÃO ATÉ 07/12</div>`, N.cal.firstChild, 'abs');
+  N.banner = el(`<div class="banner" style="font-size:62px">MARCAÇÃO ATÉ 07/12</div>`, N.cal.firstChild, 'abs');
 
-  // ===== final =====
-  N.logo = el(`<div class="logo"><img src="assets/logo_lara.png" style="height:150px;display:block"></div>`, over);
 }
 
 /* ---------- legenda ---------- */
@@ -235,8 +233,8 @@ function buildCaptions() {
     if (l1.childNodes.length) d.appendChild(l1);
     if (l2.childNodes.length) d.appendChild(l2);
     caps.appendChild(d);
-    if (l2.childNodes.length && l2.scrollWidth > 940) l2.style.fontSize = (104 * 940 / l2.scrollWidth) + 'px';
-    const Y = p.pos === 'alto' ? 268 : p.pos === 'gancho' ? 905 : 1120;
+    if (l2.childNodes.length && l2.scrollWidth > 940) l2.style.fontSize = (76 * 940 / l2.scrollWidth) + 'px';
+    const Y = p.pos === 'alto' ? 268 : p.pos === 'gancho' ? 880 : 1120;
     if (p.pos === 'alto') l1.style.textShadow = '0 2px 10px rgba(0,0,0,.8), 0 0 4px rgba(0,0,0,.6)';
     const l1h = l1.childNodes.length ? l1.offsetHeight : 0;
     d.style.top = (Y - (l1h ? l1h / 2 : 0)) + 'px';
@@ -251,7 +249,9 @@ function renderCaptions(t) {
     d.style.opacity = (1 - eo(q)).toFixed(3); d.style.transform = `translateY(${(-ei(q) * 18).toFixed(1)}px)`;
     ws.forEach(w => {
       const pr = prog(t, w.t - .05, w.hl ? .3 : .26);
-      if (pr <= 0) { w.n.style.visibility = 'hidden'; return; }
+      // destaques entram centralizados (a linha cresce a partir do meio)
+      if (pr <= 0) { if (w.hl) w.n.style.display = 'none'; else w.n.style.visibility = 'hidden'; return; }
+      if (w.hl) w.n.style.display = 'inline-block';
       w.n.style.visibility = 'visible';
       const s = w.hl ? .5 + .5 * eback(pr, 2.4) : 1;
       w.n.style.transform = `translateY(${((1 - eo(pr)) * (w.hl ? 0 : 26)).toFixed(1)}px) scale(${s.toFixed(3)})`;
@@ -264,36 +264,24 @@ function renderCaptions(t) {
 /* ---------- render ---------- */
 function render(f) {
   const t = f / TL.fps;
-  // neve: leve sobre o vídeo, mais forte no painel
-  const inPanel = t > SC.irisIn[0] && t < SC.irisOut[1];
-  N.flakes.forEach((F, k) => {
-    const y = ((F.y + F.v * t) % 2000) - 40, x = F.x + Math.sin(t * F.f + F.ph) * F.a;
-    const show = inPanel || k % 2 === 0;
-    set(F.n, { x, y, o: show ? F.o * (inPanel ? 1 : .75) : 0, ax: '0px', ay: '0px' });
-  });
-
   // ===== gancho =====
   const gd = prog(t, SC.giftDrop, .55), gOut = ei(prog(t, TL.clips[1] - .08, .3));
-  const shake = t > W(9) && t < SC.cnh ? Math.sin(t * 46) * 4 * clamp((t - W(9)) / 1.2) : 0;
-  const bx = 540, by = 1600;
+  const shake = t > W(9) && t < SC.cnh ? Math.sin(t * 46) * 3 * clamp((t - W(9)) / 1.2) : 0;
+  const bx = 540, by = 1590;
   const land = gd < 1 ? (1 - ebounce(gd)) : 0;
   const squash = gd > .35 && gd < .62 ? Math.sin((gd - .35) / .27 * Math.PI) * .12 : 0;
   set(N.gBox, { x: bx + shake, y: by - land * 1500 + gOut * 600, sx: 1 + squash, sy: 1 - squash, o: gd > 0 ? 1 - clamp(gOut * 2) : 0, r: shake * .6 });
   const lidT = prog(t, SC.cnh - .04, .5);
-  set(N.gLid, { x: bx + shake - lidT * 360, y: by - 150 - land * 1500 - lidT * 620 + lidT * lidT * 500 + gOut * 600, r: -lidT * 75 + shake,
+  set(N.gLid, { x: bx + shake - lidT * 250, y: by - 105 - land * 1500 - lidT * 440 + lidT * lidT * 350 + gOut * 600, r: -lidT * 75 + shake,
                 sx: 1 + squash * .6, sy: 1 - squash * .6, o: gd > 0 ? (1 - clamp(lidT * 1.4 - .4)) * (1 - clamp(gOut * 2)) : 0 });
   const cp = prog(t, SC.cnh, .5);
-  set(N.cnh, { x: 540, y: 1520 - eback(cp, 1.4) * 250 + gOut * 600, s: (.3 + .85 * eback(cp, 1.6)) * (1 - .3 * gOut), r: (1 - eo(cp)) * -25 + Math.sin(t * 3) * 2,
+  set(N.cnh, { x: 540, y: 1540 - eback(cp, 1.4) * 200 + gOut * 600, s: (.25 + .5 * eback(cp, 1.6)) * (1 - .3 * gOut), r: (1 - eo(cp)) * -25 + Math.sin(t * 3) * 2,
                o: cp > 0 ? clamp(cp * 4) * (1 - clamp(gOut * 2)) : 0 });
 
   // ===== selo do gancho (entra no 1º quadro, balança, sai no corte) =====
   const bp = prog(t, SC.badge, .45), bo = ei(prog(t, TL.clips[1] - .12, .25));
-  set(N.badge, { x: 540, y: 790 + (1 - eo(bp)) * 30 - bo * 30, s: .85 + .15 * eo(bp),
+  set(N.badge, { x: 540, y: 330 + (1 - eo(bp)) * 24 - bo * 24, s: .85 + .15 * eo(bp),
                  o: clamp(bp * 2) * (1 - bo), b: (1 - eo(bp)) * 10 + bo * 8 });
-
-  // ===== carimbo =====
-  const st = prog(t, SC.stamp, .2), stOut = prog(t, SC.irisIn[1], .2);
-  set(N.stamp, { x: 540, y: 1060, s: 1 + 1.2 * (1 - eo(st)), r: -8, o: st > 0 ? clamp(st * 4) * (1 - stOut) : 0, b: (1 - eo(st)) * 8 });
 
   // ===== painel verde (abre/fecha em círculo) =====
   const P = document.getElementById('panel');
@@ -338,7 +326,41 @@ function render(f) {
   const ci = prog(t, SC.calIn, .55), co = ei(prog(t, SC.calOut, .26));
   const gr = prog(t, SC.pin - .16, .16);   // tachinha cai e crava no "7"
   const calShake = t > SC.pin && t < SC.pin + .25 ? Math.sin((t - SC.pin) * 90) * 6 * (1 - (t - SC.pin) / .25) : 0;
-  set(N.cal, { x: 540 + calShake, y: 1210 + (1 - eback(ci, 1.3)) * 900 + co * 900, r: -2 - 8 * (1 - eo(ci)) + co * 12, o: ci > 0 ? 1 - clamp(co * 1.5) : 0 });
+  const pinLand = ei(gr), pinBob = gr >= 1 ? Math.sin(clamp((t - SC.pin) / .22) * Math.PI) * .06 * (1 - clamp((t - SC.pin) / .22)) : 0;
+  const ringPath = (svg, cx, cy, p, rx, ry, rot) => {
+    let dd = ''; const n = 40, turns = 1.12;
+    for (let k = 0; k <= n * p; k++) { const a = -Math.PI / 2 + rot + k / n * Math.PI * 2 * turns; const wob = 1 + .04 * Math.sin(k * .9);
+      dd += (k ? 'L' : 'M') + (cx + Math.cos(a) * rx * wob).toFixed(1) + ' ' + (cy + Math.sin(a) * ry * wob).toFixed(1) + ' '; }
+    svg.querySelector('path').setAttribute('d', dd);
+  };
+  if (CALMODE === 'dia') {
+    // folhinha de um dia: 15 (brinde) -> vira a página pro 07 (marcação) -> tachinha crava
+    const DS = .9, cy0 = 1250 + (1 - eback(ci, 1.3)) * 900 + co * 900;
+    set(N.day, { x: 540 + calShake, y: cy0, s: DS, r: -2 - 8 * (1 - eo(ci)) + co * 12, o: ci > 0 ? 1 - clamp(co * 1.5) : 0 });
+    if (ci > 0) {
+      const D = N.day.firstChild;
+      const p15 = eo(prog(t, SC.circ15 - .05, .4)), flip = prog(t, SC.circ7 - .02, .38);
+      ringPath(D.querySelector('#r15'), 200, 225, p15, 150, 102, .3);
+      D.querySelector('#r15').style.opacity = (1 - clamp(flip * 2.5)).toFixed(3);
+      N.pg15.querySelector('.num').style.color = t > SC.circ15 + .1 ? '#E2733A' : '';
+      const ang = flip <= 0 ? 91 : 91 * (1 - eback(flip, 1.6));
+      N.pg7.style.display = flip > 0 ? 'flex' : 'none';
+      N.pg7.style.transform = `perspective(1100px) rotateX(${ang.toFixed(2)}deg)`;
+      N.pg7.style.boxShadow = `0 ${(10 * (1 - flip)).toFixed(1)}px 30px rgba(0,0,0,${(.25 * (1 - flip)).toFixed(3)})`;
+      const p7 = eo(prog(t, SC.dia7 - .05, .4));
+      ringPath(D.querySelector('#r7'), 200, 225, p7, 150, 102, -.2);
+      N.pg7.querySelector('.num').style.color = t > SC.pin ? '#34774C' : '';
+      const tipX = 348, tipY = 132;
+      set(N.pin, { x: tipX, y: tipY - (1 - pinLand) * 340, s: .95 * (1 + .5 * (1 - pinLand)) * (1 - pinBob), o: gr > 0 ? clamp(gr * 5) : 0, b: (1 - pinLand) * 6, ax: '-50%', ay: '-100%' });
+      set(N.pinSh, { x: tipX - 14 - (1 - pinLand) * 60, y: tipY + 4, s: .5 + .5 * pinLand, o: gr > 0 ? .9 * pinLand : 0 });
+    }
+    const below = cy0 + 200 * DS + 58;
+    let pp = pop(t, SC.brinde - .03, SC.circ7 - .05, .42);
+    set(N.dayTag, { x: 540 + calShake, y: below, s: pp.s, o: pp.o * (1 - clamp(co * 1.5)), b: pp.b });
+    pp = pop(t, SC.circ7 + .3, 1e9, .42);
+    set(N.dayBanner, { x: 540 + calShake, y: below, s: pp.s, o: pp.o * (1 - clamp(co * 1.5)), b: pp.b });
+  } else {
+  set(N.cal, { x: 540 + calShake, y: 1240 + (1 - eback(ci, 1.3)) * 900 + co * 900, s: .62, r: -2 - 8 * (1 - eo(ci)) + co * 12, o: ci > 0 ? 1 - clamp(co * 1.5) : 0 });
   if (ci > 0) {
     const cell = d => N.cal.querySelector(`[data-d="${d}"]`);
     const pos = d => { const c = cell(d); return { x: c.offsetLeft + c.offsetWidth / 2, y: c.offsetTop + c.offsetHeight / 2 }; };
@@ -368,11 +390,10 @@ function render(f) {
     set(N.pin, { x: tipX, y: tipY - (1 - land) * 340, s: 1.12 * (1 + .5 * (1 - land)) * (1 - bob), o: gr > 0 ? clamp(gr * 5) : 0, b: (1 - land) * 6, ax: '-50%', ay: '-100%' });
     set(N.pinSh, { x: tipX + 14 + (1 - land) * 60, y: tipY + 4, s: .5 + .5 * land, o: gr > 0 ? .9 * land : 0 });
     pp = pop(t, SC.circ7 + .3, 1e9, .42);
-    set(N.banner, { x: 440, y: N.cal.offsetHeight + 30, s: pp.s, o: pp.o, r: -2 });
+    set(N.banner, { x: 440, y: N.cal.offsetHeight + 40, s: pp.s, o: pp.o, r: -2 });
+  }
   }
 
-  // ===== final: logo =====
-  let pl = pop(t, SC.logo - .03, 1e9, .45); set(N.logo, { x: 540, y: 330, s: pl.s, o: pl.o });
 
   renderCaptions(t);
 }

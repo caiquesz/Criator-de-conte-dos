@@ -17,7 +17,7 @@ PH = [
     (range(0, 4), [4, 5, 6], "gancho"),        # e se o seu PRESENTE DE NATAL
     (range(7, 9), [9, 10], "gancho"),          # fosse mais UM PASSO
     (range(11, 15), [15], "gancho"),           # para a tão sonhada CNH?
-    (range(16, 19), [], "hidden"),             # não é sorteio (vira carimbo)
+    (range(16, 18), [18], "normal"),           # não é SORTEIO (legenda normal, sem card)
     # 19..52 -> cena verde (5+1 e 10+3)
     (range(53, 53), [53, 54, 55], "normal"),   # E VOCÊ AÍ
     (range(56, 60), [60], "alto"),             # que vai repetir o EXAME
@@ -37,17 +37,15 @@ def hl_txt(t):
 
 # ---- cenas ----
 SC = {
-    "badge": 0.0,                         # selo PROMOÇÃO DE NATAL (abaixo do rosto) entra no 1º quadro
+    "badge": 0.0,                         # selo PROMOÇÃO DE NATAL (acima da cabeça) entra no 1º quadro
     "giftDrop": W(4) - 0.45,              # presente cai e aterrissa no "presente"
     "cnh": W(15),                         # CNH sai da caixa
-    "stamp": W(16),                       # carimbo NÃO É SORTEIO
     "irisIn": [W(19) - 0.25, W(19) + 0.12],   # círculo verde abre a cena informativa
     "irisOut": [W(55) - 0.25, W(55) + 0.10],  # e fecha em "aí" (ele volta pra câmera)
     "calIn": W(56) - 0.05,                # calendário entra em "que vai repetir..."
     "circ15": W(63), "brinde": W(70),
-    "circ7": W(77), "pin": W(82),         # tachinha crava no "7"
+    "circ7": W(77), "dia7": W(81), "pin": W(82),   # marcação / dia / tachinha crava no "7"
     "calOut": CLIPS[4] + 0.35,            # segura o calendário (atravessa o corte) e sai antes da próxima legenda
-    "logo": W(89),
 }
 
 phrases = []
@@ -64,6 +62,7 @@ for k, p in enumerate(phrases):
     nxt = phrases[k + 1]["start"] if k + 1 < len(phrases) else 999
     p["end"] = round(min(nxt - 0.08, p["lastEnd"] + 0.6), 3)
 phrases[2]["end"] = round(CLIPS[1] + 0.05, 3)      # "CNH?" sai no corte
+phrases[3]["end"] = round(SC["irisIn"][0] + 0.1, 3)  # "não é SORTEIO" sai quando o círculo verde abre
 phrases[-1]["end"] = NFRAMES / FPS + 1
 
 # ---- zoom do vídeo por take (centro no rosto/tronco) ----
@@ -71,11 +70,11 @@ zoom, cy = [], []
 for f in range(NFRAMES):
     t = f / FPS
     if t < CLIPS[1]:                       # take 1: ele vem andando; soco de zoom na abertura
-        p = t / CLIPS[1]
-        z = 1.30 - 0.08 * p
+        p = t / CLIPS[1]                   # zoom ancorado no topo da cabeça: sobra espaço pro selo acima dela
+        z = 1.12 - 0.06 * p
         if t < 0.35:
-            z += 0.25 * (1 - t / 0.35) ** 2
-        c = 860
+            z += 0.15 * (1 - t / 0.35) ** 2
+        c = 440
     elif t < CLIPS[2]:                     # take 2: sentado
         z = 1.14 if t < SC["irisIn"][0] else 1.0
         c = 900
@@ -90,15 +89,7 @@ for f in range(NFRAMES):
         c = 820
     zoom.append(round(z, 4)); cy.append(c)
 
-# tremidinha no carimbo
 videoX, videoY = [0.0] * NFRAMES, [0.0] * NFRAMES
-import math
-for f in range(NFRAMES):
-    t = f / FPS
-    d = t - SC["stamp"]
-    if 0 <= d < 0.3:
-        a = 14 * (1 - d / 0.3)
-        videoX[f] = round(a * math.sin(d * 95), 2); videoY[f] = round(a * math.cos(d * 80), 2)
 
 # ---- SFX ----
 sfx = []
@@ -115,8 +106,6 @@ for k in range(4):
 add("sino_natal", SC["cnh"] - 0.02, 0.7)            # CNH sai do presente
 add("pop", SC["cnh"] + 0.05, 0.6)
 add("swish", CLIPS[1] - 0.05, 0.25, align=0.41)
-add("carimbo", SC["stamp"] - 0.01, 1.0)             # NÃO É SORTEIO
-add("click", SC["stamp"] + 0.02, 0.6)
 add("brilho", SC["irisIn"][0] + 0.15, 0.5, align=0.45)
 add("pop_soft", W(24) - 0.02, 0.5)                  # DEZEMBRO
 add("click", W(28) - 0.02, 0.5)                     # PACOTE DE 5
@@ -135,15 +124,14 @@ add("brilho", SC["irisOut"][0] + 0.1, 0.4, align=0.45)
 add("whoosh", SC["calIn"] + 0.2, 0.4, align=1.07)   # calendário entra
 add("click", SC["circ15"] + 0.02, 0.6)              # círculo no 15
 add("pop", SC["brinde"] - 0.02, 0.7); add("brilho_curto", SC["brinde"] + 0.05, 0.5)
-add("click", SC["circ7"] + 0.02, 0.6)               # círculo no 7
+add("click", SC["circ7"] + 0.02, 0.6)               # círculo no 7 / página vira pro 07
+add("swish", SC["circ7"] - 0.02, 0.15, align=0.41)
 add("pop", SC["circ7"] + 0.32, 0.5)                 # faixa MARCAÇÃO ATÉ 07/12
 add("swish", SC["pin"] - 0.14, 0.2, align=0.41)     # tachinha caindo
 add("click", SC["pin"], 0.85)                       # tachinha crava no 7
 add("carimbo", SC["pin"], 0.3)
 add("pop_soft", SC["pin"] + 0.12, 0.4)
 add("swish", SC["calOut"], 0.3, align=0.41)
-add("sino_natal", SC["logo"] - 0.05, 0.45)          # logo
-add("pop", SC["logo"], 0.6)
 
 out = {"fps": FPS, "nframes": NFRAMES, "segs": [[0, NFRAMES]], "clips": CLIPS, "words": words, "phrases": phrases,
        "sc": SC, "zoom": zoom, "cy": cy, "videoX": videoX, "videoY": videoY, "speed": [0] * NFRAMES, "sfx": sfx}

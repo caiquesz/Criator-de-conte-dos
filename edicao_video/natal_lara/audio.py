@@ -57,7 +57,7 @@ def load(name):
                                capture_output=True, check=True).stdout
             return np.frombuffer(b, np.float32).reshape(-1, 2)
     raise FileNotFoundError(name)
-cache, SFX_GAIN = {}, 0.45
+cache, SFX_GAIN = {}, 0.30   # efeitos mais baixos (pedido do cliente)
 for ev in TL["sfx"]:
     s = cache.setdefault(ev["name"], load(ev["name"]))
     i0 = int(round(ev["t"] * SR)); a0 = max(0, -i0); i0 = max(0, i0)

@@ -13,7 +13,7 @@ const path = require('path');
   fs.writeFileSync(path.join(__dirname, 'timeline.js'), 'window.TL = ' + JSON.stringify(tl) + ';');
   const frames = only || [...Array(tl.nframes).keys()];
   const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
-  const url = 'file://' + path.join(__dirname, 'overlay.html');
+  const url = 'file://' + path.join(__dirname, 'overlay.html') + (process.env.OV_QS ? '?' + process.env.OV_QS : '');   // ex.: OV_QS=cal=mes
   let next = 0, done = 0;
   const t0 = Date.now();
   async function worker() {
