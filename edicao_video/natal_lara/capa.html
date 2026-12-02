@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Capa do Reels (1080x1920). Fundo: um quadro do bruto passado em ?bg=<arquivo>. Texto dentro da área que aparece
+     no grid do perfil (3:4) e no feed (4:5). -->
+<style>
+@font-face { font-family: "Montserrat"; src: url("assets/Montserrat.ttf"); font-weight: 100 900; }
+html, body { margin: 0; background: #000; }
+#capa { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;
+  transform-origin: 540px 560px; transform: scale(1.08); }
+#sombra { position: absolute; left: 0; right: 0; bottom: 0; height: 1100px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.55) 100%); }
+#txt { position: absolute; left: 0; right: 0; top: 945px; text-align: center; color: #fff;
+  font-family: "Montserrat"; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+.l1 { font-weight: 600; font-size: 46px; letter-spacing: .01em; }
+.l2 { font-weight: 800; font-size: 96px; line-height: 1.05; letter-spacing: -.015em; margin: 14px 0 12px; white-space: nowrap; }
+.l3 { font-weight: 500; font-size: 42px; opacity: .95; }
+</style>
+</head>
+<body>
+<div id="capa">
+  <img id="bg">
+  <div id="sombra"></div>
+  <div id="txt">
+    <div class="l1">Promoção de Natal</div>
+    <div class="l2" id="big">Até 3 aulas grátis</div>
+    <div class="l3">na Autoescola Lara</div>
+  </div>
+</div>
+<script>
+document.getElementById('bg').src = new URLSearchParams(location.search).get('bg') || 'capa_frame.jpg';
+window.__ready = (async () => {
+  await document.fonts.load('800 50px Montserrat'); await document.fonts.load('600 50px Montserrat'); await document.fonts.ready;
+  const b = document.getElementById('big');
+  if (b.scrollWidth > 960) b.style.fontSize = (96 * 960 / b.scrollWidth).toFixed(1) + 'px';
+  const i = document.getElementById('bg'); if (!i.complete) await new Promise(r => { i.onload = r; i.onerror = r; });
+  return true;
+})();
+</script>
+</body>
+</html>

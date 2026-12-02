@@ -1,0 +1,127 @@
+"""Timeline do vídeo "Promoção de Natal — Auto Escola Lara".
+A base (base.mov) já é a junção dos 5 takes cortados (prep.py); aqui só entram legenda, cenas, zoom e SFX.
+uso: python3 timeline.py dados/palavras.json timeline.json"""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prep                       # takes, velocidade (1.1x) e quadros de cada take na base
+
+FPS = prep.FPS
+_nf = prep.clip_frames()
+NFRAMES = sum(_nf)                # base.mov em 1.1x: 743 quadros (24,77 s)
+CLIPS = [sum(_nf[:k]) / FPS for k in range(len(_nf) + 1)]   # início de cada take na base (+ fim)
+
+words = json.load(open(sys.argv[1]))
+W = lambda i: words[i]["s"]
+E = lambda i: words[i]["e"]
+
+# ---- legenda constante: (palavras, palavras, posição) — tudo no mesmo estilo simples, sem destaque ----
+#  pos: "gancho" (abaixo do selo), "normal" (peito), "alto" (acima da cabeça, durante o calendário) | hidden: escondida
+PH = [
+    (range(0, 4), [4, 5, 6], "gancho"),        # e se o seu PRESENTE DE NATAL
+    (range(7, 9), [9, 10], "gancho"),          # fosse mais UM PASSO
+    (range(11, 15), [15], "gancho"),           # para a tão sonhada CNH?
+    (range(16, 18), [18], "normal"),           # não é SORTEIO (legenda normal, sem card)
+    # 19..52 -> cena verde (5+1 e 10+3)
+    (range(53, 53), [53, 54, 55], "normal"),   # E VOCÊ AÍ
+    (range(56, 60), [60], "alto"),             # que vai repetir o EXAME
+    (range(61, 62), [62, 63], "alto"),         # nesse DIA 15
+    (range(64, 67), [67, 68, 69, 70], "alto"), # você já tem UMA AULA DE BRINDE
+    (range(71, 73), [], "alto"),               # da autoescola
+    (range(73, 77), [77], "alto"),             # e lembrando que a MARCAÇÃO
+    (range(78, 81), [81, 82], "alto"),         # vai até o DIA 7
+    (range(83, 88), [88, 89], "normal"),       # entre em contato com a AUTOESCOLA LARA
+    (range(90, 94), [94, 95, 96], "normal"),   # e aproveite o nosso PRESENTE DE NATAL
+    (range(97, 99), [], "normal"),             # para você
+]
+def txt(t):                                  # texto como foi falado, sem ponto/vírgula no fim
+    return re.sub(r"[.,]+$", "", t)
+
+# ---- cenas ----
+SC = {
+    "irisIn": [W(19) - 0.25, W(19) + 0.12],   # círculo verde abre a cena informativa
+    "irisOut": [W(55) - 0.25, W(55) + 0.10],  # e fecha em "aí" (ele volta pra câmera)
+    "calIn": W(56) - 0.05,                # calendário entra em "que vai repetir..."
+    "circ15": W(63), "brinde": W(70),
+    "circ7": W(77), "dia7": W(81), "pin": W(82),   # marcação / dia / tachinha crava no "7"
+    "calOut": CLIPS[4] + 0.35,            # segura o calendário (atravessa o corte) e sai antes da próxima legenda
+}
+
+phrases = []
+for sm, hl, pos in PH:
+    idx = list(sm) + hl
+    ws = [{"t": txt(words[i]["w"]), "s": W(i), "hl": False} for i in idx]
+    st = ws[0]["s"] - 0.06
+    if idx[0] == 83:                       # "entre em contato…": espera o calendário sair de cena
+        st = max(st, SC["calOut"] + 0.24)
+    phrases.append({"start": round(st, 3), "lastEnd": E(idx[-1]), "words": ws, "pos": pos,
+                    "hidden": pos == "hidden"})
+for k, p in enumerate(phrases):
+    nxt = phrases[k + 1]["start"] if k + 1 < len(phrases) else 999
+    p["end"] = round(min(nxt - 0.08, p["lastEnd"] + 0.6), 3)
+phrases[2]["end"] = round(CLIPS[1] + 0.05, 3)      # "CNH?" sai no corte
+phrases[3]["end"] = round(SC["irisIn"][0] + 0.1, 3)  # "não é SORTEIO" sai quando o círculo verde abre
+phrases[-1]["end"] = NFRAMES / FPS + 1
+
+# ---- zoom do vídeo por take (centro no rosto/tronco) ----
+zoom, cy = [], []
+for f in range(NFRAMES):
+    t = f / FPS
+    if t < CLIPS[1]:                       # take 1: ele vem andando; soco de zoom na abertura
+        p = t / CLIPS[1]                   # zoom ancorado no topo da cabeça: sobra espaço pro selo acima dela
+        z = 1.12 - 0.06 * p
+        if t < 0.35:
+            z += 0.15 * (1 - t / 0.35) ** 2
+        c = 440
+    elif t < CLIPS[2]:                     # take 2: sentado
+        z = 1.14 if t < SC["irisIn"][0] else 1.0
+        c = 900
+    elif t < CLIPS[3]:
+        z, c = 1.0, 900
+    elif t < CLIPS[4]:                     # take 4: "e você aí" mais fechado, depois abre pro calendário
+        z = 1.14 if t < SC["calIn"] else 1.0 + 0.03 * min(1, (t - SC["calIn"]) / 6)
+        c = 880
+    else:                                  # take 5: ele vem andando até a câmera
+        p = (t - CLIPS[4]) / (CLIPS[5] - CLIPS[4])
+        z = 1.34 - 0.24 * p
+        c = 820
+    zoom.append(round(z, 4)); cy.append(c)
+
+videoX, videoY = [0.0] * NFRAMES, [0.0] * NFRAMES
+
+# ---- SFX ----
+sfx = []
+def add(name, t, vol, align=0.0):
+    sfx.append({"name": name, "t": round(t - align, 3), "vol": vol})
+
+add("whoosh", 0.12, 0.35, align=1.07)
+add("pop_soft", W(24) - 0.02, 0.5)                  # DEZEMBRO
+add("click", W(28) - 0.02, 0.5)                     # PACOTE DE 5
+for k in range(5):
+    add("tick", W(30) + k * 0.1, 0.45)              # 5 aulas
+add("pop", W(36) + 0.05, 0.75)                      # +1
+add("pop", W(37) + 0.1, 0.6)                        # pílula +1 AULA GRÁTIS
+add("swish", CLIPS[2] + 0.05, 0.22, align=0.41)
+add("click", W(43) - 0.02, 0.5)                     # PACOTE DE 10
+for k in range(10):
+    add("tick", W(45) + k * 0.06, 0.35)             # 10 aulas
+for k in range(3):
+    add("pop", W(51) + 0.08 + k * 0.1, 0.7)         # +3
+add("whoosh", SC["calIn"] + 0.2, 0.4, align=1.07)   # calendário entra
+add("click", SC["circ15"] + 0.02, 0.6)              # círculo no 15
+add("pop_soft", SC["brinde"] - 0.02, 0.5)           # 1 aula de brinde
+add("click", SC["circ7"] + 0.02, 0.6)               # troca do 15 pro 7
+add("swish", SC["circ7"] - 0.02, 0.15, align=0.41)
+add("pop_soft", SC["circ7"] + 0.32, 0.4)            # marcação até 07/12
+add("swish", SC["pin"] - 0.14, 0.2, align=0.41)     # tachinha caindo
+add("click", SC["pin"], 0.85)                       # tachinha crava no 7
+add("carimbo", SC["pin"], 0.3)
+add("pop_soft", SC["pin"] + 0.12, 0.4)
+add("swish", SC["calOut"], 0.3, align=0.41)
+
+out = {"fps": FPS, "nframes": NFRAMES, "segs": [[0, NFRAMES]], "clips": CLIPS, "words": words, "phrases": phrases,
+       "sc": SC, "zoom": zoom, "cy": cy, "videoX": videoX, "videoY": videoY, "speed": [0] * NFRAMES, "sfx": sfx}
+json.dump(out, open(sys.argv[2], "w"), ensure_ascii=False)
+for p in phrases:
+    print(round(p["start"], 2), p["end"], p["pos"], " ".join(("*" + w["t"] if w["hl"] else w["t"]) for w in p["words"]))
+print({k: (round(v, 2) if isinstance(v, float) else v) for k, v in SC.items()})
+print("sfx", len(sfx))
