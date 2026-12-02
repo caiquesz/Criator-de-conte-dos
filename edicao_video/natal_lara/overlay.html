@@ -31,7 +31,7 @@ html, body { margin: 0; background: transparent; }
 .tok.bonus { background: var(--laranja); }
 .tok span { font-family: "Archivo Black"; color: var(--verde); line-height: 1; }
 .tok.bonus span { color: var(--creme); }
-.titulo { font-family: "Montserrat"; font-weight: 600; font-size: 50px; color: #fff; white-space: nowrap;
+.nota { font-family: "Montserrat"; font-weight: 600; font-size: 44px; color: #fff; white-space: nowrap;
   text-shadow: 0 2px 12px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.4); }
 .pill { display: inline-block; background: var(--laranja); color: var(--creme); font-family: "Archivo Black"; font-size: 76px;
   padding: 22px 46px 18px; border-radius: 80px; box-shadow: 0 14px 30px rgba(0,0,0,.28); white-space: nowrap; }
@@ -127,8 +127,6 @@ function build() {
   const over = document.getElementById('over'), panel = document.getElementById('panel');
 
 
-  // ===== título do gancho: texto simples, como a legenda, acima da cabeça =====
-  N.badge = el(`<div class="titulo">Promoção de Natal</div>`, over);
 
   // ===== painel verde =====
   // A1: dezembro
@@ -163,8 +161,8 @@ function build() {
       </div>`, over);
     const D = N.day.firstChild;
     N.d15 = D.querySelector('#d15'); N.d7 = D.querySelector('#d7');
-    N.dayTag = el(`<div class="tag">1 AULA DE BRINDE</div>`, over);
-    N.dayBanner = el(`<div class="banner">MARCAÇÃO ATÉ 07/12</div>`, over);
+    N.dayTag = el(`<div class="nota">1 aula de brinde</div>`, over);          // só texto, sem caixa
+    N.dayBanner = el(`<div class="nota">Marcação até 07/12</div>`, over);
     N.pinSh = el(`<div style="width:70px;height:22px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(5px)"></div>`, D, 'abs');
     N.pin = el(PIN, D, 'abs'); N.pin.style.transformOrigin = '50% 100%'; N.pin.style.zIndex = 5; N.pinSh.style.zIndex = 5;
     N.pin.firstChild.style.transform = 'scaleX(-1)';   // cabeça da tachinha pra direita
@@ -226,11 +224,6 @@ function renderCaptions(t) {
 /* ---------- render ---------- */
 function render(f) {
   const t = f / TL.fps;
-
-  // ===== título do gancho (entra no 1º quadro, sai no corte) =====
-  const bp = prog(t, SC.badge, .45), bo = ei(prog(t, TL.clips[1] - .12, .25));
-  set(N.badge, { x: 540, y: 330 + (1 - eo(bp)) * 16 - bo * 18, s: 1,
-                 o: clamp(bp * 2) * (1 - bo), b: (1 - eo(bp)) * 10 + bo * 8 });
 
   // ===== painel verde (abre/fecha em círculo) =====
   const P = document.getElementById('panel');
@@ -306,11 +299,11 @@ function render(f) {
       set(N.pin, { x: tipX, y: tipY - (1 - pinLand) * 340, s: .9 * (1 + .5 * (1 - pinLand)) * (1 - pinBob), o: gr > 0 ? clamp(gr * 5) : 0, b: (1 - pinLand) * 6, ax: '-50%', ay: '-100%' });
       set(N.pinSh, { x: tipX - 14 - (1 - pinLand) * 60, y: tipY + 4, s: .5 + .5 * pinLand, o: gr > 0 ? .9 * pinLand : 0 });
     }
-    const below = cy0 + 180 * DS + 58;
-    let pp = pop(t, SC.brinde - .03, SC.circ7 - .05, .42);
-    set(N.dayTag, { x: 540 + calShake, y: below, s: pp.s, o: pp.o * (1 - clamp(co * 1.5)), b: pp.b });
-    pp = pop(t, SC.circ7 + .3, 1e9, .42);
-    set(N.dayBanner, { x: 540 + calShake, y: below, s: pp.s, o: pp.o * (1 - clamp(co * 1.5)), b: pp.b });
+    const below = cy0 + 180 * DS + 52;
+    let nt = io(t, SC.brinde - .03, SC.circ7 - .05, .3, 20);
+    set(N.dayTag, { x: 540 + calShake, y: below + nt.dy, o: nt.o * (1 - clamp(co * 1.5)), b: nt.b });
+    nt = io(t, SC.circ7 + .3, 1e9, .3, 20);
+    set(N.dayBanner, { x: 540 + calShake, y: below + nt.dy, o: nt.o * (1 - clamp(co * 1.5)), b: nt.b });
   } else {
   set(N.cal, { x: 540 + calShake, y: 1240 + (1 - eback(ci, 1.3)) * 900 + co * 900, s: .62, r: -2 - 8 * (1 - eo(ci)) + co * 12, o: ci > 0 ? 1 - clamp(co * 1.5) : 0 });
   if (ci > 0) {

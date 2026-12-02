@@ -38,7 +38,6 @@ def txt(t):                                  # texto como foi falado, sem ponto/
 
 # ---- cenas ----
 SC = {
-    "badge": 0.0,                         # selo PROMOÇÃO DE NATAL (acima da cabeça) entra no 1º quadro
     "irisIn": [W(19) - 0.25, W(19) + 0.12],   # círculo verde abre a cena informativa
     "irisOut": [W(55) - 0.25, W(55) + 0.10],  # e fecha em "aí" (ele volta pra câmera)
     "calIn": W(56) - 0.05,                # calendário entra em "que vai repetir..."
@@ -94,7 +93,6 @@ sfx = []
 def add(name, t, vol, align=0.0):
     sfx.append({"name": name, "t": round(t - align, 3), "vol": vol})
 
-add("pop_soft", 0.04, 0.5)                           # título Promoção de Natal
 add("whoosh", 0.12, 0.35, align=1.07)
 add("pop_soft", W(24) - 0.02, 0.5)                  # DEZEMBRO
 add("click", W(28) - 0.02, 0.5)                     # PACOTE DE 5
@@ -110,10 +108,10 @@ for k in range(3):
     add("pop", W(51) + 0.08 + k * 0.1, 0.7)         # +3
 add("whoosh", SC["calIn"] + 0.2, 0.4, align=1.07)   # calendário entra
 add("click", SC["circ15"] + 0.02, 0.6)              # círculo no 15
-add("pop", SC["brinde"] - 0.02, 0.7)                # 1 AULA DE BRINDE
+add("pop_soft", SC["brinde"] - 0.02, 0.5)           # 1 aula de brinde
 add("click", SC["circ7"] + 0.02, 0.6)               # troca do 15 pro 7
 add("swish", SC["circ7"] - 0.02, 0.15, align=0.41)
-add("pop", SC["circ7"] + 0.32, 0.5)                 # faixa MARCAÇÃO ATÉ 07/12
+add("pop_soft", SC["circ7"] + 0.32, 0.4)            # marcação até 07/12
 add("swish", SC["pin"] - 0.14, 0.2, align=0.41)     # tachinha caindo
 add("click", SC["pin"], 0.85)                       # tachinha crava no 7
 add("carimbo", SC["pin"], 0.3)
