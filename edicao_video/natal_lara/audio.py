@@ -1,4 +1,4 @@
-"""Áudio final: voz (base.mov + tratamento + loudnorm -14 LUFS) + trilha de Natal baixinha + SFX.
+"""Áudio final: voz (base.mov + tratamento + loudnorm -14 LUFS) + SFX (trilha de Natal opcional, desligada).
 uso: python3 audio.py <bruto.mov> <saida.wav>
 SFX: procura primeiro em ./sfx (papel, lápis, relógio...) e depois em ../sfx (pop, clique, whoosh)."""
 import json, os, re, subprocess, sys, wave
@@ -37,9 +37,10 @@ mix = np.zeros((N, 2), np.float32)
 mix[:min(N, len(voz))] = voz[:N]
 print(f"voz: {js['input_i']} LUFS -> -14 | {len(voz) / SR:.3f}s de voz para {dur:.3f}s de vídeo")
 
-# 1b) trilha (Mixkit "Christmas Gifts"), ~17 dB abaixo da voz, sai no fim
+# 1b) trilha (Mixkit "Christmas Gifts"), ~17 dB abaixo da voz, sai no fim — desligada a pedido do cliente
+MUSICA = False
 mp = os.path.join(HERE, "sfx", "musica.wav")
-if os.path.exists(mp):
+if MUSICA and os.path.exists(mp):
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", mp, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     mus = np.frombuffer(b, np.float32).reshape(-1, 2)[:N].copy()
     rv = np.sqrt((voz ** 2).mean()); rm = np.sqrt((mus ** 2).mean())

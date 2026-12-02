@@ -20,7 +20,7 @@ Reels de 24,8 s em **1.1x** (1080x1920, 30 fps, -14 LUFS) feito com os 5 takes d
 - **Final**: sem logo.
 - **Legenda constante**: simples e minimalista, toda em Montserrat branca (sem palavra em destaque), palavra por
   palavra; quebra em até 2 linhas equilibradas. Fica no peito e, durante o calendário, acima da cabeça.
-- **Áudio**: voz tratada, trilha "Christmas Gifts" (Mixkit) ~17 dB abaixo da voz, efeitos baixos (pops, cliques,
+- **Áudio**: voz tratada, sem música (a trilha "Christmas Gifts" da Mixkit fica desligada em `audio.py`, `MUSICA`), efeitos baixos (pops, cliques,
   tique-taque, tachinha), sem os "plim" de brilho.
 
 ## Render
