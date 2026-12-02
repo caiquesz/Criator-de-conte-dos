@@ -35,3 +35,11 @@ python3 composite.py base.mov /tmp/ov /tmp/audio.wav promo_natal_lara.mp4
 # versão com o mês inteiro: OV_QS=cal=mes node render_overlay.js /tmp/ov_mes 4
 ```
 Ajustes: tempos das cenas em `SC` (`timeline.py`), visual em `overlay.html` (`build`/`render`).
+
+## Capa
+`capa.html` (1080x1920): quadro do Bruno sorrindo (IMG_7531 em 3,10 s, tirado do bruto 4K) com "Promoção de Natal /
+Até 3 aulas grátis / na Autoescola Lara" em Montserrat branca, no peito, dentro da área do grid do perfil (3:4).
+```bash
+ffmpeg -ss 3.10 -i IMG_7531.MOV -frames:v 1 -vf "scale=1080:1920:flags=lanczos,eq=contrast=1.05:saturation=1.08:gamma=0.98" -q:v 1 /tmp/frame.jpg
+# abrir capa.html?bg=file:///tmp/frame.jpg no Chromium (1080x1920) e tirar print de #capa
+```
