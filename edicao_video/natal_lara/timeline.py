@@ -1,11 +1,14 @@
 """Timeline do vídeo "Promoção de Natal — Auto Escola Lara".
 A base (base.mov) já é a junção dos 5 takes cortados (prep.py); aqui só entram legenda, cenas, zoom e SFX.
 uso: python3 timeline.py dados/palavras.json timeline.json"""
-import json, re, sys
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prep                       # takes, velocidade (1.1x) e quadros de cada take na base
 
-FPS = 30
-NFRAMES = 820                     # base.mov: 27,33 s
-CLIPS = [0.0, 4.45, 10.75, 14.90, 22.65, NFRAMES / FPS]   # início de cada take na base
+FPS = prep.FPS
+_nf = prep.clip_frames()
+NFRAMES = sum(_nf)                # base.mov em 1.1x: 743 quadros (24,77 s)
+CLIPS = [sum(_nf[:k]) / FPS for k in range(len(_nf) + 1)]   # início de cada take na base (+ fim)
 
 words = json.load(open(sys.argv[1]))
 W = lambda i: words[i]["s"]

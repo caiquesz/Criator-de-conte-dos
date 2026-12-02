@@ -1,9 +1,11 @@
 # Edição: "Promoção de Natal" — Auto Escola Lara
 
-Reels de 27 s (1080x1920, 30 fps, -14 LUFS) feito com os 5 takes do Drive (4K 120 fps).
+Reels de 24,8 s em **1.1x** (1080x1920, 30 fps, -14 LUFS) feito com os 5 takes do Drive (4K 120 fps).
 
-- **Base**: `prep.py` corta as sobras de cada take e junta tudo em 1080x1920 / 30 fps (`base.mov`).
-- **Tempo das palavras**: alinhamento forçado (`../alinhar.py`, texto em `dados/texto.txt`).
+- **Base**: `prep.py` corta as sobras de cada take, acelera para `SPEED` = 1.1 (imagem a partir dos 120 fps do bruto,
+  fala com `atempo`, sem mudar o tom) e junta tudo em 1080x1920 / 30 fps (`base.mov`). Cada take fecha num número
+  inteiro de quadros; o `timeline.py` lê esses quadros do `prep.py`, então os cortes caem no quadro certo.
+- **Tempo das palavras**: alinhamento forçado (`../alinhar.py`, texto em `dados/texto.txt`) feito na base já em 1.1x.
 - **Gancho**: selo minimalista "PROMOÇÃO DE NATAL" acima da cabeça do Bruno (o zoom do take 1 fica ancorado no
   topo da cabeça pra sobrar espaço) e a legenda.
 - **"Não é sorteio"**: legenda normal (sem card).
