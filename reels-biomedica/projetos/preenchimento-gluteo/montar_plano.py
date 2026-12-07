@@ -25,6 +25,16 @@ estranho"; "o bege é lindo, mas não gosto da sombra"; "no final, nas seringas,
   - "ÁREA EXTENSA" numa linha que estica (as letras se afastam);
   - P&B em "NÃO CONTA / A HISTÓRIA TODA";
   - no close final das seringas, "AGENDE SUA / AVALIAÇÃO" e depois a assinatura.
+3ª versão (07/12): "fixe as legendas em um lugar só, tem hora que está mais para cima, tem hora mais para baixo, não
+quero que fique sambando"; "na área extensa não quero que expanda"; "acrescente efeitos sonoros de acordo com as
+referências". Então:
+  - todo texto com o meio na mesma altura (Y_TEXTO): legenda fina, maiúsculas, números e o chamado; nada desce nem sobe
+    ao entrar (as maiúsculas aparecem no lugar, em 0,15 s); os blocos fora do lugar (o "50 ML" no alto dos closes, o
+    "UM TERÇO" no alto do close da seringa) voltaram para a altura de todos; os closes que eu tinha posto saíram;
+  - "ÁREA / EXTENSA" como as outras maiúsculas, parado;
+  - sons como na referência de blazer marrom (um som em cada evento): whoosh nos cortes dela, whoosh e clique nos
+    closes da seringa, clique agudo nas palavras que pesam (as maiúsculas), um tique enquanto o número conta e o clique
+    quando ele chega, grave no P&B, brilho no chamado; tudo a 0,5 (o volume que ela aprovou).
 """
 import json
 import os
@@ -77,7 +87,7 @@ def n(x):
 # ── legendas: (primeira palavra, última palavra) ou ("M", [(a, b), ...]) para as maiúsculas (uma tupla por linha) ──
 L = [
     (0, 3), ("M", [(4, 4), (5, 5)]), (6, 9), ("M", [(10, 12), (13, 14)]), ("M", [(15, 17), (18, 19)]),
-    (20, 21), (22, 23), (24, 24), (25, 27), (28, 30), (31, 32), ("M", [(33, 34)]),
+    (20, 21), (22, 23), (24, 24), (25, 27), (28, 30), (31, 32), ("M", [(33, 33), (34, 34)]),
     (35, 36), (37, 39), (40, 42), (43, 45), (46, 49),
     (50, 52), (53, 55), (56, 58), ("M", [(59, 59), (60, 60)]),
     (61, 61), (62, 66), (67, 68), (69, 70), (71, 73), (74, 76), (77, 79), (80, 82),
@@ -93,8 +103,9 @@ ultima = lambda e: e[1] if e[0] != "M" else e[1][-1][1]
 assert primeira(L[0]) == 0 and ultima(L[-1]) == len(ws) - 1
 assert all(primeira(b) == ultima(a) + 1 for a, b in zip(L, L[1:])), "as legendas têm que cobrir todas as palavras"
 
-Y_LEGENDA = 1159                 # meio da linha da legenda (a altura que ela aprovou no "pesar")
-Y_MAIUSC = 1107                  # meio do bloco de maiúsculas
+# 3ª versão: uma altura só para todo texto (o meio da linha ou do bloco), a da legenda que ela aprovou no "pesar"
+Y_TEXTO = 1159
+Y_LEGENDA = Y_MAIUSC = Y_TEXTO
 FIM_FALA = round(ws[-1]["e"] + 0.15, 3)
 ENTRADAS_REF = {
     "agachamento": (-360, 0.47, 0.30),   # "SÓ FAZENDO AGACHAMENTO": desce de 360 px em 0,47 s
@@ -108,10 +119,10 @@ ENTRADA = {4: "agachamento", 117: "projecao", 131: "projecao"}
 # blocos fora do lugar padrão: palavra → (altura, início, fim) (None = o normal)
 #   "UM TERÇO" cai no close da seringa (55,70–56,60 s), claro embaixo: sobe para cima da blusa escura dela e sai no corte
 #   "É 50 ML / É POUCO?" fica sobre os closes da seringa (172–229): no alto, em cima da blusa escura, de corte a corte
-POS = {131: (700, None, 1698 / FPS), 10: (560, 172 / FPS, 230 / FPS)}
+POS = {}                         # 3ª versão: nenhum (na 2ª: o "UM TERÇO" a 700 e o "50 ML" a 560, nos closes)
 # "ÁREA EXTENSA" estica: cada letra parte deslocada para o meio e anda até o lugar (só transform; letter-spacing
 # animado trava quadro a quadro no render)
-ESTICA = {33: 0.2 * 98}
+ESTICA = {}                      # 3ª versão: "na área extensa não quero que expanda" (na 2ª: {33: 0.2 * 98})
 
 
 def inicio(k):
@@ -150,11 +161,9 @@ for k, e in enumerate(L):
         seguida = k > 0 and L[k - 1][0] == "M"
         if seguida or primeira(e) in ESTICA:
             js_l.append(f'tl.set("#{gid}", {{opacity:1, yPercent:-50}}, {n(ini)});')
-        else:
-            dy, dur_m, dur_o = ENTRADAS_REF[ENTRADA.get(primeira(e), "nao_e_isso")]
-            js_l += [f'tl.fromTo("#{gid}", {{y:{dy}, yPercent:-50}}, {{y:0, yPercent:-50, duration:{dur_m}, ease:"power1.out"}}, '
-                     f'{n(ini)});',
-                     f'tl.fromTo("#{gid}", {{opacity:0}}, {{opacity:1, duration:{dur_o}, ease:"none"}}, {n(ini)});']
+        else:                    # 3ª versão: aparece no lugar, sem descer (nada "sambando")
+            js_l += [f'tl.set("#{gid}", {{yPercent:-50}}, {n(ini)});',
+                     f'tl.fromTo("#{gid}", {{opacity:0}}, {{opacity:1, duration:0.15, ease:"none"}}, {n(ini)});']
         js_l.append(f'tl.set("#{gid}", {{opacity:0}}, {n(fim)});')
         entradas_maiusc.append((ini, seguida))
     else:
@@ -171,8 +180,8 @@ js_l += [f'tl.set("#a118", {{display:"none"}}, 0);', f'tl.set("#a118", {{display
 # a assinatura no mesmo lugar. Roboto 300 (a 100 some no mármore claro sem sombra)
 CTA_FIM = round(FIM_FALA + 1.7, 3)
 html_l.append('<div class="m cta" id="cta"><div class="ml">AGENDE SUA</div><div class="ml">AVALIAÇÃO</div></div>')
-js_l += [f'tl.fromTo("#cta", {{y:-170, yPercent:-50}}, {{y:0, yPercent:-50, duration:0.38, ease:"power1.out"}}, {n(FIM_FALA)});',
-         f'tl.fromTo("#cta", {{opacity:0}}, {{opacity:1, duration:0.3, ease:"none"}}, {n(FIM_FALA)});',
+js_l += [f'tl.set("#cta", {{yPercent:-50}}, {n(FIM_FALA)});',
+         f'tl.fromTo("#cta", {{opacity:0}}, {{opacity:1, duration:0.15, ease:"none"}}, {n(FIM_FALA)});',
          f'tl.set("#cta", {{opacity:0}}, {n(CTA_FIM)});']
 html_l = ['<div id="txt">'] + html_l + ['</div>']
 
@@ -244,7 +253,7 @@ css_l = f"""    .c {{ position: absolute; left: 60px; width: 960px; transform: t
     .ml {{ white-space: nowrap; }}
     .num {{ color: {BEGE}; text-shadow: none; }}
     .lt {{ display: inline-block; }}
-    .cta {{ top: 1180px; font-weight: 300; font-size: 92px; line-height: 0.95; letter-spacing: -0.04em; }}
+    .cta {{ top: {Y_TEXTO}px; font-weight: 300; font-size: 92px; line-height: 0.95; letter-spacing: -0.04em; }}
     #txt {{ position: absolute; inset: 0; }}
     #assin {{ position: absolute; inset: 0; opacity: 0; }}
     #assin-in {{ position: absolute; left: {ASSIN_X}px; top: {ASSIN_Y}px; width: 760px; height: 380px;
@@ -260,17 +269,30 @@ css_l = f"""    .c {{ position: absolute; left: 60px; width: 960px; transform: t
 (AQUI / "compositions").mkdir(exist_ok=True)
 (AQUI / "compositions" / "legendas-preench.html").write_text(composicao("legendas-preench", css_l, "    " + "\n    ".join(html_l), js_l))
 
-# ── sons (2ª versão: sem transições; só os cortes dela) ─────────────────────────────────────────────────────
+# ── sons (3ª versão: como na referência de blazer marrom, um som em cada evento) ────────────────────────────────
 PB_INI = 1304 / FPS                  # "não conta a história toda" (montar_video.py)
+TAKES = [230, 287, 304, 592, 667, 817, 850, 1048, 1115, 1304, 1351, 1671, 1698, 1731, 2245]   # os cortes dela
+CLOSES = {287, 817, 1671, 2245}      # os closes da seringa e da bandeja
 js_raiz = []
-sons = [{"t": PB_INI + 0.01, "som": "impacto", "vol": 0.6},                              # o grave da entrada do P&B
-        {"t": 172 / FPS, "som": "whoosh-rapido", "vol": 0.4},                            # os closes da seringa dela
+sons = [{"t": PB_INI + 0.01, "som": "impacto", "vol": 0.9},                              # o grave do P&B
         {"t": FIM_FALA, "som": "brilho", "vol": 0.6},                                    # o chamado
         {"t": CTA_FIM, "som": "impacto", "vol": 0.3}]                                    # a assinatura
-sons += [{"t": ws[i]["s"] + d, "som": "click-agudo", "vol": 0.55} for i, (_, _, _, d) in CONTA.items()]   # o número chega
-for t, seguida in entradas_maiusc:                                                     # as palavras de impacto
-    if not seguida and all(abs(t - s_["t"]) > 0.4 for s_ in sons):
-        sons.append({"t": t, "som": "whoosh-rapido", "vol": 0.5})
+for q in TAKES:                                                                        # os cortes dela
+    t = q / FPS
+    if q == 1304:
+        continue
+    if q in CLOSES:                  # o close: whoosh e o clique
+        sons += [{"t": t, "som": "whoosh-rapido", "vol": 0.6}, {"t": t + 0.22, "som": "click", "vol": 0.6}]
+    else:
+        sons.append({"t": t, "som": "whoosh", "vol": 0.45})
+# o número contando: um tique a cada ~0,07 s enquanto conta e o clique agudo quando chega
+for i, (_, _, _, d) in CONTA.items():
+    t = ws[i]["s"]
+    sons += [{"t": round(t + k * 0.07, 3), "som": "tique", "vol": 0.35} for k in range(int(d / 0.07))]
+    sons.append({"t": t + d, "som": "click-agudo", "vol": 0.7})
+for t, seguida in entradas_maiusc:                                                     # as palavras que pesam
+    if all(abs(t - s_["t"]) > 0.25 for s_ in sons if s_["som"] != "tique"):
+        sons.append({"t": t, "som": "click-agudo", "vol": 0.7})
 sons.sort(key=lambda s: s["t"])
 
 plano = {

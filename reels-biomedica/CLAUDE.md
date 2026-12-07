@@ -276,6 +276,16 @@ página aguenta uma entrega por vez.
   ("no 100 ml é muito ficou estranho"): aqui "NÃO CONTA / A HISTÓRIA TODA". No close final das seringas, o
   **chamado** "AGENDE SUA / AVALIAÇÃO" (Roboto 300: a 100 some no claro sem sombra) e depois a assinatura. Ficou da
   amostra: os closes da seringa dela no "é 50 ml é pouco" e o "ÁREA EXTENSA" esticando. Use isto como padrão dela.
+  **3ª versão (07/12): "fixe as legendas em um lugar só, não quero que fique sambando"; "na área extensa não quero que
+  expanda"; "acrescente efeitos sonoros de acordo com as referências".** Regras daqui para a frente:
+  - **todo texto com o meio na mesma altura** (`Y_TEXTO` 1159: legenda fina, maiúsculas, números, chamado), nada de
+    bloco em outra altura nem descendo ou subindo ao entrar (as maiúsculas aparecem no lugar, 0,15 s). Por isso saíram
+    os closes que eu tinha posto (o texto ficaria no mármore claro); só o "UM TERÇO" cai no close dela, claro, por 0,6 s;
+  - **nada de palavra esticando** ou outra animação de texto que mude o desenho; os números contando ela aprovou;
+  - **sons da referência** (um em cada evento): whoosh nos cortes dela (0,45), whoosh-rápido e clique nos closes (0,6),
+    clique agudo nas maiúsculas (0,7), tique a cada 0,07 s enquanto o número conta (`tique.mp3`, 0,35; o nome não
+    começa com "click" para o gerar.py não juntar os tiques) e clique agudo quando ele chega, grave no P&B (0,9),
+    brilho no chamado; tudo com `volume_efeitos` 0,5.
 - **Amostra de estilos (07/12, `projetos/amostras-estilos/montar.py`):** para escolher o estilo, o gancho do
   "Preenchimento glúteo" (0–11,7 s) em 7 versões seguidas, cada uma com um cartão de 1,5 s com o nome: 1 Verão,
   2 Posso pesar o clima, 3 Caso de paciente, 4 tamanhos misturados (referência do enxerto), 5 palavra por palavra

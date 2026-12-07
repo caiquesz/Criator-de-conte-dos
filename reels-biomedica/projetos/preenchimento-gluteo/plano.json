@@ -24,82 +24,297 @@
  "sfx_extra": [
   {
    "t": 1.97,
-   "som": "whoosh-rapido",
-   "vol": 0.5
+   "som": "click-agudo",
+   "vol": 0.7
   },
   {
-   "t": 5.733333333333333,
-   "som": "whoosh-rapido",
-   "vol": 0.4
+   "t": 5.408,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 5.952,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 6.022,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 6.092,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 6.162,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 6.232,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 6.302,
+   "som": "tique",
+   "vol": 0.35
   },
   {
    "t": 6.402,
    "som": "click-agudo",
-   "vol": 0.55
+   "vol": 0.7
+  },
+  {
+   "t": 7.666666666666667,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 8.192,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 8.35,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 8.42,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 8.49,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 8.56,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 8.63,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 8.7,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 8.77,
+   "som": "tique",
+   "vol": 0.35
   },
   {
    "t": 8.9,
    "som": "click-agudo",
-   "vol": 0.55
+   "vol": 0.7
+  },
+  {
+   "t": 9.566666666666666,
+   "som": "whoosh-rapido",
+   "vol": 0.6
+  },
+  {
+   "t": 9.786666666666667,
+   "som": "click",
+   "vol": 0.6
+  },
+  {
+   "t": 10.133333333333333,
+   "som": "whoosh",
+   "vol": 0.45
   },
   {
    "t": 15.35,
-   "som": "whoosh-rapido",
-   "vol": 0.5
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 19.733333333333334,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 22.233333333333334,
+   "som": "whoosh",
+   "vol": 0.45
   },
   {
    "t": 26.87,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 27.233333333333334,
    "som": "whoosh-rapido",
-   "vol": 0.5
+   "vol": 0.6
+  },
+  {
+   "t": 27.453333333333333,
+   "som": "click",
+   "vol": 0.6
+  },
+  {
+   "t": 28.333333333333332,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 34.93333333333333,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 37.166666666666664,
+   "som": "whoosh",
+   "vol": 0.45
   },
   {
    "t": 39.27,
-   "som": "whoosh-rapido",
-   "vol": 0.5
+   "som": "click-agudo",
+   "vol": 0.7
   },
   {
    "t": 43.47666666666667,
    "som": "impacto",
-   "vol": 0.6
+   "vol": 0.9
+  },
+  {
+   "t": 45.03333333333333,
+   "som": "whoosh",
+   "vol": 0.45
   },
   {
    "t": 49.91,
-   "som": "whoosh-rapido",
-   "vol": 0.5
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 49.91,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 49.98,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 50.05,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 50.12,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 50.19,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 50.26,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 50.33,
+   "som": "tique",
+   "vol": 0.35
   },
   {
    "t": 50.41,
    "som": "click-agudo",
-   "vol": 0.55
+   "vol": 0.7
+  },
+  {
+   "t": 51.05,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 51.12,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 51.19,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 51.26,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 51.33,
+   "som": "tique",
+   "vol": 0.35
   },
   {
    "t": 51.449999999999996,
    "som": "click-agudo",
-   "vol": 0.55
+   "vol": 0.7
   },
   {
-   "t": 55.97,
+   "t": 55.7,
    "som": "whoosh-rapido",
-   "vol": 0.5
+   "vol": 0.6
+  },
+  {
+   "t": 55.92,
+   "som": "click",
+   "vol": 0.6
+  },
+  {
+   "t": 56.6,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 57.7,
+   "som": "whoosh",
+   "vol": 0.45
   },
   {
    "t": 61.03,
-   "som": "whoosh-rapido",
-   "vol": 0.5
+   "som": "click-agudo",
+   "vol": 0.7
   },
   {
    "t": 69.95,
-   "som": "whoosh-rapido",
-   "vol": 0.5
+   "som": "click-agudo",
+   "vol": 0.7
   },
   {
    "t": 73.85,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 74.83333333333333,
    "som": "whoosh-rapido",
-   "vol": 0.5
+   "vol": 0.6
   },
   {
    "t": 74.94,
    "som": "brilho",
+   "vol": 0.6
+  },
+  {
+   "t": 75.05333333333333,
+   "som": "click",
    "vol": 0.6
   },
   {

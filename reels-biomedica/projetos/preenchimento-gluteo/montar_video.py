@@ -16,6 +16,9 @@ mais dramática, no 100 ml é muito ficou estranho"; "gostei muito da amostra de
   - nenhum recorte: o vídeo fica com os cortes e enquadramentos dela; a única montagem é a da amostra, os closes da
     seringa dela (1671–1697 e 817–847) no lugar dos quadros 172–229, enquanto ela diz "é 50 ml é pouco";
   - P&B em "não conta a história toda" (43,47–45,03 s), que é o take de lado dela: entra e sai nos cortes dela.
+3ª versão (07/12: "fixe as legendas em um lugar só, não quero que fiquem sambando"): com o texto sempre na mesma altura
+(no peito dela), o "50 ML" ficaria em cima do mármore claro dos closes que eu tinha posto no "é 50 ml é pouco". Esses
+closes meus saíram: o vídeo é o dela, inteiro, com os cortes e closes que ela montou, mais o P&B.
 """
 import subprocess
 import tempfile
@@ -30,7 +33,7 @@ QUADROS = 2362
 TAKES = [0, 230, 287, 304, 592, 667, 817, 850, 1048, 1115, 1304, 1351, 1671, 1698, 1731, 2245, QUADROS]
 # (quadro de saída, quadro de origem): cada trecho vai até o seguinte. Os closes da seringa dela entram no "é 50 ml é
 # pouco" (172–229, até o corte dela para o take de perto em 230), dois cortes secos, como na amostra "como eu faria"
-MONTAGEM = [(0, 0), (172, 1671), (199, 817), (230, 230)]
+MONTAGEM = [(0, 0)]                  # 3ª versão: o vídeo dela como veio (na 2ª: (172, 1671), (199, 817), (230, 230))
 PB = (1304, 1351)                    # "não conta a história toda", o take de lado dela, de corte a corte
 FILTRO_PB = "hue=s=0,eq=contrast=1.06"
 
