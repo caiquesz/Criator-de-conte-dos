@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      :root {
+        --texto: #FFFFFF;
+        --destaque: #FFFFFF;
+        --destaque-brilho: transparent;
+        --destaque-sombra: rgba(56, 46, 46, 0.42);
+        --destaque-sombra-leve: rgba(56, 46, 46, 0.22);
+        --destaque-escuro: #FFFFFF;
+        --vazamento: #FF7A2E;
+      }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+      .cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .transicao { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+      .transicao.luz { mix-blend-mode: screen; }
+      .vazamento { position: absolute; inset: -25%; opacity: 0; }
+      .vazamento.ambar {
+        background: radial-gradient(ellipse 50% 95% at 18% 55%, rgba(255, 244, 214, 0.95), transparent 46%),
+                    radial-gradient(ellipse 75% 120% at 28% 50%, var(--vazamento), transparent 68%);
+        filter: blur(30px);
+      }
+      .vazamento.quente {
+        background: radial-gradient(ellipse 60% 100% at 78% 35%, rgba(255, 92, 60, 0.75), rgba(255, 60, 90, 0.25) 50%, transparent 76%);
+        filter: blur(40px);
+      }
+      .vazamento.clarao { background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 248, 232, 1), rgba(255, 214, 160, 0.85) 55%, rgba(255, 170, 110, 0.6)); }
+      .cortina { position: absolute; inset: 0; background: #000; opacity: 0; }
+      .cortina.branca { background: #fff8ee; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="17.567"
+      data-width="1080" data-height="1920">
+      <div class="cam" id="cam-video" style="z-index: 1">
+        <video id="video" class="clip" src="assets/video/base.mp4" data-start="0" data-duration="17.567"
+          data-track-index="0" data-has-audio="true" playsinline></video>
+      </div>
+
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html"
+        data-start="0" data-duration="17.567" data-track-index="2" data-track-kind="captions"
+        data-width="1080" data-height="1920" style="z-index: 3"></div>
+
+      <div id="claude" data-composition-id="claude" data-composition-src="compositions/claude.html"
+        data-start="0" data-duration="17.567" data-track-index="20" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 7"></div>
+      <div id="cards" data-composition-id="cards" data-composition-src="compositions/cards.html"
+        data-start="0" data-duration="17.567" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 6"></div>
+
+      
+
+      <audio id="sfx1" src="assets/sfx/pop.mp3" data-start="3.383" data-duration="0.72" data-track-index="10" data-volume="0.225"></audio>
+      <audio id="sfx2" src="assets/sfx/whoosh-rapido.mp3" data-start="4.966" data-duration="0.549" data-track-index="10" data-volume="0.275"></audio>
+      <audio id="sfx3" src="assets/sfx/whoosh.mp3" data-start="6.544" data-duration="0.575" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx4" src="assets/sfx/click-tecla.mp3" data-start="7.59" data-duration="0.432" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx5" src="assets/sfx/click-agudo.mp3" data-start="7.873" data-duration="0.34" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx6" src="assets/sfx/whoosh.mp3" data-start="8.544" data-duration="0.575" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx7" src="assets/sfx/impacto.mp3" data-start="9.688" data-duration="1.4" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="sfx8" src="assets/sfx/click-agudo.mp3" data-start="10.371" data-duration="0.34" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx9" src="assets/sfx/whoosh-rapido.mp3" data-start="11.466" data-duration="0.549" data-track-index="10" data-volume="0.275"></audio>
+      <audio id="sfx10" src="assets/sfx/pop.mp3" data-start="12.843" data-duration="0.72" data-track-index="10" data-volume="0.225"></audio>
+      <audio id="sfx11" src="assets/sfx/whoosh-rapido.mp3" data-start="13.066" data-duration="0.549" data-track-index="11" data-volume="0.275"></audio>
+      <audio id="sfx12" src="assets/sfx/whoosh-rapido.mp3" data-start="16.843" data-duration="0.549" data-track-index="10" data-volume="0.225"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 17.567 }, 0);
+      tl.fromTo(".cam", {scale:1, filter:"blur(0px)"}, {scale:1.15, filter:"blur(10px)", duration:0.14, ease:"power2.in", immediateRender:false}, 4.993);
+      tl.fromTo(".cam", {scale:1.15, filter:"blur(10px)"}, {scale:1, filter:"blur(0px)", duration:0.34, ease:"expo.out", immediateRender:false}, 5.133);
+      tl.fromTo(".cam", {x:0, scale:1, filter:"blur(0px)"}, {x:-90, scale:1.18, filter:"blur(16px)", duration:0.12, ease:"power2.in", immediateRender:false}, 6.613);
+      tl.fromTo(".cam", {x:90, scale:1.18, filter:"blur(16px)"}, {x:0, scale:1, filter:"blur(0px)", duration:0.3, ease:"power3.out", immediateRender:false}, 6.733);
+      tl.fromTo(".cam", {x:0, scale:1, filter:"blur(0px)"}, {x:-90, scale:1.18, filter:"blur(16px)", duration:0.12, ease:"power2.in", immediateRender:false}, 8.613);
+      tl.fromTo(".cam", {x:90, scale:1.18, filter:"blur(16px)"}, {x:0, scale:1, filter:"blur(0px)", duration:0.3, ease:"power3.out", immediateRender:false}, 8.733);
+      tl.fromTo(".cam", {scale:1, filter:"blur(0px)"}, {scale:1.15, filter:"blur(10px)", duration:0.14, ease:"power2.in", immediateRender:false}, 11.493);
+      tl.fromTo(".cam", {scale:1.15, filter:"blur(10px)"}, {scale:1, filter:"blur(0px)", duration:0.34, ease:"expo.out", immediateRender:false}, 11.633);
+      tl.fromTo(".cam", {scale:1, filter:"blur(0px)"}, {scale:1.15, filter:"blur(10px)", duration:0.14, ease:"power2.in", immediateRender:false}, 13.093);
+      tl.fromTo(".cam", {scale:1.15, filter:"blur(10px)"}, {scale:1, filter:"blur(0px)", duration:0.34, ease:"expo.out", immediateRender:false}, 13.233);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,213 @@
+{
+ "video": "assets/video/base.mp4",
+ "video_original": "assets/video/voz-limpa.wav",
+ "video_tem_audio": true,
+ "duracao": 66.4667,
+ "cores": {
+  "texto": "#FFFFFF",
+  "destaque": "#FFFFFF",
+  "destaque_escuro": "#FFFFFF",
+  "brilho": false,
+  "vazamento": "#FF7A2E"
+ },
+ "legendas": [],
+ "fotos": [],
+ "transicoes": [],
+ "extras": [
+  {
+   "id": "broll-verao",
+   "src": "compositions/broll-verao.html",
+   "z": 5
+  },
+  {
+   "id": "legendas-verao",
+   "src": "compositions/legendas-verao.html",
+   "z": 7
+  }
+ ],
+ "js_raiz": [
+  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 4.293);",
+  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 4.433);",
+  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 8.333);",
+  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 13.447);",
+  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 13.567);",
+  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 17.747);",
+  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 17.867);",
+  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 22.8);",
+  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 24.247);",
+  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 24.367);",
+  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 29.067);",
+  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 31.76);",
+  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 31.9);",
+  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 35.567);",
+  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 41.393);",
+  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 41.533);",
+  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 46.4);",
+  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 51.38);",
+  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 51.5);",
+  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 56.893);",
+  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 57.033);",
+  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 59.547);",
+  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 59.667);",
+  "tl.fromTo(\".cam\", {y:360}, {y:360, duration:0.001}, 0);",
+  "tl.set(\".cam\", {y:0}, 4.428);",
+  "tl.set(\".cam\", {y:360}, 13.562);",
+  "tl.set(\".cam\", {y:0}, 17.862);",
+  "tl.set(\".cam\", {y:360}, 51.495);",
+  "tl.set(\".cam\", {y:0}, 57.028);"
+ ],
+ "sfx_extra": [
+  {
+   "t": 2.9,
+   "som": "whoosh-rapido",
+   "vol": 0.5
+  },
+  {
+   "t": 4.373333333333334,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 6.18,
+   "som": "whoosh-rapido",
+   "vol": 0.5
+  },
+  {
+   "t": 8.333333333333334,
+   "som": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "t": 10.3,
+   "som": "click-tecla",
+   "vol": 0.55
+  },
+  {
+   "t": 11.433333333333334,
+   "som": "click-tecla",
+   "vol": 0.55
+  },
+  {
+   "t": 12.566666666666666,
+   "som": "click-tecla",
+   "vol": 0.55
+  },
+  {
+   "t": 13.506666666666666,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 14.86,
+   "som": "whoosh-rapido",
+   "vol": 0.5
+  },
+  {
+   "t": 17.80666666666667,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 22.8,
+   "som": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "t": 23.5,
+   "som": "whoosh-rapido",
+   "vol": 0.5
+  },
+  {
+   "t": 24.30666666666667,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 29.066666666666666,
+   "som": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "t": 30.17666666666667,
+   "som": "impacto",
+   "vol": 0.6
+  },
+  {
+   "t": 30.8,
+   "som": "whoosh-rapido",
+   "vol": 0.5
+  },
+  {
+   "t": 31.84,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 35.56666666666667,
+   "som": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "t": 39.08,
+   "som": "whoosh-rapido",
+   "vol": 0.5
+  },
+  {
+   "t": 40.5,
+   "som": "whoosh-rapido",
+   "vol": 0.5
+  },
+  {
+   "t": 41.47333333333333,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 46.4,
+   "som": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "t": 50.76,
+   "som": "whoosh-rapido",
+   "vol": 0.5
+  },
+  {
+   "t": 51.44,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 56.97333333333333,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 59.60666666666666,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 64.16666666666667,
+   "som": "impacto",
+   "vol": 0.35
+  },
+  {
+   "t": 65.33,
+   "som": "brilho",
+   "vol": 0.6
+  },
+  {
+   "t": 65.35,
+   "som": "impacto",
+   "vol": 0.35
+  }
+ ],
+ "volume_efeitos": 0.5,
+ "trilha": {
+  "src": "assets/musica/Airport_Lounge.mp3",
+  "inicio_trilha": 0.0,
+  "fade_in": 0.5,
+  "fade_out": 2.0
+ }
+}
