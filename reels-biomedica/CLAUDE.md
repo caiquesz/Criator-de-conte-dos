@@ -296,16 +296,18 @@ página aguenta uma entrega por vez.
   é pouco", os números contando (0→50 no alto do close, sobre a blusa escura; 0→100 maior no P&B), o tema e o "porquê"
   subindo de uma máscara, e "ÁREA EXTENSA" esticando (cada letra em transform; o letter-spacing animado o `check`
   recusa, trava quadro a quadro). Legendas a 1340 px no plano aberto: a 1400 caem na borda clara da mesa.
-- **Motion final (cartão de fim dos vídeos dela, 07/12, `projetos/motion-final/`):** 5,5 s, papel off-white dos posts,
-  a logo dourada (monograma, nome e "BIOMÉDICA ESTETA" entrando em tempos diferentes, com um brilho), "AGENDE SUA /
-  AVALIAÇÃO" no degradê marrom do post "Uma queixa x uma solução" (#A68A77 → #6A4B39 → #B39882), "vamos conversar?"
-  escrito à mão com uma setinha, Instagram **@dra.nadiaresende** e WhatsApp **(32) 99969-8939** (Montserrat, como o
-  "DRA. NÁDIA RESENDE" dos posts) e, embaixo, sumindo no papel, a foto dela de blazer vinho animada no Higgsfield
-  (Seedance 2.5, 80 créditos: termina o passo, vira e sorri). **As fontes dela são pagas:** Perandory (títulos) e Biro
+- **Motion final (cartão de fim dos vídeos dela, 07/12, `projetos/motion-final/`):** 5,5 s. **2ª versão, a que vale:** a foto
+  dela (blazer vinho entre os quadros) **inteira e parada**, só desfocada (menos no rosto) e com um véu creme por cima;
+  **tudo em dourado** (a logo e, no dourado mais fechado dela, "AGENDE SUA / AVALIAÇÃO", "vamos conversar?" escrito à
+  mão com uma setinha, Instagram **@dra.nadiaresende** e WhatsApp **(32) 99969-8939**); a logo e o chamado **no meio
+  da tela**; **só os escritos se movem** (monograma, nome e "BIOMÉDICA ESTETA" em tempos diferentes com um brilho, o
+  título subindo de uma máscara, o manuscrito sendo escrito, os contatos). O que ele recusou na 1ª: a foto animada no
+  Higgsfield ("não era pra mexer na Nádia, não era pra colocar ela andando"), a tela dividida com a foto sumindo no
+  papel, a mistura de marrom com o dourado da logo; e, na prova da 2ª, **fundo escuro com dourado** ("não gostei do
+  preto com dourado"): o fundo é claro, como a logo no branco. **As fontes dela são pagas:** Perandory (títulos) e Biro
   Script Plus (manuscrito); os posts não estão no Canva do Caique (nem kit de marca), então entraram as livres mais
   parecidas (Playfair Display 400 comprimida a 86% e Nothing You Could Do). Com os arquivos licenciados, troque os
-  `@font-face` do `index.html`. Refazer os arquivos: `python3 preparar.py` (logo cortada, papel, clipe em 30 quadros/s
-  com interpolação, som de caneta); o clipe do Higgsfield vem em H.264 de 10 bits, que o Chrome não abre.
+  `@font-face` do `index.html`. Refazer os arquivos: `python3 preparar.py` (foto desfocada, logo cortada, som de caneta).
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 

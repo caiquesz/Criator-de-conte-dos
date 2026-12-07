@@ -6,31 +6,27 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       @font-face { font-family: "Serifa"; src: url("assets/fonts/PlayfairDisplay-400.woff2") format("woff2"); font-weight: 400; }
-      @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-300.woff2") format("woff2"); font-weight: 300; }
       @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-400.woff2") format("woff2"); font-weight: 400; }
       @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-600.woff2") format("woff2"); font-weight: 600; }
-      @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-700.woff2") format("woff2"); font-weight: 700; }
       @font-face { font-family: "Mao"; src: url("assets/fonts/NothingYouCouldDo-400.woff2") format("woff2"); font-weight: 400; }
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F3EFE9; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F4EFE8; }
       :root {
-        --marrom: #6E4E3C;
-        --marrom-claro: #9E8270;
-        --tinta: #886753;
+        --ouro: #9C7634;
+        --ouro-texto: #8C672B;
       }
-      .papel { position: absolute; inset: 0; background: url("assets/papel.jpg") center / cover; }
 
-      /* foto dela: a parte de cima some no papel */
-      .foto-mascara {
+      /* a foto dela como veio, parada; só desfocada (menos no rosto) e um véu creme por cima, como a logo no fundo branco */
+      .foto { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .veu {
         position: absolute; inset: 0;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0px, transparent 965px, #000 1125px);
-                mask-image: linear-gradient(to bottom, transparent 0px, transparent 965px, #000 1125px);
+        background:
+          radial-gradient(ellipse 75% 34% at 50% 56%, rgba(248, 244, 238, 0.42), rgba(248, 244, 238, 0) 100%),
+          linear-gradient(to bottom, rgba(248, 244, 238, 0.38) 0%, rgba(248, 244, 238, 0.58) 32%, rgba(248, 244, 238, 0.66) 55%, rgba(248, 244, 238, 0.55) 100%);
       }
-      .foto { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 70%; }
-      .foto .midia { position: absolute; left: 0; top: 822px; width: 1080px; height: 1920px; object-fit: cover; }
 
-      .logo { position: absolute; left: 340px; top: 140px; width: 400px; height: 297px; }
+      .logo { position: absolute; left: 340px; top: 650px; width: 400px; height: 297px; }
       .logo img { position: absolute; left: 0; width: 400px; }
       .logo .nr { top: 0; }
       .logo .nome { top: 203.7px; }
@@ -42,43 +38,38 @@
       }
       .brilho .faixa {
         position: absolute; top: -20%; left: -60%; width: 60%; height: 140%;
-        background: linear-gradient(100deg, transparent 0%, rgba(255, 246, 214, 0) 20%, rgba(255, 248, 225, 0.95) 50%, rgba(255, 246, 214, 0) 80%, transparent 100%);
+        background: linear-gradient(100deg, transparent 0%, rgba(255, 246, 214, 0) 20%, rgba(255, 249, 228, 0.95) 50%, rgba(255, 246, 214, 0) 80%, transparent 100%);
       }
 
-      .titulo { position: absolute; left: 0; width: 1080px; top: 455px; text-align: center; }
+      .titulo { position: absolute; left: 0; width: 1080px; top: 972px; text-align: center; }
       .linha { display: block; overflow: hidden; height: 192px; margin-bottom: -40px; }
       .linha-in { display: block; }
       .comp {
         display: inline-block; font-family: "Serifa"; font-weight: 400; font-size: 132px; line-height: 152px;
         text-transform: uppercase; letter-spacing: -0.01em; transform: scaleX(0.86); transform-origin: 50% 50%;
-        background: linear-gradient(100deg, #A68A77 0%, #7A5844 38%, #6A4B39 55%, #B39882 100%);
+        background: linear-gradient(100deg, #C29C57 0%, #A07A36 32%, #87622A 60%, #B48D49 100%);
         -webkit-background-clip: text; background-clip: text; color: transparent;
       }
 
       .mao {
-        position: absolute; left: 488px; top: 802px; font-family: "Mao"; font-size: 60px; color: var(--tinta);
+        position: absolute; left: 488px; top: 1290px; font-family: "Mao"; font-size: 60px; color: var(--ouro-texto);
         transform: rotate(-4deg); transform-origin: 0 50%; white-space: nowrap;
       }
-      .seta { position: absolute; left: 348px; top: 794px; width: 150px; height: 120px; overflow: visible; }
-      .seta path { fill: none; stroke: var(--tinta); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+      .seta { position: absolute; left: 348px; top: 1282px; width: 150px; height: 120px; overflow: visible; }
+      .seta path { fill: none; stroke: var(--ouro-texto); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 
-      .contatos { position: absolute; left: 0; width: 1080px; top: 908px; display: flex; justify-content: center; gap: 46px; }
-      .contato { display: flex; align-items: center; gap: 14px; font-family: "Mont"; font-weight: 500; font-size: 34px; color: #5E4434; letter-spacing: 0.01em; }
+      .contatos { position: absolute; left: 0; width: 1080px; top: 1396px; display: flex; justify-content: center; gap: 46px; }
+      .contato { display: flex; align-items: center; gap: 14px; font-family: "Mont"; font-weight: 600; font-size: 34px; color: var(--ouro-texto); letter-spacing: 0.01em; }
       .contato svg { width: 42px; height: 42px; flex: none; }
-      .contato svg .t { fill: none; stroke: #6E4E3C; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-      .contato svg .p { fill: #6E4E3C; }
+      .contato svg .t { fill: none; stroke: var(--ouro); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .contato svg .p { fill: var(--ouro); }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="5.5"
       data-width="1080" data-height="1920">
-      <div class="papel"></div>
-
-      <div class="foto-mascara">
-        <div class="foto" id="foto">
-          <video id="nadia" class="midia clip" src="assets/video/nadia.mp4" data-start="0" data-duration="5.5" data-track-index="0" muted playsinline></video>
-        </div>
-      </div>
+      <img class="foto" src="assets/fotos/foto-fundo.jpg" alt="" />
+      <div class="veu"></div>
 
       <div class="logo" id="logo">
         <img class="nr" id="logo-nr" src="assets/marca/logo-nr.png" alt="" />
@@ -115,7 +106,8 @@
           <span>(32) 99969-8939</span>
         </div>
       </div>
-      <audio id="s-foto" src="assets/sfx/whoosh.mp3" data-start="0.02" data-duration="0.57" data-track-index="10" data-volume="0.3"></audio>
+
+      <audio id="s-logo" src="assets/sfx/whoosh.mp3" data-start="0.12" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
       <audio id="s-brilho" src="assets/sfx/sparkle.mp3" data-start="0.95" data-duration="1.8" data-track-index="11" data-volume="0.3"></audio>
       <audio id="s-lapis" src="assets/sfx/lapis.mp3" data-start="1.35" data-duration="0.9" data-track-index="12" data-volume="0.25"></audio>
       <audio id="s-contato" src="assets/sfx/click-soft.mp3" data-start="2.3" data-duration="0.36" data-track-index="13" data-volume="0.3"></audio>
@@ -126,9 +118,7 @@
       const tl = gsap.timeline({ paused: true });
       tl.to({}, { duration: 5.5 }, 0);
 
-      // foto sobe do papel e segue num avanço lento
-      tl.fromTo("#foto", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" }, 0);
-      tl.fromTo("#foto", { scale: 1 }, { scale: 1.045, duration: 5.5, ease: "none" }, 0);
+      // a foto fica parada: só os escritos se movem
 
       // logo: o monograma surge, depois nome e subtítulo, e um brilho atravessa
       tl.fromTo("#logo-nr", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }, 0.1);
@@ -141,7 +131,7 @@
       tl.fromTo("#l2", { y: 205 }, { y: 0, duration: 0.8, ease: "power4.out" }, 0.75);
 
       // manuscrito escrito da esquerda para a direita, e a seta desenhada
-      tl.fromTo("#mao", { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: 0.85, ease: "power1.inOut" }, 1.35);
+      tl.fromTo("#mao", { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -12% -20% -4%)", duration: 0.85, ease: "power1.inOut" }, 1.35);
       tl.fromTo("#seta-curva", { strokeDasharray: 140, strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, 2.05);
       tl.fromTo("#seta-ponta", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.18, ease: "power2.out" }, 2.42);
 
