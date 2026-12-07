@@ -20,42 +20,7 @@
    "z": 7
   }
  ],
- "js_raiz": [
-  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 5.093);",
-  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 5.233);",
-  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 7.547);",
-  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 7.667);",
-  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 11.593);",
-  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 11.733);",
-  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 16.067);",
-  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 19.613);",
-  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 19.733);",
-  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 22.113);",
-  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 22.233);",
-  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 25.427);",
-  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 25.567);",
-  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 34.813);",
-  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 34.933);",
-  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 37.167);",
-  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 40.927);",
-  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 41.067);",
-  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 43.347);",
-  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 43.467);",
-  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 44.913);",
-  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 45.033);",
-  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 47.36);",
-  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 47.5);",
-  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 53.5);",
-  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 57.7);",
-  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 58.86);",
-  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 59);",
-  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 63.9);",
-  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 67.393);",
-  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 67.533);",
-  "tl.fromTo(\".cam\", {scale:1.045}, {scale:1, duration:0.45, ease:\"expo.out\", immediateRender:false}, 72);",
-  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 74.713);",
-  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 74.833);"
- ],
+ "js_raiz": [],
  "sfx_extra": [
   {
    "t": 1.97,
@@ -63,23 +28,18 @@
    "vol": 0.5
   },
   {
-   "t": 5.173333333333334,
-   "som": "whoosh-rapido",
-   "vol": 0.55
-  },
-  {
-   "t": 7.606666666666667,
-   "som": "whoosh",
-   "vol": 0.5
-  },
-  {
-   "t": 9.566666666666666,
+   "t": 5.733333333333333,
    "som": "whoosh-rapido",
    "vol": 0.4
   },
   {
-   "t": 11.673333333333332,
-   "som": "whoosh-rapido",
+   "t": 6.402,
+   "som": "click-agudo",
+   "vol": 0.55
+  },
+  {
+   "t": 8.9,
+   "som": "click-agudo",
    "vol": 0.55
   },
   {
@@ -88,74 +48,19 @@
    "vol": 0.5
   },
   {
-   "t": 16.066666666666666,
-   "som": "whoosh",
-   "vol": 0.4
-  },
-  {
-   "t": 19.673333333333336,
-   "som": "whoosh",
-   "vol": 0.5
-  },
-  {
-   "t": 22.173333333333336,
-   "som": "whoosh",
-   "vol": 0.5
-  },
-  {
-   "t": 25.506666666666668,
+   "t": 26.87,
    "som": "whoosh-rapido",
-   "vol": 0.55
-  },
-  {
-   "t": 27.233333333333334,
-   "som": "whoosh-rapido",
-   "vol": 0.4
-  },
-  {
-   "t": 31.233333333333334,
-   "som": "click-tecla",
-   "vol": 0.55
-  },
-  {
-   "t": 33.233333333333334,
-   "som": "click-tecla",
-   "vol": 0.55
-  },
-  {
-   "t": 34.87333333333333,
-   "som": "whoosh",
    "vol": 0.5
   },
   {
-   "t": 37.166666666666664,
-   "som": "whoosh",
-   "vol": 0.4
+   "t": 39.27,
+   "som": "whoosh-rapido",
+   "vol": 0.5
   },
   {
-   "t": 39.276666666666664,
+   "t": 43.47666666666667,
    "som": "impacto",
    "vol": 0.6
-  },
-  {
-   "t": 41.00666666666667,
-   "som": "whoosh-rapido",
-   "vol": 0.55
-  },
-  {
-   "t": 43.406666666666666,
-   "som": "whoosh",
-   "vol": 0.5
-  },
-  {
-   "t": 44.97333333333333,
-   "som": "whoosh",
-   "vol": 0.5
-  },
-  {
-   "t": 47.44,
-   "som": "whoosh-rapido",
-   "vol": 0.55
   },
   {
    "t": 49.91,
@@ -163,24 +68,19 @@
    "vol": 0.5
   },
   {
-   "t": 53.5,
-   "som": "whoosh",
-   "vol": 0.4
-  },
-  {
-   "t": 55.7,
-   "som": "whoosh-rapido",
-   "vol": 0.4
-  },
-  {
-   "t": 57.7,
-   "som": "whoosh",
-   "vol": 0.4
-  },
-  {
-   "t": 58.94,
-   "som": "whoosh-rapido",
+   "t": 50.41,
+   "som": "click-agudo",
    "vol": 0.55
+  },
+  {
+   "t": 51.449999999999996,
+   "som": "click-agudo",
+   "vol": 0.55
+  },
+  {
+   "t": 55.97,
+   "som": "whoosh-rapido",
+   "vol": 0.5
   },
   {
    "t": 61.03,
@@ -188,24 +88,9 @@
    "vol": 0.5
   },
   {
-   "t": 63.9,
-   "som": "whoosh",
-   "vol": 0.4
-  },
-  {
-   "t": 67.47333333333333,
-   "som": "whoosh-rapido",
-   "vol": 0.55
-  },
-  {
    "t": 69.95,
    "som": "whoosh-rapido",
    "vol": 0.5
-  },
-  {
-   "t": 72.0,
-   "som": "whoosh",
-   "vol": 0.4
   },
   {
    "t": 73.85,
@@ -218,9 +103,9 @@
    "vol": 0.6
   },
   {
-   "t": 74.96,
+   "t": 76.64,
    "som": "impacto",
-   "vol": 0.35
+   "vol": 0.3
   }
  ],
  "volume_efeitos": 0.5

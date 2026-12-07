@@ -12,6 +12,19 @@ O vídeo chegou montado por ela, com música e closes da seringa e da bandeja (m
   - só sons de edição (nada de som de cena: ela tirou o mar e o mergulho do "Verão"), a 0,5;
   - a assinatura em pincel sobre o close final da bandeja.
 A música já vem no vídeo dela: a mixagem só soma os efeitos ao som original (ganho 1).
+
+2ª versão (07/12), depois da amostra de estilos: "gostei muito dos números que contam; a estética pode manter a do
+Verão, gosto muito das frases maiúsculas; a única coisa que eu não gosto no Verão é o plano fechando por frase, o zoom e
+o chicote"; "50 ml é pouco e 100 ml é muito é uma pergunta"; "o P&B numa frase mais dramática, no 100 ml é muito ficou
+estranho"; "o bege é lindo, mas não gosto da sombra"; "no final, nas seringas, um chamado para agendar uma avaliação";
+"gostei muito da amostra de como você faria, só trocar as fontes pelas do Verão". Então:
+  - sem plano fechado, sem zoom, sem chicote, sem empurrão: só os cortes dela (e os closes da seringa dela no "é 50 ml
+    é pouco", montar_video.py);
+  - as maiúsculas do Verão com as perguntas ("É 50 ML / É POUCO?", "E 100 ML / É MUITO?");
+  - os números contam (0→50, 0→100 um pouco maior, 0→240 e 240→300), em bege sem sombra nenhuma;
+  - "ÁREA EXTENSA" numa linha que estica (as letras se afastam);
+  - P&B em "NÃO CONTA / A HISTÓRIA TODA";
+  - no close final das seringas, "AGENDE SUA / AVALIAÇÃO" e depois a assinatura.
 """
 import json
 import os
@@ -35,18 +48,26 @@ for w in ws:
     w["s"] = round(max(inicio_corrigido(w["s"], trechos), ant + 0.06), 3)
     ant = w["s"]
 # o Whisper separa "lembre -se" e escreve "240 -300"
-TEXTO = {92: "lembre-se", 93: "", 117: "240", 118: "a 300"}
+TEXTO = {92: "lembre-se", 93: "", 117: "240", 118: "a 300", 14: "pouco?", 19: "muito?"}
+BEGE = "#EED6A4"
+# os números que contam (2ª versão): palavra → (de, até, tamanho relativo). O 100 ("é muito?") um pouco maior que o 50
+CONTA = {11: (0, 50, 1.0, 0.45), 16: (0, 100, 1.3, 0.55), 117: (0, 240, 1.0, 0.5), 118: (240, 300, 1.0, 0.4)}
 
 
-def palavra(i, caixa_alta=False):
+def palavra(i, caixa_alta=False, html=True):
     t = TEXTO.get(i, ws[i]["t"])
     if caixa_alta:
-        return re.sub(r"[.,:;?]+$", "", t).upper()
+        if html and i in CONTA:
+            de, _, tam, _ = CONTA[i]
+            num = f'<span class="num" id="n{i}" style="font-size:{tam}em">{de}</span>'
+            # o "A 300" não ocupa lugar até ela dizer "300" (com opacity 0 ficava um buraco no meio da linha)
+            return f'<span id="a{i}" style="display:none">A {num}</span>' if i == 118 else num
+        return re.sub(r"[.,:;]+$", "", t).upper()
     return t
 
 
-def junta(a, b, caixa_alta=False):
-    return " ".join(p for p in (palavra(i, caixa_alta) for i in range(a, b + 1)) if p)
+def junta(a, b, caixa_alta=False, html=True):
+    return " ".join(p for p in (palavra(i, caixa_alta, html) for i in range(a, b + 1)) if p)
 
 
 def n(x):
@@ -56,7 +77,7 @@ def n(x):
 # ── legendas: (primeira palavra, última palavra) ou ("M", [(a, b), ...]) para as maiúsculas (uma tupla por linha) ──
 L = [
     (0, 3), ("M", [(4, 4), (5, 5)]), (6, 9), ("M", [(10, 12), (13, 14)]), ("M", [(15, 17), (18, 19)]),
-    (20, 21), (22, 23), (24, 24), (25, 27), (28, 30), (31, 32), ("M", [(33, 33), (34, 34)]),
+    (20, 21), (22, 23), (24, 24), (25, 27), (28, 30), (31, 32), ("M", [(33, 34)]),
     (35, 36), (37, 39), (40, 42), (43, 45), (46, 49),
     (50, 52), (53, 55), (56, 58), ("M", [(59, 59), (60, 60)]),
     (61, 61), (62, 66), (67, 68), (69, 70), (71, 73), (74, 76), (77, 79), (80, 82),
@@ -84,30 +105,50 @@ ENTRADAS_REF = {
 }
 # o gancho "PREENCHIMENTO / GLÚTEO" entra devagar de cima, como o "ESPERANDO / PELO VERÃO"
 ENTRADA = {4: "agachamento", 117: "projecao", 131: "projecao"}
-# "UM TERÇO" cai no close da seringa (55,70–56,60 s), claro embaixo: ali o bloco sobe para cima da blusa escura dela e
-# sai no corte para o take seguinte
-NO_CLOSE = {131: (700, 1698 / FPS)}
+# blocos fora do lugar padrão: palavra → (altura, início, fim) (None = o normal)
+#   "UM TERÇO" cai no close da seringa (55,70–56,60 s), claro embaixo: sobe para cima da blusa escura dela e sai no corte
+#   "É 50 ML / É POUCO?" fica sobre os closes da seringa (172–229): no alto, em cima da blusa escura, de corte a corte
+POS = {131: (700, None, 1698 / FPS), 10: (560, 172 / FPS, 230 / FPS)}
+# "ÁREA EXTENSA" estica: cada letra parte deslocada para o meio e anda até o lugar (só transform; letter-spacing
+# animado trava quadro a quadro no render)
+ESTICA = {33: 0.2 * 98}
+
+
+def inicio(k):
+    e = L[k]
+    p_ = POS.get(primeira(e))
+    return p_[1] if p_ and p_[1] is not None else ws[primeira(e)]["s"]
 html_l, js_l, entradas_maiusc = [], [], []
 for k, e in enumerate(L):
-    ini = ws[primeira(e)]["s"]
+    ini = inicio(k)
     ult = ws[ultima(e)]
-    prox = ws[primeira(L[k + 1])]["s"] if k + 1 < len(L) else DUR
+    prox = inicio(k + 1) if k + 1 < len(L) else DUR
     fim = prox if prox - ult["e"] < 0.7 else round(ult["e"] + 0.3, 3)
     fim = min(fim, DUR) if k + 1 < len(L) else FIM_FALA
     gid = f"g{k + 1}"
     if e[0] == "M":
         linhas = "".join(f'<div class="ml">{junta(a, b, True)}</div>' for a, b in e[1])
+        if primeira(e) in ESTICA:
+            letras = junta(*e[1][0], True)
+            meio = (len(letras) - 1) / 2
+            linhas = '<div class="ml" style="letter-spacing:0.16em">' + "".join(
+                f'<span class="lt" id="lt{j}">{c if c != " " else "&nbsp;"}</span>' for j, c in enumerate(letras)) + "</div>"
+            for j in range(len(letras)):
+                x0 = -(j - meio) * ESTICA[primeira(e)]
+                js_l += [f'tl.set("#lt{j}", {{x:{x0:.1f}}}, {n(ini - 0.01)});',
+                         f'tl.fromTo("#lt{j}", {{x:{x0:.1f}}}, {{x:0, duration:0.75, ease:"power2.out", immediateRender:false}}, '
+                         f'{n(ini + 0.05)});']
         # com acento em maiúscula da 2ª linha em diante (GLÚTEO, HISTÓRIA, AVALIAÇÃO), as linhas coladas da referência
         # (0,84) encostam o acento na linha de cima: ali a entrelinha abre para 0,92
-        acento = any(c in "ÁÉÍÓÚÂÊÔÃÕ" for a_, b_ in e[1][1:] for c in junta(a_, b_, True))
+        acento = any(c in "ÁÉÍÓÚÂÊÔÃÕ" for a_, b_ in e[1][1:] for c in junta(a_, b_, True, False))
         extra = "; line-height:0.92" if acento else ""
         y_m = Y_MAIUSC
-        if primeira(e) in NO_CLOSE:
-            y_m, corte = NO_CLOSE[primeira(e)]
+        if primeira(e) in POS:
+            y_m, _, corte = POS[primeira(e)]
             fim = min(fim, corte)
         html_l.append(f'<div class="m" id="{gid}" style="top:{y_m}px{extra}">{linhas}</div>')
         seguida = k > 0 and L[k - 1][0] == "M"
-        if seguida:
+        if seguida or primeira(e) in ESTICA:
             js_l.append(f'tl.set("#{gid}", {{opacity:1, yPercent:-50}}, {n(ini)});')
         else:
             dy, dur_m, dur_o = ENTRADAS_REF[ENTRADA.get(primeira(e), "nao_e_isso")]
@@ -119,10 +160,24 @@ for k, e in enumerate(L):
     else:
         html_l.append(f'<div class="c" id="{gid}" style="top:{Y_LEGENDA}px">{junta(e[0], e[1])}</div>')
         js_l += [f'tl.set("#{gid}", {{opacity:1}}, {n(ini)});', f'tl.set("#{gid}", {{opacity:0}}, {n(fim)});']
+# os números contando, quando ela fala cada um (o "A 300" aparece no "300")
+for i, (de, ate, _, dur_c) in CONTA.items():
+    t = ws[i]["s"]
+    js_l += [f'tl.set("#n{i}", {{innerText:{de}}}, 0);',
+             f'tl.fromTo("#n{i}", {{innerText:{de}}}, {{innerText:{ate}, snap:{{innerText:1}}, duration:{dur_c}, '
+             f'ease:"power2.out", immediateRender:false}}, {n(t)});']
+js_l += [f'tl.set("#a118", {{display:"none"}}, 0);', f'tl.set("#a118", {{display:"inline"}}, {n(ws[118]["s"])});']
+# o chamado no close final das seringas (a parte mais escura é o espelho, no meio da tela): primeiro o convite, depois
+# a assinatura no mesmo lugar. Roboto 300 (a 100 some no mármore claro sem sombra)
+CTA_FIM = round(FIM_FALA + 1.7, 3)
+html_l.append('<div class="m cta" id="cta"><div class="ml">AGENDE SUA</div><div class="ml">AVALIAÇÃO</div></div>')
+js_l += [f'tl.fromTo("#cta", {{y:-170, yPercent:-50}}, {{y:0, yPercent:-50, duration:0.38, ease:"power1.out"}}, {n(FIM_FALA)});',
+         f'tl.fromTo("#cta", {{opacity:0}}, {{opacity:1, duration:0.3, ease:"none"}}, {n(FIM_FALA)});',
+         f'tl.set("#cta", {{opacity:0}}, {n(CTA_FIM)});']
 html_l = ['<div id="txt">'] + html_l + ['</div>']
 
 # ── assinatura no fim (referência: "Dra Enyla / Cerqueira" em pincel, aparecendo da esquerda depois da fala) ──
-ASSIN_T = FIM_FALA               # quando a última legenda sai (o vídeo-base tem o último quadro parado até o fim)
+ASSIN_T = CTA_FIM                # 2ª versão: depois do chamado "AGENDE SUA AVALIAÇÃO"
 # como entra (medido na referência, 71,5–72,0 s): aparece em 0,45 s (opacidade linear), subindo 16 px e passando de
 # 105% para 100%, com uma cortina suave da esquerda para a direita ao longo da inclinação (o fim do sobrenome por último)
 html_l.append('''<div id="assin"><div id="assin-in"><div id="assin-an" data-layout-allow-overlap>
@@ -187,6 +242,9 @@ css_l = f"""    .c {{ position: absolute; left: 60px; width: 960px; transform: t
          font-family: "Roboto Ref"; font-weight: 100; font-size: 98px; line-height: 0.84; letter-spacing: -0.052em;
          color: #FFFFFF; text-shadow: {SOMBRA}; }}
     .ml {{ white-space: nowrap; }}
+    .num {{ color: {BEGE}; text-shadow: none; }}
+    .lt {{ display: inline-block; }}
+    .cta {{ top: 1180px; font-weight: 300; font-size: 92px; line-height: 0.95; letter-spacing: -0.04em; }}
     #txt {{ position: absolute; inset: 0; }}
     #assin {{ position: absolute; inset: 0; opacity: 0; }}
     #assin-in {{ position: absolute; left: {ASSIN_X}px; top: {ASSIN_Y}px; width: 760px; height: 380px;
@@ -202,59 +260,14 @@ css_l = f"""    .c {{ position: absolute; left: 60px; width: 960px; transform: t
 (AQUI / "compositions").mkdir(exist_ok=True)
 (AQUI / "compositions" / "legendas-preench.html").write_text(composicao("legendas-preench", css_l, "    " + "\n    ".join(html_l), js_l))
 
-# ── transições e sons ───────────────────────────────────────────────────────────────────────────────────────
-# em cada corte do vídeo-base (montar_video.py) uma transição de movimento, sem luz:
-#   zoom     o quadro que sai cresce e borra em 0,14 s; o que entra chega borrado e maior e assenta em 0,34 s
-#   chicote  o quadro corre de lado, borrado, em 0,12 s; o seguinte chega do outro lado em 0,3 s (trocas de ângulo)
-#   corte    corte seco com o empurrão discreto de câmera (1,045 → 1)
-#   seco     corte seco (os closes da seringa, os itens da lista, o P&B)
-TRANSICOES = {157: "zoom", 230: "chicote", 287: "seco", 304: "seco", 352: "zoom", 482: "corte", 592: "chicote",
-              667: "chicote", 767: "zoom", 817: "seco", 850: "seco", 937: "seco", 997: "seco", 1048: "chicote",
-              1115: "corte", 1178: "seco", 1232: "zoom", 1304: "chicote", 1351: "chicote", 1425: "zoom", 1605: "corte",
-              1671: "seco", 1698: "seco", 1731: "corte", 1770: "zoom", 1917: "corte", 2026: "zoom", 2160: "corte",
-              2245: "chicote"}
-PB_INI = 1178 / FPS
-ANTES = {"zoom": 0.14, "chicote": 0.12}
-
-
-def sai(sel, tipo, t):
-    """O quadro que sai, nos instantes antes do corte."""
-    if tipo == "zoom":
-        return [f'tl.fromTo("{sel}", {{scale:1, filter:"blur(0px)"}}, {{scale:1.15, filter:"blur(10px)", duration:0.14, '
-                f'ease:"power2.in", immediateRender:false}}, {n(t - 0.14)});']
-    if tipo == "chicote":
-        return [f'tl.fromTo("{sel}", {{x:0, scale:1, filter:"blur(0px)"}}, {{x:-90, scale:1.18, filter:"blur(16px)", '
-                f'duration:0.12, ease:"power2.in", immediateRender:false}}, {n(t - 0.12)});']
-    return []
-
-
-def entra(sel, tipo, t):
-    """O quadro que entra, a partir do corte."""
-    if tipo == "zoom":
-        return [f'tl.fromTo("{sel}", {{scale:1.15, filter:"blur(10px)"}}, {{scale:1, filter:"blur(0px)", duration:0.34, '
-                f'ease:"expo.out", immediateRender:false}}, {n(t)});']
-    if tipo == "chicote":
-        return [f'tl.fromTo("{sel}", {{x:90, scale:1.18, filter:"blur(16px)"}}, {{x:0, scale:1, filter:"blur(0px)", '
-                f'duration:0.3, ease:"power3.out", immediateRender:false}}, {n(t)});']
-    if tipo == "corte":
-        return [f'tl.fromTo("{sel}", {{scale:1.045}}, {{scale:1, duration:0.45, ease:"expo.out", immediateRender:false}}, {n(t)});']
-    return []
-
-
+# ── sons (2ª versão: sem transições; só os cortes dela) ─────────────────────────────────────────────────────
+PB_INI = 1304 / FPS                  # "não conta a história toda" (montar_video.py)
 js_raiz = []
-for q, tipo in sorted(TRANSICOES.items()):
-    js_raiz += sai(".cam", tipo, q / FPS) + entra(".cam", tipo, q / FPS)
-
-# sons: um em cada corte e em cada palavra de impacto, nunca dois a menos de 0,4 s; só sons de edição
-SOM_CORTE = {"zoom": ("whoosh-rapido", 0.55), "chicote": ("whoosh", 0.5), "corte": ("whoosh", 0.4)}
 sons = [{"t": PB_INI + 0.01, "som": "impacto", "vol": 0.6},                              # o grave da entrada do P&B
-        {"t": FIM_FALA, "som": "brilho", "vol": 0.6}, {"t": FIM_FALA + 0.02, "som": "impacto", "vol": 0.35}]
-sons += [{"t": q / FPS, "som": "click-tecla", "vol": 0.55} for q in (937, 997)]          # a lista, item a item
-sons += [{"t": q / FPS, "som": "whoosh-rapido", "vol": 0.4} for q in (287, 817, 1671)]   # os closes da seringa
-for q, tipo in sorted(TRANSICOES.items()):
-    if tipo in SOM_CORTE and all(abs(q / FPS - s_["t"]) > 0.4 for s_ in sons):
-        som, vol = SOM_CORTE[tipo]
-        sons.append({"t": q / FPS - (0.06 if tipo in ANTES else 0), "som": som, "vol": vol})
+        {"t": 172 / FPS, "som": "whoosh-rapido", "vol": 0.4},                            # os closes da seringa dela
+        {"t": FIM_FALA, "som": "brilho", "vol": 0.6},                                    # o chamado
+        {"t": CTA_FIM, "som": "impacto", "vol": 0.3}]                                    # a assinatura
+sons += [{"t": ws[i]["s"] + d, "som": "click-agudo", "vol": 0.55} for i, (_, _, _, d) in CONTA.items()]   # o número chega
 for t, seguida in entradas_maiusc:                                                     # as palavras de impacto
     if not seguida and all(abs(t - s_["t"]) > 0.4 for s_ in sons):
         sons.append({"t": t, "som": "whoosh-rapido", "vol": 0.5})

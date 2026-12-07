@@ -268,6 +268,14 @@ página aguenta uma entrega por vez.
     (`NO_CLOSE`); a assinatura no close final da bandeja ficou legível sobre o espelho;
   - o `gerar.py` carrega as fontes das composições padrão (Poppins, Caveat, Instrument Serif): copie a pasta
     `assets/fonts` inteira de um projeto, ou o `check` acusa 404.
+  **2ª versão do "Preenchimento" (07/12, depois da amostra de estilos), o que ela escolheu:** a estética do Verão
+  (legendas finas e maiúsculas, que ela "gosta muito") com os **números que contam** da amostra "como eu faria"
+  (0→50, 0→100 um pouco maior, 0→240 e "A 300" entrando no "300"), em **bege sem sombra** ("a cor é linda, mas não
+  gosto da sombra"). **Sem plano fechando por frase, sem zoom e sem chicote** ("a única coisa que eu não gosto no
+  Verão"): só os cortes dela. Pergunta leva "?" ("É 50 ML / É POUCO?"). **P&B numa frase dramática**, não no mito
+  ("no 100 ml é muito ficou estranho"): aqui "NÃO CONTA / A HISTÓRIA TODA". No close final das seringas, o
+  **chamado** "AGENDE SUA / AVALIAÇÃO" (Roboto 300: a 100 some no claro sem sombra) e depois a assinatura. Ficou da
+  amostra: os closes da seringa dela no "é 50 ml é pouco" e o "ÁREA EXTENSA" esticando. Use isto como padrão dela.
 - **Amostra de estilos (07/12, `projetos/amostras-estilos/montar.py`):** para escolher o estilo, o gancho do
   "Preenchimento glúteo" (0–11,7 s) em 7 versões seguidas, cada uma com um cartão de 1,5 s com o nome: 1 Verão,
   2 Posso pesar o clima, 3 Caso de paciente, 4 tamanhos misturados (referência do enxerto), 5 palavra por palavra
