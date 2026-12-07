@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      :root {
+        --texto: #FFFFFF;
+        --destaque: #FFFFFF;
+        --destaque-brilho: transparent;
+        --destaque-sombra: rgba(56, 46, 46, 0.42);
+        --destaque-sombra-leve: rgba(56, 46, 46, 0.22);
+        --destaque-escuro: #FFFFFF;
+        --vazamento: #FF7A2E;
+      }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+      .cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .transicao { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+      .transicao.luz { mix-blend-mode: screen; }
+      .vazamento { position: absolute; inset: -25%; opacity: 0; }
+      .vazamento.ambar {
+        background: radial-gradient(ellipse 50% 95% at 18% 55%, rgba(255, 244, 214, 0.95), transparent 46%),
+                    radial-gradient(ellipse 75% 120% at 28% 50%, var(--vazamento), transparent 68%);
+        filter: blur(30px);
+      }
+      .vazamento.quente {
+        background: radial-gradient(ellipse 60% 100% at 78% 35%, rgba(255, 92, 60, 0.75), rgba(255, 60, 90, 0.25) 50%, transparent 76%);
+        filter: blur(40px);
+      }
+      .vazamento.clarao { background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 248, 232, 1), rgba(255, 214, 160, 0.85) 55%, rgba(255, 170, 110, 0.6)); }
+      .cortina { position: absolute; inset: 0; background: #000; opacity: 0; }
+      .cortina.branca { background: #fff8ee; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="92.4"
+      data-width="1080" data-height="1920">
+      <div class="cam" id="cam-video" style="z-index: 1">
+        <video id="video" class="clip" src="assets/video/base.mp4" data-start="0" data-duration="92.4"
+          data-track-index="0" data-has-audio="true" playsinline></video>
+      </div>
+
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html"
+        data-start="0" data-duration="92.4" data-track-index="2" data-track-kind="captions"
+        data-width="1080" data-height="1920" style="z-index: 3"></div>
+
+      <div id="amostras" data-composition-id="amostras" data-composition-src="compositions/amostras.html"
+        data-start="0" data-duration="92.4" data-track-index="20" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 7"></div>
+      <div id="cards" data-composition-id="cards" data-composition-src="compositions/cards.html"
+        data-start="0" data-duration="92.4" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 6"></div>
+
+      
+
+      <audio id="sfx1" src="assets/sfx/whoosh-rapido.mp3" data-start="3.363" data-duration="0.549" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx2" src="assets/sfx/whoosh-rapido.mp3" data-start="6.566" data-duration="0.549" data-track-index="10" data-volume="0.275"></audio>
+      <audio id="sfx3" src="assets/sfx/whoosh.mp3" data-start="8.978" data-duration="0.575" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx4" src="assets/sfx/whoosh-rapido.mp3" data-start="10.96" data-duration="0.549" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="sfx5" src="assets/sfx/whoosh-rapido.mp3" data-start="15.093" data-duration="0.549" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx6" src="assets/sfx/whoosh.mp3" data-start="18.204" data-duration="0.575" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="sfx7" src="assets/sfx/whoosh-rapido.mp3" data-start="20.001" data-duration="0.549" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx8" src="assets/sfx/impacto.mp3" data-start="22.921" data-duration="1.4" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="sfx9" src="assets/sfx/click-agudo.mp3" data-start="29.841" data-duration="0.34" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="sfx10" src="assets/sfx/whoosh-rapido.mp3" data-start="31.426" data-duration="0.549" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="sfx11" src="assets/sfx/whoosh-rapido.mp3" data-start="33.026" data-duration="0.549" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="sfx12" src="assets/sfx/click-agudo.mp3" data-start="33.823" data-duration="0.34" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="sfx13" src="assets/sfx/impacto.mp3" data-start="36.121" data-duration="1.4" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="sfx14" src="assets/sfx/click-agudo.mp3" data-start="39.301" data-duration="0.34" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx15" src="assets/sfx/pop.mp3" data-start="42.983" data-duration="0.72" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx16" src="assets/sfx/whoosh-rapido.mp3" data-start="46.226" data-duration="0.549" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="sfx17" src="assets/sfx/pop.mp3" data-start="46.965" data-duration="0.72" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx18" src="assets/sfx/pop.mp3" data-start="49.363" data-duration="0.72" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx19" src="assets/sfx/pop.mp3" data-start="52.123" data-duration="0.72" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx20" src="assets/sfx/click-tecla.mp3" data-start="56.227" data-duration="0.432" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx21" src="assets/sfx/click-tecla.mp3" data-start="60.209" data-duration="0.432" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx22" src="assets/sfx/click-tecla.mp3" data-start="62.607" data-duration="0.432" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx23" src="assets/sfx/click-tecla.mp3" data-start="65.687" data-duration="0.432" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx24" src="assets/sfx/whoosh-rapido.mp3" data-start="68.001" data-duration="0.549" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="sfx25" src="assets/sfx/whoosh-rapido.mp3" data-start="71.123" data-duration="0.549" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="sfx26" src="assets/sfx/impacto.mp3" data-start="75.721" data-duration="1.4" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="sfx27" src="assets/sfx/whoosh-rapido.mp3" data-start="77.723" data-duration="0.549" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="sfx28" src="assets/sfx/click-agudo.mp3" data-start="82.641" data-duration="0.34" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="sfx29" src="assets/sfx/whoosh.mp3" data-start="84.244" data-duration="0.575" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx30" src="assets/sfx/click-agudo.mp3" data-start="86.623" data-duration="0.34" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="sfx31" src="assets/sfx/whoosh.mp3" data-start="88.044" data-duration="0.575" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="sfx32" src="assets/sfx/impacto.mp3" data-start="88.921" data-duration="1.4" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="sfx33" src="assets/sfx/whoosh-rapido.mp3" data-start="90.666" data-duration="0.549" data-track-index="10" data-volume="0.275"></audio>
+      <audio id="sfx34" src="assets/sfx/click-agudo.mp3" data-start="92.101" data-duration="0.299" data-track-index="10" data-volume="0.25"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 92.4 }, 0);
+      tl.set(".cam", {y:360}, 84.428);
+      tl.set(".cam", {y:0}, 88.228);
+      tl.fromTo(".cam", {x:90, scale:1.18, filter:"blur(16px)"}, {x:0, scale:1, filter:"blur(0px)", duration:0.3, ease:"power3.out", immediateRender:false}, 84.433);
+      tl.fromTo(".cam", {x:0, scale:1, filter:"blur(0px)"}, {x:-90, scale:1.18, filter:"blur(16px)", duration:0.12, ease:"power2.in", immediateRender:false}, 88.113);
+      tl.fromTo(".cam", {x:90, scale:1.18, filter:"blur(16px)"}, {x:0, scale:1, filter:"blur(0px)", duration:0.3, ease:"power3.out", immediateRender:false}, 88.233);
+      tl.fromTo(".cam", {scale:1, filter:"blur(0px)"}, {scale:1.15, filter:"blur(10px)", duration:0.14, ease:"power2.in", immediateRender:false}, 90.693);
+      tl.fromTo(".cam", {scale:1.15, filter:"blur(10px)"}, {scale:1, filter:"blur(0px)", duration:0.34, ease:"expo.out", immediateRender:false}, 90.833);
+      tl.fromTo(".cam", {scale:1.06}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 47.052);
+      tl.fromTo(".cam", {scale:1.06}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 49.45);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
