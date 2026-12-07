@@ -257,6 +257,17 @@ página aguenta uma entrega por vez.
     de costas); a de câmera correndo ela tirou. Padrão dos scripts: `VARIANTE=imagens`.
   - **as referências (`referencias/*.mp4`) somem quando o ambiente reinicia** e não estão em lugar nenhum da página:
     as notas acima são o que sobra delas. Se precisar ver de novo, peça para ela reenviar.
+- **"Preenchimento glúteo" (07/12), no estilo do "Verão" (6ª), que o Caique escolheu:** o vídeo chegou já montado por
+  ela, com música e vários ângulos (frontal, de lado, de perto, closes da seringa e da bandeja). Os ângulos e closes
+  ficam como vieram; os planos aberto/fechado por frase entram só nos takes de frente (`projetos/preenchimento-gluteo/
+  montar_video.py`, `FRONTAIS`). A luz dos takes de frente já era igual (medida): nada de cor. Sem música nova e sem
+  tirar ruído: a mixagem lê o original (voz e música dela) e só soma os efeitos. Sem imagens de banco (é sobre corpo).
+  - **maiúscula com acento na 2ª linha** (GLÚTEO, HISTÓRIA, AVALIAÇÃO): com a entrelinha 0,84 da referência o acento
+    encosta na linha de cima; ali a entrelinha abre para 0,92 (automático no `montar_plano.py`);
+  - **texto num close claro** (seringa sobre o mármore): o bloco sobe para a parte escura do quadro e sai no corte
+    (`NO_CLOSE`); a assinatura no close final da bandeja ficou legível sobre o espelho;
+  - o `gerar.py` carrega as fontes das composições padrão (Poppins, Caveat, Instrument Serif): copie a pasta
+    `assets/fonts` inteira de um projeto, ou o `check` acusa 404.
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,
