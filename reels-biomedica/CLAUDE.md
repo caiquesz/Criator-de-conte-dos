@@ -268,6 +268,11 @@ página aguenta uma entrega por vez.
     (`NO_CLOSE`); a assinatura no close final da bandeja ficou legível sobre o espelho;
   - o `gerar.py` carrega as fontes das composições padrão (Poppins, Caveat, Instrument Serif): copie a pasta
     `assets/fonts` inteira de um projeto, ou o `check` acusa 404.
+- **Amostra de estilos (07/12, `projetos/amostras-estilos/montar.py`):** para escolher o estilo, o gancho do
+  "Preenchimento glúteo" (0–11,7 s) em 7 versões seguidas, cada uma com um cartão de 1,5 s com o nome: 1 Verão,
+  2 Posso pesar o clima, 3 Caso de paciente, 4 tamanhos misturados (referência do enxerto), 5 palavra por palavra
+  (toxina), 6 Bate-bola (duas linhas, tema em negrito), 7 mistura (tela dividida esfumada com o close da bandeja dela
+  no alto, bege com a fina em cima, zoom e P&B). Quando ela escolher, anote aqui qual e use como padrão.
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,
