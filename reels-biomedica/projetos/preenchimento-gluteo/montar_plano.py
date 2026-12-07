@@ -288,7 +288,7 @@ for q in TAKES:                                                                 
 # o número contando: um tique a cada ~0,07 s enquanto conta e o clique agudo quando chega
 for i, (_, _, _, d) in CONTA.items():
     t = ws[i]["s"]
-    sons += [{"t": round(t + k * 0.07, 3), "som": "tique", "vol": 0.35} for k in range(int(d / 0.07))]
+    sons += [{"t": round(t + k * 0.07, 3), "som": "tique", "vol": 0.7} for k in range(int(d / 0.07))]
     sons.append({"t": t + d, "som": "click-agudo", "vol": 0.7})
 for t, seguida in entradas_maiusc:                                                     # as palavras que pesam
     if all(abs(t - s_["t"]) > 0.25 for s_ in sons if s_["som"] != "tique"):
