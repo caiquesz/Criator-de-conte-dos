@@ -273,6 +273,11 @@ página aguenta uma entrega por vez.
   2 Posso pesar o clima, 3 Caso de paciente, 4 tamanhos misturados (referência do enxerto), 5 palavra por palavra
   (toxina), 6 Bate-bola (duas linhas, tema em negrito), 7 mistura (tela dividida esfumada com o close da bandeja dela
   no alto, bege com a fina em cima, zoom e P&B). Quando ela escolher, anote aqui qual e use como padrão.
+  Depois, a pedido ("crie uma amostra de como você faria"), o **estilo 8, "como eu faria"**
+  (`projetos/amostra-claude/montar.py`, 0–16 s): os closes da seringa que ela mesma gravou cortados no meio do "é 50 ml
+  é pouco", os números contando (0→50 no alto do close, sobre a blusa escura; 0→100 maior no P&B), o tema e o "porquê"
+  subindo de uma máscara, e "ÁREA EXTENSA" esticando (cada letra em transform; o letter-spacing animado o `check`
+  recusa, trava quadro a quadro). Legendas a 1340 px no plano aberto: a 1400 caem na borda clara da mesa.
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,
