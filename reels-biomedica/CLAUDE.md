@@ -308,6 +308,12 @@ página aguenta uma entrega por vez.
   Script Plus (manuscrito); os posts não estão no Canva do Caique (nem kit de marca), então entraram as livres mais
   parecidas (Playfair Display 400 comprimida a 86% e Nothing You Could Do). Com os arquivos licenciados, troque os
   `@font-face` do `index.html`. Refazer os arquivos: `python3 preparar.py` (foto desfocada, logo cortada, som de caneta).
+  **3ª versão ("centralize no meio, deixe os escritos dourado igual na logo pra tudo ornar e diminui o espaçamento entre
+  agende sua avaliação"):** tudo centrado na tela (o bloco de texto com o meio a ~957 px), o manuscrito no meio sem a
+  setinha; os escritos com o **degradê medido na logo** (da esquerda para a direita #CFB277 → #A8844A → #82642E; nos
+  textos pequenos começando no #BE9D62, porque o dourado claro do começo some no fundo claro); "AGENDE SUA /
+  AVALIAÇÃO" com 132 px de uma linha à outra (era 152): mais junto que isso, o til do "Ã" encosta no "S" de cima e
+  parece um "Ş".
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
