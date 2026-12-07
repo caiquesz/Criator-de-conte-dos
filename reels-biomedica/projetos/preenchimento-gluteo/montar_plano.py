@@ -84,6 +84,9 @@ ENTRADAS_REF = {
 }
 # o gancho "PREENCHIMENTO / GLÚTEO" entra devagar de cima, como o "ESPERANDO / PELO VERÃO"
 ENTRADA = {4: "agachamento", 117: "projecao", 131: "projecao"}
+# "UM TERÇO" cai no close da seringa (55,70–56,60 s), claro embaixo: ali o bloco sobe para cima da blusa escura dela e
+# sai no corte para o take seguinte
+NO_CLOSE = {131: (700, 1698 / FPS)}
 html_l, js_l, entradas_maiusc = [], [], []
 for k, e in enumerate(L):
     ini = ws[primeira(e)]["s"]
@@ -94,7 +97,15 @@ for k, e in enumerate(L):
     gid = f"g{k + 1}"
     if e[0] == "M":
         linhas = "".join(f'<div class="ml">{junta(a, b, True)}</div>' for a, b in e[1])
-        html_l.append(f'<div class="m" id="{gid}" style="top:{Y_MAIUSC}px">{linhas}</div>')
+        # com acento em maiúscula da 2ª linha em diante (GLÚTEO, HISTÓRIA, AVALIAÇÃO), as linhas coladas da referência
+        # (0,84) encostam o acento na linha de cima: ali a entrelinha abre para 0,92
+        acento = any(c in "ÁÉÍÓÚÂÊÔÃÕ" for a_, b_ in e[1][1:] for c in junta(a_, b_, True))
+        extra = "; line-height:0.92" if acento else ""
+        y_m = Y_MAIUSC
+        if primeira(e) in NO_CLOSE:
+            y_m, corte = NO_CLOSE[primeira(e)]
+            fim = min(fim, corte)
+        html_l.append(f'<div class="m" id="{gid}" style="top:{y_m}px{extra}">{linhas}</div>')
         seguida = k > 0 and L[k - 1][0] == "M"
         if seguida:
             js_l.append(f'tl.set("#{gid}", {{opacity:1, yPercent:-50}}, {n(ini)});')
