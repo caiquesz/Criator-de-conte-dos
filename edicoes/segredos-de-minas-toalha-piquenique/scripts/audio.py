@@ -108,10 +108,10 @@ def sparkle(dur=1.1):
 
 
 # (time in OUTPUT seconds, generator, peak dBFS)  -- kept deliberately sparse
-SFX = [  # client: click only
+SFX = [  # client: click only (times on the current cut)
     (6.63, click, -19.5),                  # "toalha piquenique"
-    (20.60, click, -19.5),                 # "garanta já"
-    (24.45, click, -19.5),                 # "cores e tamanhos"
+    (20.90, click, -19.5),                 # "garanta já"
+    (24.75, click, -19.5),                 # "cores e tamanhos"
 ]
 if not NOSFX:
     for t, gen, pk in SFX:

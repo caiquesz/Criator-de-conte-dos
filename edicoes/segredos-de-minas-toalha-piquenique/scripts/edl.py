@@ -9,10 +9,10 @@ SEGMENTS = [
  # src_in, src_out, take, z0, z1, label, vlead
  (0.000, 2.833, 0, 1.00, 1.04, "uma mesa bonita", 0),
  (3.100, 5.967, 0, 1.10, 1.13, "e essa aqui", 0),
- (6.400, 8.433, 1, 1.00, 1.03, "essa e a nossa", 0),
+ (6.400, 8.700, 1, 1.00, 1.03, "essa e a nossa", 0),   # ends after the soft final "-que" of "piquenique"
  (8.767, 13.567, 1, 1.07, 1.10, "e uma toalha", 0),
  (13.933, 16.733, 2, 1.00, 1.03, "ela e perfeita", 0),
- (17.067, 19.100, 2, 1.05, 1.07, "cafes da tarde", 0),
+ (17.067, 19.150, 2, 1.05, 1.07, "cafes da tarde", 0),   # keeps the full "s" of "piqueniques"
  (19.400, 22.633, 2, 1.00, 1.03, "e tambem", 0),
  (23.033, 24.433, 2, 1.05, 1.07, "garanta ja", 0),
  (24.767, 26.333, 2, 1.00, 1.02, "entre em contato", 0),
@@ -20,7 +20,7 @@ SEGMENTS = [
 ]
 XFADE = 6
 NO_XFADE = {(1, 2)}   # the raw cut to b-roll sits inside the removed pause: no handle, keep it a hard cut
-FADE_OUT = {"e uma toalha": 0.02, "e tambem": 0.02, "cafes da tarde": 0.02, "garanta ja": 0.02}
+FADE_OUT = {"e uma toalha": 0.02, "e tambem": 0.02, "cafes da tarde": 0.03, "garanta ja": 0.02, "essa e a nossa": 0.03}
 
 def build():
     out=[]; t=0.0

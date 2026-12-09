@@ -12,7 +12,7 @@ import json, sys, os
 
 V = sys.argv[1]
 OUTDIR = sys.argv[2]
-DUR = 811 / 30
+DUR = 820 / 30
 CAP_Y = 1330      # fixed caption centre (inside the Reels safe area)
 HL_Y = 1010       # highlight centre (chin reaches y~838 in the talking shots)
 EV = []
@@ -70,6 +70,15 @@ cap("conosco", 22.85, 23.63)
 cap("e consulte as", 23.63, 24.47)
 hl([("cores", 160, "serif", 24.47), ("e tamanhos", 110, "serif", 25.15), ("disponíveis", 96, "serif", 25.75)], DUR + 1, y=980)
 
+# The times above were written against the first cut. The "piquenique" fix moved two cut points
+# (edl_old.py -> edl.py); retime every event so it stays on its word.
+sys.path.insert(0, os.path.join(V, "scripts"))
+from retime import W
+for e in EV:
+    e["t0"] = W(e["t0"]); e["t1"] = W(e["t1"]) if e["t1"] < DUR else e["t1"]
+    for L in e["lines"]:
+        L["t"] = W(L["t"])
+        for P in L.get("parts", []): P["t"] = W(P["t"])
 json.dump(EV, open(os.path.join(V, "work/events.json"), "w"), ensure_ascii=False, indent=1)
 
 HTML = r"""<!doctype html>
