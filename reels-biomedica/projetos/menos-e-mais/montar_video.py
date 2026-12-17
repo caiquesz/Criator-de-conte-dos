@@ -9,21 +9,27 @@ assets/video/motion-final.mp4, com o som dele em assets/sfx/motion-final.mp3.
 Chegou sem tema, sem observação e sem música: ela sentada na poltrona branca, em 11 takes com corte seco (os cortes
 dela, medidos quadro a quadro), exportado do CapCut/Dreamina a 16,7 quadros/s (42% dos quadros repetidos ao passar
 para 30; o movimento fica como ela mandou).
-Padrão dela (Preenchimento glúteo, 3ª versão): o vídeo como veio, sem plano fechando por frase, sem zoom e sem chicote,
-mais o P&B numa frase dramática. E do "Verão" (2ª versão: "todos os takes têm que ficar bem uniformes"):
-  - takes iguais: medido na parede da direita (o mesmo plano em todos os takes), o celular mudou o balanço de branco
-    entre takes (azul − vermelho de −0,2 a +18,6) e a luz (brilho de 166 a 180). Cada take ganha um ganho por canal
-    que leva a parede ao tom mediano dos takes; nada de saturação nem de contraste;
-  - no fim, o motion final (o cartão com a logo, "agende sua avaliação" e os contatos, feito para fechar os vídeos
-    dela), entrando por cima do último take em 0,4 s, depois que ela termina de falar (montar_plano.py);
-  - P&B de "exagero" (26,48 s, "do que o exagero causa no corpo de várias mulheres. E elas não querem isso") até o
-    corte dela para o take seguinte (30,13 s), entrando seco e saindo no corte, já em cor.
+
+2ª versão (17/12: "na hora que ela fala o que a paciente quer, firmeza onde a pele perdeu, contorno, pode dar um zoom
+mais no rosto dela"; "achei que a cor, o balanço que você deu ficou bem feio"):
+  - **a cor é a do vídeo dela**, sem ganho nenhum por take (na 1ª eu igualei o balanço de branco pela parede e ele
+    achou feio). Só a conversão de 4K para 1080 e o P&B;
+  - P&B de "exagero" (26,48 s) até o corte dela para o take seguinte (30,13 s), entrando seco e saindo no corte.
+
+3ª versão (17/12: "não gostei da forma que você deu o zoom, o zoom pode ser tipo zoom in mesmo; ficou bem feio, bem
+brega"; "se você achar que tem alguma coisa para incrementar, pode colocar"): a aproximação lenta da 2ª (1x a 1,85x em
+0,65 s e depois chegando devagar) saiu. Agora o zoom é **um corte seco para o plano fechado**, parado, na palavra, e
+volta ao plano aberto no corte seguinte dela (a referência de blazer marrom: aberto e fechado alternando em corte seco):
+  - "2026 foi o ano..." (7,80 s, 1,45x), a virada do gancho, com o número contando;
+  - "ela quer firmeza onde a pele perdeu, contorno..." (30,77 s, 2,1x), o close no rosto que ele pediu;
+  - "menos é mais" (67,40 s, 2,1x), o fecho, até o cartão.
+  No plano fechado, o rosto a 31% da altura deixa o cabelo dela (escuro) na altura do texto: o texto todo é branco
+  e o fundo do vídeo é claro (blazer bege, camiseta branca, poltrona branca). Recorte parado direto do 4K (sem
+  movimento, nada treme), reduzido com lanczos; 2,1x amplia só 5%.
 """
 import subprocess
 import tempfile
 from pathlib import Path
-
-import numpy as np
 
 AQUI = Path(__file__).parent
 V = AQUI / "assets" / "video"
@@ -37,8 +43,17 @@ TOTAL = round((MOTION_INI + MOTION_DUR) * FPS)      # 2295 quadros, 76,5 s
 TAKES = [0, 131, 351, 477, 643, 904, 1118, 1233, 1489, 1649, 1962, QUADROS]
 PB = (794, 904)                      # "exagero" (26,48 s) até o corte dela em 30,13 s
 FILTRO_PB = "hue=s=0,eq=contrast=1.06"
-# a parede da direita (fração: y0, y1, x0, x1): acima da cabeça dela e à direita da quina, em todos os takes
-PAREDE = (0.03, 0.33, 0.68, 0.92)
+W4, H4, W, H = 2160, 3840, 1080, 1920
+# zoom in em corte seco (3ª versão): (primeiro quadro, quadro depois do último, k, centro do rosto, altura do rosto no
+# quadro). O recorte do 4K tem 18k × 32k px (9:16 exato); o rosto, medido com o YuNet no take (mediana), fica no meio
+# da largura e na altura pedida. O corte cai 1 quadro antes da palavra.
+ZOOMS = [
+    (234, 351, 83, (0.4819, 0.4358), 0.36),   # "2026" (7,84 s), até o corte dela: 1,45x
+    (923, 1118, 57, (0.5356, 0.4390), 0.31),  # "firmeza" (30,80 s) até o corte dela em 37,27 s: 2,1x
+    (2022, QUADROS, 57, (0.4725, 0.4424), 0.31),  # "menos é mais" (67,42 s) até o fim: 2,1x
+]
+COR_TAGS = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"]
+CODIFICAR = ["-c:v", "libx264", "-crf", "12", "-preset", "medium", "-g", "30", "-pix_fmt", "yuv420p", *COR_TAGS]
 
 
 def quadros(arq):
@@ -46,77 +61,56 @@ def quadros(arq):
                                "stream=nb_read_frames", "-of", "csv=p=0", str(arq)], capture_output=True, text=True).stdout)
 
 
-def amostras(arq, passo=5, w=270, h=480):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(arq), "-vf",
-                        f"select='not(mod(n\\,{passo}))',scale={w}:{h}", "-vsync", "0", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                        "-"], capture_output=True, check=True).stdout
-    f = np.frombuffer(r, np.uint8).reshape(-1, h, w, 3)
-    return f, np.arange(len(f)) * passo
+def recorte(k, rosto, alvo_y):
+    """O recorte do 4K para o zoom k: largura 18k, altura 32k, rosto no meio da largura e em alvo_y da altura."""
+    cw, ch = 18 * k, 32 * k
+    x = min(max(rosto[0] * W4 - cw / 2, 0), W4 - cw)
+    y = min(max(rosto[1] * H4 - alvo_y * ch, 0), H4 - ch)
+    return f"crop={cw}:{ch}:{round(x / 2) * 2}:{round(y / 2) * 2},"
 
 
-def parede_por_take(arq):
-    f, idx = amostras(arq)
-    h, w = f.shape[1:3]
-    y0, y1, x0, x1 = PAREDE
-    medias = []
-    for a, b in zip(TAKES, TAKES[1:]):
-        m = (idx >= a + 3) & (idx < b - 3)
-        reg = f[m][:, int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)].reshape(-1, 3).astype(float)
-        medias.append(np.median(reg, 0))
-    return np.array(medias)
+def trecho(a, b, saida, corte=""):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(V / "original.mov"), "-vf",
+                    f"fps={FPS},trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS,{corte}scale={W}:{H}:flags=lanczos,"
+                    "setsar=1,format=yuv420p", "-an", *CODIFICAR, str(saida)], check=True)
 
 
 def main():
-    medias = parede_por_take(V / "video.mp4")
-    alvo = np.median(medias, 0)
-    ganhos = alvo[None] / medias
-    tmp = Path(tempfile.mkdtemp(prefix="menos-takes-", dir=str(V)))
-    ramos, saidas = [], []
-    for k, (a, b) in enumerate(zip(TAKES, TAKES[1:])):
-        g = ganhos[k]
-        ramos.append(f"[s{k}]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS,"
-                     "scale=1080:1920:flags=lanczos,setsar=1,"
-                     "zscale=matrixin=709:transferin=709:primariesin=709:rangein=limited,format=gbrpf32le,"
-                     f"colorchannelmixer=rr={g[0]:.4f}:gg={g[1]:.4f}:bb={g[2]:.4f},"
-                     f"zscale=matrix=709:transfer=709:primaries=709:range=limited,format=yuv420p[o{k}]")
-        saidas.append(tmp / f"take{k:02d}.mp4")
-        print(f"  take {k:2d} ({a / FPS:5.2f}–{b / FPS:5.2f} s): parede {np.round(medias[k], 1)}  "
-              f"ganhos R {g[0]:.3f} G {g[1]:.3f} B {g[2]:.3f}")
-    print(f"  alvo (mediana dos takes): {np.round(alvo, 1)}")
-    n = len(ramos)
-    grafo = f"[0:v]fps={FPS},split={n}" + "".join(f"[s{k}]" for k in range(n)) + ";" + ";".join(ramos)
-    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(V / "original.mov"), "-filter_complex", grafo]
-    for k, s in enumerate(saidas):
-        cmd += ["-map", f"[o{k}]", "-c:v", "libx264", "-crf", "12", "-preset", "medium", "-g", "30", "-pix_fmt", "yuv420p",
-                "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv", str(s)]
-    subprocess.run(cmd, check=True)
+    tmp = Path(tempfile.mkdtemp(prefix="menos-trechos-", dir=str(V)))
+    partes, q = [], 0
+    for a, b, k, rosto, alvo in ZOOMS + [(QUADROS, QUADROS, 0, None, 0)]:
+        if a > q:
+            partes.append(tmp / f"{len(partes):02d}.mp4")
+            trecho(q, a, partes[-1])
+        if b > a:
+            partes.append(tmp / f"{len(partes):02d}.mp4")
+            trecho(a, b, partes[-1], recorte(k, rosto, alvo))
+            print(f"  zoom in: quadros {a}–{b - 1}, {W4 / (18 * k):.2f}x ({recorte(k, rosto, alvo)[:-1]})")
+        q = b
     lista = tmp / "lista.txt"
-    lista.write_text("".join(f"file '{s.name}'\n" for s in saidas))
+    lista.write_text("".join(f"file '{s.name}'\n" for s in partes))
     juntos = tmp / "juntos.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(juntos)],
                    check=True)
     if quadros(juntos) != QUADROS:
-        raise SystemExit(f"os takes juntos deram {quadros(juntos)} quadros, esperava {QUADROS}")
+        raise SystemExit(f"os trechos juntos deram {quadros(juntos)} quadros, esperava {QUADROS}")
     a, b = PB
     vf = (f"split[c][p];[p]{FILTRO_PB}[pb];[c][pb]overlay=enable='between(n,{a},{b - 1})',"
           f"tpad=stop_mode=clone:stop={TOTAL - QUADROS},format=yuv420p")
     saida = V / "base.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(juntos), "-i", str(V / "original.mov"),
                     "-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "14",
-                    "-preset", "slow", "-g", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
-                    "-colorspace", "bt709", "-color_range", "tv", "-af", "apad", "-c:a", "aac", "-b:a", "256k",
-                    "-t", f"{TOTAL / FPS:.4f}", "-movflags", "+faststart", str(saida)], check=True)
-    for s in saidas + [lista, juntos]:
+                    "-preset", "slow", "-g", "30", "-pix_fmt", "yuv420p", *COR_TAGS, "-af", "apad", "-c:a", "aac",
+                    "-b:a", "256k", "-t", f"{TOTAL / FPS:.4f}", "-movflags", "+faststart", str(saida)], check=True)
+    for s in partes + [lista, juntos]:
         s.unlink()
     tmp.rmdir()
     nq = quadros(saida)
     if nq != TOTAL:
         raise SystemExit(f"o vídeo saiu com {nq} quadros, esperava {TOTAL}")
-    depois = parede_por_take(saida)
-    for k, m in enumerate(depois):
-        print(f"  depois, take {k:2d}: parede {np.round(m, 1)}")
     voz_e_motion()
-    print(f"ok: {saida} ({nq} quadros; P&B nos quadros {a}–{b - 1}; o último dela é o {QUADROS - 1})")
+    print(f"ok: {saida} ({nq} quadros; P&B nos quadros {a}–{b - 1}; {len(ZOOMS)} zooms; "
+          f"o último dela é o {QUADROS - 1})")
 
 
 def voz_e_motion():

@@ -330,6 +330,26 @@ página aguenta uma entrega por vez.
     chamado e da assinatura do Preenchimento): o vídeo dele numa camada (`compositions/motion-fim.html`) e o som dele
     como efeito (`assets/sfx/motion-final.mp3`, vol 2,0 × `volume_efeitos` 0,5); a voz vai de `assets/video/voz.wav`
     (o original mais silêncio) e a música (Airport Lounge, a do Verão) continua por baixo do cartão até o fim.
+  **2ª versão ("ficou bem a desejar a edição, me entregue algo bem melhor"; "a cor, o balanço que você deu ficou bem
+  feio"; "no 'o que a paciente quer', firmeza, contorno, dá um zoom no rosto dela"):**
+  - **nada de igualar a cor dos takes**, nem ganho por canal medido na parede: a cor fica a do vídeo dela, como veio
+    (confira contra o `video.mp4` do `novo_projeto.sh`: diferença < 1 em 255). A regra "takes uniformes" do Verão
+    era pedido daquele vídeo; aqui ele achou feio;
+  - **o texto conta a virada com uma gramática só** (`BLOCOS` no `montar_plano.py`): o que saiu em maiúscula fina,
+    **riscado** por um traço que corre com som de lápis e esmaece para 0,62 (a 0,5 sumia no claro); a fala em volta em
+    fina pequena em cima e embaixo ("saiu o" / VOLUME riscado / "e entrou a" / PROPORÇÃO); todas as linhas do bloco já
+    no lugar desde o começo, só aparecendo (nada sobe nem desce).
+  **3ª versão ("quero o texto todo em branco"; "o zoom pode ser tipo zoom in mesmo, desse jeito ficou bem feio, bem
+  brega"; "se achar que tem algo para incrementar, pode colocar"):**
+  - **zoom = corte seco para o plano fechado, parado**, 1 quadro antes da palavra, voltando ao aberto no corte
+    seguinte dela (`ZOOMS` no `montar_video.py`: recorte 18k × 32k do 4K, rosto medido com o YuNet por take). A
+    aproximação animada da 2ª (1x→1,85x em 0,65 s e depois chegando devagar) ele achou brega. Três: "2026" (1,45x),
+    "firmeza..." (2,1x) e "menos é mais" (2,1x), cada um com whoosh-rapido com o pico no corte;
+  - **texto todo branco** (o bege saiu): a hierarquia fica no peso (Roboto 100 no que saiu, 300 no que entrou). Com
+    fundo claro e sem sombra, o close a 2,1x com o rosto a 31% da altura põe o cabelo dela atrás do texto (1159 px);
+  - incrementos que entraram: **o que entrou sublinhado** (o contrário do risco, mesmo som de lápis, só na última
+    linha do bloco), **o "2026" do fim contando** como o do começo e **MENOS É MAIS palavra por palavra** na hora em
+    que ela fala, no lugar de cada uma.
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
