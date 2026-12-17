@@ -133,60 +133,64 @@
               "w": "w4",
               "t": "que",
               "s": "m",
-              "size": 64
+              "size": 54
             },
             {
               "w": "w5",
               "t": "com",
               "s": "m",
-              "size": 64
+              "size": 54
             }
-          ]
+          ],
+          "gap": 0,
+          "indent": 0
         },
         {
-          "gap": -30,
+          "gap": -24,
           "tokens": [
             {
               "w": "w7",
               "t": "R$",
               "s": "key",
-              "size": 190
+              "size": 162
             },
             {
               "w": "w9",
               "t": "45",
               "s": "key",
-              "size": 470,
+              "size": 401,
               "join": true
             },
             {
               "w": "w10",
               "t": ",00",
               "s": "key",
-              "size": 190,
+              "size": 162,
               "join": true
             }
-          ]
+          ],
+          "indent": 0
         },
         {
-          "gap": -14,
+          "gap": -11,
           "align": "center",
           "tokens": [
             {
               "w": "w6",
               "t": "apenas",
               "s": "m",
-              "size": 88
+              "size": 74
             }
-          ]
+          ],
+          "indent": 0
         }
       ],
       "zone": [
         220,
         1440
       ],
-      "x": 164,
-      "y": 494,
+      "x": 220,
+      "y": 624,
       "anchor": "left"
     },
     {
@@ -931,60 +935,64 @@
               "w": "w80",
               "t": "e",
               "s": "m",
-              "size": 64
+              "size": 54
             },
             {
               "w": "w81",
               "t": "custa",
               "s": "m",
-              "size": 64
+              "size": 54
             }
-          ]
+          ],
+          "gap": 0,
+          "indent": 0
         },
         {
-          "gap": -30,
+          "gap": -24,
           "tokens": [
             {
               "w": "w83",
               "t": "R$",
               "s": "key",
-              "size": 190
+              "size": 162
             },
             {
               "w": "w85",
               "t": "45",
               "s": "key",
-              "size": 470,
+              "size": 401,
               "join": true
             },
             {
               "w": "w86",
               "t": ",00",
               "s": "key",
-              "size": 190,
+              "size": 162,
               "join": true
             }
-          ]
+          ],
+          "indent": 0
         },
         {
-          "gap": -14,
+          "gap": -11,
           "align": "center",
           "tokens": [
             {
               "w": "w82",
               "t": "apenas",
               "s": "m",
-              "size": 88
+              "size": 74
             }
-          ]
+          ],
+          "indent": 0
         }
       ],
       "zone": [
         220,
         1440
       ],
-      "x": 164,
-      "y": 494,
+      "x": 220,
+      "y": 624,
       "anchor": "left"
     },
     {
@@ -1042,52 +1050,56 @@
               "w": "w90",
               "t": "e",
               "s": "m",
-              "size": 64
+              "size": 57
             }
-          ]
+          ],
+          "gap": 0,
+          "indent": 0
         },
         {
-          "gap": -22,
+          "gap": -19,
           "tokens": [
             {
               "w": "w91",
               "t": "garanta",
               "s": "key",
-              "size": 267
+              "size": 240
             }
-          ]
+          ],
+          "indent": 0
         },
         {
-          "gap": 8,
+          "gap": 6,
           "align": "right",
           "tokens": [
             {
               "w": "w92",
               "t": "logo",
               "s": "m",
-              "size": 64
+              "size": 57
             },
             {
               "w": "w93",
               "t": "o",
               "s": "m",
-              "size": 64
+              "size": 57
             },
             {
               "w": "w94",
               "t": "seu",
               "s": "m",
-              "size": 64
+              "size": 57
             }
-          ]
+          ],
+          "indent": 0
         }
       ],
       "zone": [
         220,
         1440
       ],
-      "x": 184,
-      "y": 653,
+      "x": 220,
+      "y": 685,
       "anchor": "left"
     }
   ],

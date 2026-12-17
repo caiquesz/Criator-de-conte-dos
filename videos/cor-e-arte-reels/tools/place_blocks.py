@@ -165,16 +165,18 @@ for b in blocks:
         # "center": true no plano (pedido do cliente no beira cama): bloco no meio da largura e no meio da área
         # visível do Reels (entre o topo e a legenda do post). Se encostar nos botões, sobe; se ainda assim não
         # couber, diminui o bloco inteiro na mesma proporção.
+        # todos no mesmo centro: quem não cabe diminui (até ~80%) em vez de subir; só depois sobe
         cy = (SAFE["top"] + SAFE["bottom"]) / 2
-        for _ in range(12):
+        for k in range(12):
             x, y = int((W - bw) / 2), int(cy - bh / 2)
             if fits(x, y, bw, bh) and not on_face(x, y, bw, bh, t0, t1):
                 break
-            up = int(SAFE["btn_y"] - BUF - bh)  # base do bloco acima dos botões
-            if up >= SAFE["top"] + BUF and fits(x, up, bw, bh) and not on_face(x, up, bw, bh, t0, t1):
-                y = up
-                break
-            shrink(b, 0.94)
+            if k >= 4:
+                up = int(SAFE["btn_y"] - BUF - bh)  # base do bloco acima dos botões
+                if up >= SAFE["top"] + BUF and fits(x, up, bw, bh) and not on_face(x, up, bw, bh, t0, t1):
+                    y = up
+                    break
+            shrink(b, 0.95)
             bw, bh, _ = measure(b)
         placed.append((t0, t1, x, y, x + bw, y + bh))
         print(f"{b['id']:5s} {t0:5.2f}-{t1:5.2f}  {bw:4.0f}×{bh:3.0f}px  -> centralizado x {x:4d} y {y:4d}")

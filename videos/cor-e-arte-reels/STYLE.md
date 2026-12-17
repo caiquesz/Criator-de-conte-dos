@@ -53,7 +53,8 @@ O cliente achou a v4 "esparramada" e desproporcional em três pontos. Regras da�
 
 - **Centralizado** (`"center": true` no plano): todo bloco no meio da largura e no meio da área visível do Reels
   (y ≈ 830). Escolha do cliente no **beira cama** (tecido xadrez colorido, fundo médio: o branco aparece).
-  Bloco que encostaria nos botões sobe um pouco; se ainda não couber, diminui.
+  **Todos no mesmo ponto do meio**: bloco que encostaria nos botões diminui (até ~80%) em vez de subir; só sobe se
+  nem assim couber.
 - **No fundo mais escuro** (padrão do `place_blocks.py`): para produto muito claro (almofadas de tecido cru), onde
   o meio da tela é quase branco e apaga as palavras finas. Medir antes: brilho médio do fundo no centro acima de
   ~170 (0–255) pede o fundo mais escuro, ou sombra mais forte.
