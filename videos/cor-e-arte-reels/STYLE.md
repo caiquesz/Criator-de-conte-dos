@@ -22,16 +22,16 @@ O vídeo chega já cortado: nada aqui altera tempo, só adiciona camadas por cim
   a serifada grande no meio, o resto alinhado à direita embaixo, linhas encostando. É o modelo de todo bloco.
 - **Recusou** a primeira versão por ficar **vazia**: um bloco curto sozinho na tela ("apenas R$ 35") e um trecho
   longo só com a legenda pequena. Também faltou **efeito sonoro** e **movimento**.
-- Daí em diante:
-  - **a tela nunca fica com um bloco pequeno sozinho**. Cada tela soma 2 a 3 blocos em zigue-zague (em cima,
-    meio, embaixo), como a referência faz em "o que falta / na sua casa pode ser / identidade apenas";
-  - **contraste de tamanhos dentro da sans**: uma palavra grande (Poppins Light 140 px: "olha", "todas essas",
-    "nova cara") ao lado de palavras pequenas (55–72 px) na mesma linha ou na de baixo;
+- A **segunda versão** (2 a 3 blocos somados por tela, sans de 140 px, clique + whoosh e saltos de zoom de até
+  1,25×) ficou com **coisa demais**, e o cliente **não quer o quadro cortado: sem zoom nenhum**.
+- O ponto certo, daí em diante:
+  - **um bloco por vez**, sempre no desenho do "cantinhos" (Poppins Light 72 px em cima, palavra-chave grande no
+    meio, o resto embaixo à direita), trocando pelo próximo bloco a cada frase;
+  - **nenhum bloco pequeno sozinho**: a frase curta ganha a palavra-chave bem grande (ex.: "apenas" + R$ pequeno
+    + **35** com 560 px);
   - em vídeo só de produto, **tudo em blocos**, sem trecho só de legenda;
-  - **clique em toda palavra-chave serifada** e **whoosh em todo salto de zoom** (o cliente gosta de clique e
-    whoosh; a referência é mais seca, mas o pedido vale mais);
-  - saltos de zoom de 1,0 ↔ 1,18–1,25 a cada tela nova. Para o zoom não borrar, a fonte do vídeo é preparada em
-    1440×2560.
+  - **sem zoom** (nem salto, nem aproximação lenta): o quadro do cliente fica inteiro;
+  - **clique em toda palavra-chave serifada**; sem whoosh (ia junto com o zoom).
 
 ## As duas camadas de texto
 
@@ -94,16 +94,16 @@ Os tamanhos foram calculados pela largura medida na referência e convertidos pa
 - **Entrada**: cada palavra aparece **quando é dita**, com um **fade linear de 5 a 6 quadros (0,17–0,2 s)**,
   sem movimento, sem desfoque e sem escala. O fade começa ~0,05 s antes da palavra.
 - Dentro do bloco, as palavras entram na **ordem da fala**, cada uma já no seu lugar final.
-- **Saída**: o texto da tela **some todo junto, seco, no corte ou no salto de zoom seguinte**. Não tem animação
-  de saída.
+- **Saída**: o bloco **some seco** quando entra o próximo (na referência, no corte ou no salto de zoom). Não tem
+  animação de saída.
 - **Legenda corrida**: cada palavra aparece **seca** (sem fade) no instante em que é dita. A posição final da
   linha é calculada antes (centralizada), então as palavras não empurram a linha. No máximo 2 linhas, ~26
   letras por linha. Zera no fim da frase e continua atravessando cortes se a frase continua.
 
 ## Câmera e cortes
 
-- **Salto de zoom a cada bloco novo** nos trechos falados: o quadro aproxima ou afasta, seco, sempre junto com a
-  troca de bloco. Medido na referência pelo tamanho do rosto:
+- **Não usamos zoom** (pedido do cliente: o quadro não pode ser cortado). Na referência, para consulta, há salto
+  de zoom a cada bloco novo, medido pelo tamanho do rosto:
 
   | Tempo | Zoom |
   | --- | --- |
@@ -118,15 +118,14 @@ Os tamanhos foram calculados pela largura medida na referência e convertidos pa
   | 27,37 s | 0,77× |
   | 29,87 s | 0,89× |
 
-  O padrão é alternar entre aproximar e afastar.
 - Os cortes entre takes da referência são todos **secos**. No nosso caso, as transições que o cliente já põe
   ficam como estão.
 - **Final**: fade para preto em 0,4 s (imagem e som juntos).
 
 ## Som
 
-- **Clique seco** na entrada da palavra-chave serifada, só no gancho (primeiros ~7 s): 4 cliques, em Muitas,
-  decoração, identidade e aromatização. Depois disso a referência não tem mais efeito.
+- **Clique seco** na entrada de **toda** palavra-chave serifada (na referência, só nas 4 do gancho; o cliente pediu
+  mais efeito sonoro).
 - Sem whoosh.
 - Música de fundo suave, com batida a cada 0,75 s, 15 dB abaixo da voz (voz −14 LUFS, música −29 LUFS). Não
   colocamos música: o cliente escolhe no Instagram.

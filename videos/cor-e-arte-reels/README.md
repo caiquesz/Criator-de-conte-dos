@@ -10,7 +10,7 @@ Cada vídeo tem o seu plano em `edits/<nome>.json`; os vídeos e renders ficam f
 | Live de Black Friday | `edits/black-friday.json` (voz tratada com `eq`) |
 | Tapetes de porta | `edits/tapetes-porta.json` (voz tratada com `eq`) |
 | Última live do ano (7 de dezembro) | `edits/loja.json` (estilo da INID; voz tratada com `eq`; o vídeo já vem com transições de celular, que ficam livres) |
-| Capas de almofadas bordadas (R$ 35) | `edits/almofadas.json` (estilo atual, Dani Fernandes; só takes de produto; vídeo em 1440×2560 para os saltos de zoom) |
+| Capas de almofadas bordadas (R$ 35) | `edits/almofadas.json` (estilo atual, Dani Fernandes; só takes de produto; um bloco por vez, sem zoom) |
 
 ## Fluxo
 

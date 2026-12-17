@@ -1,9 +1,9 @@
 {
   "video": {
-    "src": "assets/video/almofadas-hd.mp4",
+    "src": "assets/video/almofadas.mp4",
     "focus": "50% 50%"
   },
-  "transcript": "assets/transcripts/almofadas-hd.json",
+  "transcript": "assets/transcripts/almofadas.json",
   "fix": {
     "w55": "R$",
     "w56": "35."
@@ -68,13 +68,13 @@
   ],
   "blocks": [
     {
-      "id": "s1",
+      "id": "b01",
       "from": "w0",
       "to": "w4",
       "end": 1.19,
       "zone": [
         170,
-        900
+        800
       ],
       "lines": [
         {
@@ -82,7 +82,7 @@
             {
               "w": "w0",
               "t": "olha",
-              "s": "xl"
+              "s": "m"
             },
             {
               "w": "w1",
@@ -102,8 +102,7 @@
           ]
         },
         {
-          "gap": -28,
-          "indent": 30,
+          "gap": -25,
           "tokens": [
             {
               "w": "w4",
@@ -119,7 +118,7 @@
       "anchor": "left"
     },
     {
-      "id": "s2",
+      "id": "b02",
       "from": "w5",
       "to": "w11",
       "end": 3.33,
@@ -183,13 +182,13 @@
       "fixed": true
     },
     {
-      "id": "s3",
+      "id": "b03",
       "from": "w12",
       "to": "w14",
       "end": 4.33,
       "zone": [
         170,
-        900
+        800
       ],
       "lines": [
         {
@@ -197,7 +196,7 @@
             {
               "w": "w12",
               "t": "muito",
-              "s": "xl"
+              "s": "m"
             },
             {
               "w": "w13",
@@ -207,8 +206,7 @@
           ]
         },
         {
-          "gap": -30,
-          "indent": 40,
+          "gap": -25,
           "tokens": [
             {
               "w": "w14",
@@ -224,13 +222,13 @@
       "anchor": "left"
     },
     {
-      "id": "s4",
+      "id": "b04",
       "from": "w15",
       "to": "w19",
       "end": 6.39,
       "zone": [
-        620,
-        1300
+        170,
+        1480
       ],
       "lines": [
         {
@@ -249,22 +247,16 @@
               "w": "w17",
               "t": "de",
               "s": "m"
-            }
-          ]
-        },
-        {
-          "gap": -14,
-          "tokens": [
+            },
             {
               "w": "w18",
               "t": "almofadas",
-              "s": "xl"
+              "s": "m"
             }
           ]
         },
         {
-          "gap": -6,
-          "indent": 70,
+          "gap": -25,
           "tokens": [
             {
               "w": "w19",
@@ -275,34 +267,27 @@
           ]
         }
       ],
-      "x": 174,
-      "y": 900,
+      "x": 188,
+      "y": 1230,
       "anchor": "left"
     },
     {
-      "id": "s5a",
+      "id": "b05",
       "from": "w20",
-      "to": "w23",
+      "to": "w30",
       "end": 9.67,
       "zone": [
         170,
-        820
+        1480
       ],
-      "side": "left",
       "lines": [
         {
           "tokens": [
             {
               "w": "w20",
               "t": "daquelas",
-              "s": "xl"
-            }
-          ]
-        },
-        {
-          "gap": -8,
-          "indent": 20,
-          "tokens": [
+              "s": "m"
+            },
             {
               "w": "w21",
               "t": "peças",
@@ -319,39 +304,20 @@
               "s": "m"
             }
           ]
-        }
-      ],
-      "x": 60,
-      "y": 190,
-      "anchor": "left"
-    },
-    {
-      "id": "s5b",
-      "from": "w24",
-      "to": "w30",
-      "end": 9.67,
-      "zone": [
-        560,
-        1480
-      ],
-      "lines": [
-        {
-          "tokens": [
-            {
-              "w": "w24",
-              "t": "muito",
-              "s": "m"
-            },
-            {
-              "w": "w25",
-              "t": "mais",
-              "s": "m"
-            }
-          ]
         },
         {
           "gap": -25,
           "tokens": [
+            {
+              "w": "w24",
+              "t": "muito",
+              "s": "s"
+            },
+            {
+              "w": "w25",
+              "t": "mais",
+              "s": "s"
+            },
             {
               "w": "w26",
               "t": "caras",
@@ -367,38 +333,38 @@
             {
               "w": "w27",
               "t": "do",
-              "s": "s"
+              "s": "m"
             },
             {
               "w": "w28",
               "t": "que",
-              "s": "s"
+              "s": "m"
             },
             {
               "w": "w29",
               "t": "realmente",
-              "s": "l"
+              "s": "m"
             },
             {
               "w": "w30",
               "t": "são",
-              "s": "l"
+              "s": "m"
             }
           ]
         }
       ],
-      "x": 60,
-      "y": 1140,
+      "x": 38,
+      "y": 970,
       "anchor": "left"
     },
     {
-      "id": "s6a",
+      "id": "b06",
       "from": "w31",
-      "to": "w38",
+      "to": "w40",
       "end": 12.03,
       "zone": [
         170,
-        820
+        1480
       ],
       "lines": [
         {
@@ -406,23 +372,18 @@
             {
               "w": "w31",
               "t": "e",
-              "s": "xl"
+              "s": "m"
             },
             {
               "w": "w32",
               "t": "o",
-              "s": "xl"
+              "s": "m"
             },
             {
               "w": "w33",
               "t": "melhor",
-              "s": "xl"
-            }
-          ]
-        },
-        {
-          "gap": -8,
-          "tokens": [
+              "s": "m"
+            },
             {
               "w": "w34",
               "t": "é",
@@ -432,7 +393,12 @@
               "w": "w35",
               "t": "que",
               "s": "m"
-            },
+            }
+          ]
+        },
+        {
+          "gap": -4,
+          "tokens": [
             {
               "w": "w36",
               "t": "você",
@@ -447,37 +413,17 @@
               "w": "w38",
               "t": "usar",
               "s": "m"
-            }
-          ]
-        }
-      ],
-      "x": 60,
-      "y": 310,
-      "anchor": "left"
-    },
-    {
-      "id": "s6b",
-      "from": "w39",
-      "to": "w40",
-      "end": 12.03,
-      "zone": [
-        700,
-        1480
-      ],
-      "side": "right",
-      "lines": [
-        {
-          "tokens": [
+            },
             {
               "w": "w39",
               "t": "no",
-              "s": "l"
+              "s": "m"
             }
           ]
         },
         {
-          "gap": -30,
-          "indent": 30,
+          "gap": -25,
+          "indent": 60,
           "tokens": [
             {
               "w": "w40",
@@ -488,20 +434,19 @@
           ]
         }
       ],
-      "x": 589,
-      "y": 1160,
+      "x": 60,
+      "y": 1130,
       "anchor": "left"
     },
     {
-      "id": "s7a",
+      "id": "b07",
       "from": "w41",
-      "to": "w42",
+      "to": "w48",
       "end": 14.73,
       "zone": [
         170,
-        700
+        1480
       ],
-      "side": "left",
       "lines": [
         {
           "tokens": [
@@ -509,40 +454,12 @@
               "w": "w41",
               "t": "na",
               "s": "m"
-            }
-          ]
-        },
-        {
-          "gap": -25,
-          "indent": 20,
-          "tokens": [
+            },
             {
               "w": "w42",
               "t": "cama",
-              "s": "key",
-              "size": 230
-            }
-          ]
-        }
-      ],
-      "x": 60,
-      "y": 310,
-      "anchor": "left"
-    },
-    {
-      "id": "s7b",
-      "from": "w43",
-      "to": "w44",
-      "end": 14.73,
-      "zone": [
-        560,
-        1150
-      ],
-      "side": "right",
-      "lines": [
-        {
-          "align": "right",
-          "tokens": [
+              "s": "m"
+            },
             {
               "w": "w43",
               "t": "naquela",
@@ -557,27 +474,13 @@
               "w": "w44",
               "t": "poltrona",
               "s": "key",
-              "size": 205
+              "size": 270
             }
           ]
-        }
-      ],
-      "x": 439,
-      "y": 940,
-      "anchor": "left"
-    },
-    {
-      "id": "s7c",
-      "from": "w45",
-      "to": "w48",
-      "end": 14.73,
-      "zone": [
-        1000,
-        1480
-      ],
-      "side": "left",
-      "lines": [
+        },
         {
+          "gap": -12,
+          "align": "right",
           "tokens": [
             {
               "w": "w45",
@@ -593,34 +496,27 @@
               "w": "w47",
               "t": "nas",
               "s": "m"
-            }
-          ]
-        },
-        {
-          "gap": -25,
-          "indent": 20,
-          "tokens": [
+            },
             {
               "w": "w48",
               "t": "cadeiras",
-              "s": "key",
-              "size": 205
+              "s": "m"
             }
           ]
         }
       ],
       "x": 60,
-      "y": 1260,
+      "y": 1150,
       "anchor": "left"
     },
     {
-      "id": "s8a",
+      "id": "b08",
       "from": "w49",
       "to": "w53",
-      "end": 18.2,
+      "end": 16.53,
       "zone": [
         170,
-        820
+        1480
       ],
       "lines": [
         {
@@ -660,16 +556,16 @@
         }
       ],
       "x": 60,
-      "y": 170,
+      "y": 1290,
       "anchor": "left"
     },
     {
-      "id": "s8b",
+      "id": "b09",
       "from": "w54",
       "to": "w56",
       "end": 18.2,
       "zone": [
-        760,
+        170,
         1480
       ],
       "lines": [
@@ -678,41 +574,41 @@
             {
               "w": "w54",
               "t": "apenas",
-              "s": "xl"
+              "s": "l"
             }
           ]
         },
         {
-          "gap": -40,
-          "indent": 60,
+          "gap": -60,
+          "indent": 30,
           "tokens": [
             {
               "w": "w55",
               "t": "R$",
               "s": "key",
-              "size": 170
+              "size": 220
             },
             {
               "w": "w56",
               "t": "35",
               "s": "key",
-              "size": 400
+              "size": 560
             }
           ]
         }
       ],
       "x": 60,
-      "y": 1060,
+      "y": 990,
       "anchor": "left"
     },
     {
-      "id": "s9a",
+      "id": "b10",
       "from": "w57",
-      "to": "w62",
+      "to": "w66",
       "end": 22.2,
       "zone": [
         170,
-        1000
+        1480
       ],
       "lines": [
         {
@@ -720,19 +616,13 @@
             {
               "w": "w57",
               "t": "todas",
-              "s": "xl"
+              "s": "m"
             },
             {
               "w": "w58",
               "t": "essas",
-              "s": "xl"
-            }
-          ]
-        },
-        {
-          "gap": -10,
-          "align": "right",
-          "tokens": [
+              "s": "m"
+            },
             {
               "w": "w59",
               "t": "e",
@@ -760,23 +650,10 @@
               "size": 254
             }
           ]
-        }
-      ],
-      "x": 60,
-      "y": 170,
-      "anchor": "left"
-    },
-    {
-      "id": "s9b",
-      "from": "w63",
-      "to": "w66",
-      "end": 22.2,
-      "zone": [
-        900,
-        1480
-      ],
-      "lines": [
+        },
         {
+          "gap": -12,
+          "align": "right",
           "tokens": [
             {
               "w": "w63",
@@ -787,33 +664,26 @@
               "w": "w64",
               "t": "esperando",
               "s": "m"
-            }
-          ]
-        },
-        {
-          "gap": -12,
-          "align": "right",
-          "indent": 0,
-          "tokens": [
+            },
             {
               "w": "w65",
               "t": "por",
-              "s": "xl"
+              "s": "m"
             },
             {
               "w": "w66",
               "t": "você",
-              "s": "xl"
+              "s": "m"
             }
           ]
         }
       ],
-      "x": 452,
-      "y": 1280,
+      "x": 60,
+      "y": 170,
       "anchor": "left"
     },
     {
-      "id": "s10",
+      "id": "b11",
       "from": "w67",
       "to": "w70",
       "end": 23.71,
@@ -837,35 +707,35 @@
             {
               "w": "w69",
               "t": "nosso",
-              "s": "l"
+              "s": "m"
             }
           ]
         },
         {
-          "gap": -30,
-          "indent": 50,
+          "gap": -25,
+          "indent": 40,
           "tokens": [
             {
               "w": "w70",
               "t": "site",
               "s": "key",
-              "size": 330
+              "size": 320
             }
           ]
         }
       ],
-      "x": 60,
+      "x": 296,
       "y": 170,
       "anchor": "left"
     },
     {
-      "id": "s11a",
+      "id": "b12",
       "from": "w71",
       "to": "w73",
-      "end": 27.1,
+      "end": 24.81,
       "zone": [
         170,
-        820
+        1480
       ],
       "lines": [
         {
@@ -873,7 +743,7 @@
             {
               "w": "w71",
               "t": "escolha",
-              "s": "xl"
+              "s": "m"
             },
             {
               "w": "w72",
@@ -883,8 +753,7 @@
           ]
         },
         {
-          "gap": -28,
-          "indent": 20,
+          "gap": -25,
           "tokens": [
             {
               "w": "w73",
@@ -895,17 +764,17 @@
           ]
         }
       ],
-      "x": 224,
+      "x": 152,
       "y": 170,
       "anchor": "left"
     },
     {
-      "id": "s11b",
+      "id": "b13",
       "from": "w74",
       "to": "w81",
       "end": 27.1,
       "zone": [
-        800,
+        170,
         1480
       ],
       "lines": [
@@ -914,34 +783,28 @@
             {
               "w": "w74",
               "t": "e",
-              "s": "s"
+              "s": "m"
             },
             {
               "w": "w75",
               "t": "dê",
-              "s": "s"
+              "s": "m"
             },
             {
               "w": "w76",
               "t": "uma",
-              "s": "s"
+              "s": "m"
             },
             {
               "w": "w77",
               "t": "nova",
-              "s": "xl"
+              "s": "m"
             },
             {
               "w": "w78",
               "t": "cara",
-              "s": "xl"
-            }
-          ]
-        },
-        {
-          "gap": -10,
-          "align": "right",
-          "tokens": [
+              "s": "m"
+            },
             {
               "w": "w79",
               "t": "à",
@@ -966,72 +829,15 @@
           ]
         }
       ],
-      "x": 141,
-      "y": 1120,
+      "x": 126,
+      "y": 1230,
       "anchor": "left"
     }
   ],
-  "zooms": [
-    {
-      "t": 0,
-      "scale": 1.0
-    },
-    {
-      "t": 1.19,
-      "scale": 1.2,
-      "sfx": "whoosh"
-    },
-    {
-      "t": 3.33,
-      "scale": 1.0,
-      "sfx": "whoosh"
-    },
-    {
-      "t": 4.33,
-      "scale": 1.18,
-      "sfx": "whoosh"
-    },
-    {
-      "t": 6.633,
-      "scale": 1.0
-    },
-    {
-      "t": 9.67,
-      "scale": 1.22,
-      "sfx": "whoosh"
-    },
-    {
-      "t": 12.03,
-      "scale": 1.0,
-      "sfx": "whoosh"
-    },
-    {
-      "t": 14.73,
-      "scale": 1.22,
-      "sfx": "whoosh"
-    },
-    {
-      "t": 18.2,
-      "scale": 1.0,
-      "sfx": "whoosh"
-    },
-    {
-      "t": 22.2,
-      "scale": 1.25,
-      "sfx": "whoosh"
-    },
-    {
-      "t": 23.71,
-      "scale": 1.0,
-      "sfx": "whoosh"
-    }
-  ],
+  "zooms": [],
   "fadeOut": 0.4,
   "transitions": [],
   "blockShadow": "0 2px 18px rgba(0, 0, 0, 0.32), 0 0 5px rgba(0, 0, 0, 0.16)",
   "blockClick": "key",
-  "clickVol": 0.9,
-  "sfxVolume": {
-    "whoosh": 0.5
-  }
+  "clickVol": 0.9
 }
