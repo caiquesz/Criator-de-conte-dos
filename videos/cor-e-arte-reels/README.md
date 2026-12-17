@@ -70,6 +70,11 @@ de 2,4–4,3 kHz e compressão 2,2:1. É cerca de metade da diferença medida co
 
 `node tools/build.mjs` reescreve `index.html` e `compositions/`: edite o plano, não o HTML gerado.
 
+## Fontes
+
+`assets/fonts/`: Poppins (200, 300, 500–800), Cormorant Garamond Italic (variável; a serifada do estilo atual,
+escolha do cliente) e Playfair Display (estilos antigos). Todas do Google Fonts, licença SIL Open Font License.
+
 ## Efeitos sonoros
 
 `assets/sfx/click-*.mp3`: "Mouse click sounds" por Masgame, CC0 (Openverse/Freesound).
