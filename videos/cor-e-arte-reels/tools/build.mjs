@@ -248,7 +248,7 @@ blocks.forEach((b, n) => {
           const st = tk.s || "m";
           const size = tk.size ?? BLOCK_SIZE[st];
           const text = tk.t ?? wordAt(tk.w).text;
-          return `<span class="bk ${st === "key" ? "bk-key" : "bk-sans"}" id="${b.id}-${li}-${ki}" style="font-size:${size}px">${esc(text)}</span>`;
+          return `<span class="bk ${st === "key" ? "bk-key" : "bk-sans"}${tk.join ? " bk-join" : ""}" id="${b.id}-${li}-${ki}" style="font-size:${size}px">${esc(text)}</span>`;
         })
         .join(" ");
       const css = [`text-align:${ln.align || "left"}`];
@@ -807,6 +807,7 @@ const titlesHtml = `<template>
       .bk-line { display: block; line-height: 0; font-size: 0; }
       .bk + .bk-sans { margin-left: 0.2em; }
       .bk + .bk-key { margin-left: 0.08em; }
+      .bk + .bk-join { margin-left: 0; }
       .bk { display: inline-block; color: #fff; opacity: 0; text-shadow: ${edit.blockShadow || "none"}; }
       .bk-key { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; word-spacing: -0.12em; line-height: 0.82; }
       .bk-sans { font-family: "Poppins", sans-serif; font-weight: 300; letter-spacing: -0.06em; word-spacing: -0.04em; line-height: 0.92; }

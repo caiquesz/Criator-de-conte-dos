@@ -81,7 +81,8 @@ def measure(b):
             parts.append(text_w(token_text(tk), kind, size))
             lh = max(lh, size * (0.82 if kind == "key" else 0.92))
         sp = 0.25 * min(tk.get("size", SIZE[tk.get("s", "m")]) for tk in ln["tokens"])
-        widths.append(sum(parts) + sp * (len(parts) - 1) + ln.get("indent", 0))
+        gaps = sum(0 if tk.get("join") else sp for tk in ln["tokens"][1:])
+        widths.append(sum(parts) + gaps + ln.get("indent", 0))
         height += lh + (ln.get("gap", 0) if li else 0)
     return max(widths), height, widths
 
@@ -112,6 +113,25 @@ def best_spot(stack, bw, bh, xs, ys):
     return best
 
 
+# Área segura do Reels (o Instagram põe por cima: topo, nome/legenda/áudio embaixo, botões à direita). Em px de
+# 1080×1920; "btn" é o canto dos botões (curtir, comentar, compartilhar): nada à direita de btn_x abaixo de btn_y.
+SAFE = {"left": 70, "right": 1010, "top": 220, "bottom": 1440, "btn_x": 900, "btn_y": 1000, **plan.get("safe", {})}
+BUF = 24  # folga para a itálica (o "f" e o "ç" passam da caixa da letra)
+
+
+def fits(x, y, bw, bh):
+    return (x - BUF >= SAFE["left"] and x + bw + BUF <= SAFE["right"] and y - BUF >= SAFE["top"]
+            and y + bh + BUF <= SAFE["bottom"] and not (x + bw + BUF > SAFE["btn_x"] and y + bh + BUF > SAFE["btn_y"]))
+
+
+def shrink(b, k):
+    for ln in b["lines"]:
+        ln["gap"] = int(ln.get("gap", 0) * k)
+        ln["indent"] = int(ln.get("indent", 0) * k)
+        for tk in ln["tokens"]:
+            tk["size"] = int(tk.get("size", SIZE[tk.get("s", "m")]) * k)
+
+
 blocks = plan.get("blocks", [])
 placed = []  # (início, fim, x0, y0, x1, y1) dos blocos já posicionados
 PAD = 26
@@ -119,6 +139,14 @@ for b in blocks:
     t0 = min(words[tk["w"]]["start"] for ln in b["lines"] for tk in ln["tokens"] if "w" in tk) - 0.05
     t1 = b.get("end") or words[b["to"]]["end"] + 0.4
     bw, bh, _ = measure(b)
+    maxw = SAFE["right"] - SAFE["left"] - 2 * BUF
+    if bw > maxw:  # bloco mais largo que a área segura: diminui tudo na mesma proporção
+        shrink(b, maxw / bw * 0.98)
+        bw, bh, _ = measure(b)
+        print(f"{b['id']}: diminuído para caber na área segura")
+    if b.get("fixed") and not fits(b["x"], b["y"], bw, bh):
+        print(f"{b['id']}: posição fixa fora da área segura; reposicionando")
+        b.pop("fixed")
     if b.get("fixed"):
         placed.append((t0, t1, b["x"], b["y"], b["x"] + bw, b["y"] + bh))
         print(f"{b['id']:5s} {t0:5.2f}-{t1:5.2f}  {bw:4.0f}×{bh:3.0f}px  fixo em x {b['x']} y {b['y']}")
@@ -127,16 +155,17 @@ for b in blocks:
     # que estão na tela ao mesmo tempo (vários blocos se somam numa tela, como na referência)
     z0, z1 = b.get("zone", [170, 1480])
     side = b.get("side")
-    left, right, center = 60, int(W - 60 - bw), int((W - bw) / 2)
+    left, right, center = SAFE["left"] + BUF, int(SAFE["right"] - BUF - bw), int((W - bw) / 2)
     xs = {"left": [left], "right": [right], "center": [center]}.get(side, [left, center, right])
     xs = [x for x in xs if x >= 20] or [max(20, center)]
     ys = list(range(int(z0), int(max(z0, z1 - bh)) + 1, 20))
     busy = [p for p in placed if p[0] < t1 - 0.02 and p[1] > t0 + 0.02]
-    ok = [(x, y) for x in xs for y in ys
-          if not any(x < p[4] + PAD and x + bw > p[2] - PAD and y < p[5] + PAD and y + bh > p[3] - PAD for p in busy)]
+    ok = [(x, y) for x in xs for y in ys if fits(x, y, bw, bh)
+          and not any(x < p[4] + PAD and x + bw > p[2] - PAD and y < p[5] + PAD and y + bh > p[3] - PAD for p in busy)]
     if not ok:
         print(f"{b['id']}: sem lugar livre na zona {z0}-{z1}; usando a zona toda")
-        ok = [(x, y) for x in xs for y in ys]
+        ok = [(x, y) for x in range(SAFE["left"], SAFE["right"], 10) for y in range(SAFE["top"], SAFE["bottom"], 10)
+              if fits(x, y, bw, bh)] or [(xs[0], ys[0])]
     stack = frames(t0, t1)
     lum, x, y = min((best_spot(stack, bw, bh, [x], [y])[0], x, y) for x, y in ok)
     placed.append((t0, t1, x, y, x + bw, y + bh))

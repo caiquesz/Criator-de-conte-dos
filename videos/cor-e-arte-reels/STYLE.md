@@ -33,6 +33,27 @@ O vídeo chega já cortado: nada aqui altera tempo, só adiciona camadas por cim
   - **sem zoom** (nem salto, nem aproximação lenta): o quadro do cliente fica inteiro;
   - **clique em toda palavra-chave serifada**; sem whoosh (ia junto com o zoom).
 
+## Margens do Instagram (área segura)
+
+Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do Reels**. Todo texto fica dentro de:
+
+| | px em 1080×1920 | O que tem ali |
+| --- | --- | --- |
+| esquerda | ≥ 70 | borda da tela |
+| direita | ≤ 1010 | borda da tela |
+| topo | ≥ 220 | "Reels", câmera, nome |
+| base | ≤ 1440 | nome do perfil, legenda do post, áudio |
+| canto dos botões | nada à direita de 900 abaixo de 1000 | curtir, comentar, compartilhar, salvar |
+
+`tools/place_blocks.py` já posiciona dentro dessa área. Depois de gerar, `node tools/safe_check.mjs edits/<video>.json
+--fix` desenha cada bloco no navegador com as fontes de verdade, mede onde os pixels brancos terminam (a itálica passa
+da caixa da letra: o "f" de "sofá" desce e o de "favoritas" passa para a esquerda) e empurra o bloco que passou.
+
+## Preço
+
+Sempre **"R$35,00"** (assim, junto e com centavos; pedido do cliente). No bloco: "R$" e ",00" em Cormorant
+pequenos (~190 px) e o número grande (~470 px), colados (`join` nos tokens).
+
 ## As duas camadas de texto
 
 A referência tem só duas coisas escritas na tela:
