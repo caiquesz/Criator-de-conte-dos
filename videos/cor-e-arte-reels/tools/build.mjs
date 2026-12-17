@@ -263,8 +263,9 @@ blocks.forEach((b, n) => {
     `      <div id="${b.id}" class="clip block" data-start="${b.start}" data-duration="${r3(b.end - b.start)}" data-track-index="${4 + (n % 2)}"><div class="bk-in" data-layout-allow-overlap style="${pos};top:${b.y}px">${lines}</div></div>`,
   );
   // clique na entrada da palavra-chave (edit.blockClick: "key" põe em todo bloco; senão só onde tiver "click")
-  const firstKey = b.toks.filter((t) => t.s === "key").sort((p, q) => p.appear - q.appear)[0];
-  if (edit.blockClick === "key" && firstKey && !b.toks.some((t) => t.click)) cue("click", firstKey.appear + 0.06, edit.clickVol);
+  // um clique por palavra-chave (as partes coladas de um preço, "join", não contam de novo)
+  if (edit.blockClick === "key" && !b.toks.some((t) => t.click))
+    for (const t of b.toks.filter((t) => t.s === "key" && !t.join)) cue("click", t.appear + 0.06, edit.clickVol);
   for (const tk of b.toks) {
     blockScript.push(
       `      tl.fromTo("#${tk.kid}", { opacity: 0 }, { opacity: 1, duration: ${edit.blockFade ?? 0.18}, ease: "none", immediateRender: false }, ${tk.appear});`,
@@ -809,7 +810,8 @@ const titlesHtml = `<template>
       .bk + .bk-key { margin-left: 0.08em; }
       .bk + .bk-join { margin-left: 0; }
       .bk { display: inline-block; color: #fff; opacity: 0; text-shadow: ${edit.blockShadow || "none"}; }
-      .bk-key { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; word-spacing: -0.12em; line-height: 0.82; }
+      .bk-key { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; word-spacing: -0.12em; line-height: 0.82;
+                font-variant-numeric: lining-nums; }
       .bk-sans { font-family: "Poppins", sans-serif; font-weight: 300; letter-spacing: -0.06em; word-spacing: -0.04em; line-height: 0.92; }
       /* número gigante da ref ("30%"): Poppins ExtraBold, branco que se apaga para baixo */
       .num { font-family: "Poppins", sans-serif; font-weight: 800; letter-spacing: -0.075em; line-height: 0.8; text-shadow: none;

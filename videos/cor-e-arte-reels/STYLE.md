@@ -33,6 +33,22 @@ O vídeo chega já cortado: nada aqui altera tempo, só adiciona camadas por cim
   - **sem zoom** (nem salto, nem aproximação lenta): o quadro do cliente fica inteiro;
   - **clique em toda palavra-chave serifada**; sem whoosh (ia junto com o zoom).
 
+## Proporção do bloco (almofadas v5, 17/12)
+
+O cliente achou a v4 "esparramada" e desproporcional em três pontos. Regras daí em diante:
+
+- **Bloco compacto**: nenhuma linha fina mais larga que a palavra-chave. A frase longa quebra em 2–3 linhas finas
+  curtas empilhadas, e não numa linha comprida (ex.: "daquelas peças / que parecem / muito mais / **caras** /
+  do que realmente são", coluna de ~540 px).
+- **Nada de palavra pequena solta ao lado da serifada** ("muito mais" minúsculo colado em "caras" ficou feio): ela
+  vira uma linha própria logo acima.
+- Duas linhas finas seguidas não se sobrepõem (`gap` ≥ +6); a serifada encosta na fina (−22 a −30).
+- **Lista falada** ("no sofá, na cama, naquela poltrona, ou até nas cadeiras"): **cada item na própria tela**, todos
+  com o mesmo tamanho de palavra-chave, trocando no instante em que é falado. Juntar a lista na mesma tela ficou
+  "horrível"; destacar só um item também não serve.
+- **Preço**: "apenas" vai **embaixo** do valor, centralizado e encostado ("R$35,00" / "apenas"), não em cima e longe.
+- Números na serifada com algarismos alinhados (`lining-nums`), para nada descer abaixo da linha.
+
 ## Margens do Instagram (área segura)
 
 Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do Reels**. Todo texto fica dentro de:
