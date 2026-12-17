@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Serifa"; src: url("assets/fonts/PlayfairDisplay-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-600.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "Mao"; src: url("assets/fonts/NothingYouCouldDo-400.woff2") format("woff2"); font-weight: 400; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F4EFE8; }
+      :root {
+        /* o dourado da logo, medido nela da esquerda para a direita */
+        --ouro-logo: linear-gradient(90deg, #CFB277 0%, #D3B478 22%, #BE9D62 33%, #A8844A 42%, #A17E46 52%, #95753F 70%, #8B6A35 82%, #82642E 100%);
+      }
+      /* nos textos pequenos o degradê começa no tom do meio da logo: o dourado claro do começo some no fundo claro */
+      .dourado { background: linear-gradient(90deg, #BE9D62 0%, #A8844A 30%, #95753F 65%, #82642E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+      /* a foto dela como veio, parada; só desfocada (menos no rosto) e um véu creme por cima, como a logo no fundo branco */
+      .foto { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .veu {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(ellipse 75% 34% at 50% 56%, rgba(248, 244, 238, 0.42), rgba(248, 244, 238, 0) 100%),
+          linear-gradient(to bottom, rgba(248, 244, 238, 0.38) 0%, rgba(248, 244, 238, 0.58) 32%, rgba(248, 244, 238, 0.66) 55%, rgba(248, 244, 238, 0.55) 100%);
+      }
+
+      .logo { position: absolute; left: 340px; top: 561px; width: 400px; height: 297px; }
+      .logo img { position: absolute; left: 0; width: 400px; }
+      .logo .nr { top: 0; }
+      .logo .nome { top: 203.7px; }
+      .logo .sub { top: 276.6px; }
+      .brilho {
+        position: absolute; inset: 0; overflow: hidden;
+        -webkit-mask-image: url("assets/marca/logo.png"); -webkit-mask-size: 400px auto; -webkit-mask-repeat: no-repeat;
+                mask-image: url("assets/marca/logo.png"); mask-size: 400px auto; mask-repeat: no-repeat;
+      }
+      .brilho .faixa {
+        position: absolute; top: -20%; left: -60%; width: 60%; height: 140%;
+        background: linear-gradient(100deg, transparent 0%, rgba(255, 246, 214, 0) 20%, rgba(255, 249, 228, 0.95) 50%, rgba(255, 246, 214, 0) 80%, transparent 100%);
+      }
+
+      .titulo { position: absolute; left: 0; width: 1080px; top: 881px; text-align: center; }
+      .linha { display: block; overflow: hidden; height: 192px; margin-bottom: -60px; }
+      .linha-in { display: block; }
+      .comp {
+        display: inline-block; font-family: "Serifa"; font-weight: 400; font-size: 132px; line-height: 152px;
+        text-transform: uppercase; letter-spacing: -0.01em; transform: scaleX(0.86); transform-origin: 50% 50%;
+        background: var(--ouro-logo); -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+
+      .mao {
+        position: absolute; left: 0; width: 1080px; top: 1205px; text-align: center; font-family: "Mao"; font-size: 60px;
+        transform: rotate(-3deg); transform-origin: 50% 50%; white-space: nowrap;
+      }
+      .mao span { display: inline-block; padding: 0 14px; }
+
+      .contatos { position: absolute; left: 0; width: 1080px; top: 1310px; display: flex; justify-content: center; gap: 46px; }
+      .contato { display: flex; align-items: center; gap: 14px; font-family: "Mont"; font-weight: 600; font-size: 34px; letter-spacing: 0.01em; }
+      .contato svg { width: 42px; height: 42px; flex: none; }
+      .contato svg .t { fill: none; stroke: url(#ouro-icone); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .contato svg .p { fill: url(#ouro-icone); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5.5"
+      data-width="1080" data-height="1920">
+      <img class="foto" src="assets/fotos/foto-fundo.jpg" alt="" />
+      <div class="veu"></div>
+
+      <div class="logo" id="logo">
+        <img class="nr" id="logo-nr" src="assets/marca/logo-nr.png" alt="" />
+        <img class="nome" id="logo-nome" src="assets/marca/logo-nome.png" alt="" />
+        <img class="sub" id="logo-sub" src="assets/marca/logo-sub.png" alt="" />
+        <div class="brilho" data-layout-allow-overflow><div class="faixa" id="faixa" data-layout-allow-overflow></div></div>
+      </div>
+
+      <div class="titulo">
+        <span class="linha" data-layout-allow-occlusion><span class="linha-in" id="l1"><span class="comp" data-layout-allow-occlusion>Agende sua</span></span></span>
+        <span class="linha" data-layout-allow-occlusion><span class="linha-in" id="l2"><span class="comp" data-layout-allow-occlusion>avaliação</span></span></span>
+      </div>
+
+      <div class="mao" id="mao" data-layout-allow-occlusion><span class="dourado" id="mao-txt">vamos conversar?</span></div>
+      <svg width="0" height="0" style="position: absolute">
+        <defs>
+          <linearGradient id="ouro-icone" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#BE9D62" /><stop offset="0.5" stop-color="#A8844A" /><stop offset="1" stop-color="#8B6A35" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="contatos">
+        <div class="contato" id="c1">
+          <svg viewBox="0 0 40 40">
+            <rect class="t" x="5" y="5" width="30" height="30" rx="9" />
+            <circle class="t" cx="20" cy="20" r="7" />
+            <circle class="p" cx="28.6" cy="11.4" r="1.9" />
+          </svg>
+          <span class="dourado">@dra.nadiaresende</span>
+        </div>
+        <div class="contato" id="c2">
+          <svg viewBox="0 0 40 40">
+            <path class="t" d="M20 4.5a15.5 15.5 0 0 0-13.4 23.3L4.5 35.5l7.9-2.1A15.5 15.5 0 1 0 20 4.5z" />
+            <path class="p" d="M14.6 12.2c.4-.8.8-.8 1.2-.8h.9c.3 0 .7.1 1 .7l1.3 3.1c.1.3.1.6-.1.9l-.8 1c-.2.3-.2.6 0 .9.8 1.4 2.3 2.9 3.8 3.7.3.2.6.1.8-.1l1-1.2c.3-.3.6-.3.9-.2l3.1 1.4c.4.2.6.4.6.8 0 1.2-.6 2.4-1.6 3-1.1.6-2.5.8-4.5-.1-3.2-1.4-5.7-4-7.1-6.9-.9-1.8-.8-3.4-.5-4.2z" />
+          </svg>
+          <span class="dourado">(32) 99969-8939</span>
+        </div>
+      </div>
+
+      <audio id="s-logo" src="assets/sfx/whoosh.mp3" data-start="0.12" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="s-brilho" src="assets/sfx/sparkle.mp3" data-start="0.95" data-duration="1.8" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="s-lapis" src="assets/sfx/lapis.mp3" data-start="1.35" data-duration="0.9" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="s-contato" src="assets/sfx/click-soft.mp3" data-start="2.3" data-duration="0.36" data-track-index="13" data-volume="0.3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 5.5 }, 0);
+
+      // a foto fica parada: só os escritos se movem
+
+      // logo: o monograma surge, depois nome e subtítulo, e um brilho atravessa
+      tl.fromTo("#logo-nr", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }, 0.1);
+      tl.fromTo("#logo-nome", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.35);
+      tl.fromTo("#logo-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.5);
+      tl.fromTo("#faixa", { x: 0 }, { x: 1150, duration: 0.9, ease: "power2.inOut" }, 0.95);
+
+      // título sobe por trás da linha
+      tl.fromTo("#l1", { y: 205 }, { y: 0, duration: 0.8, ease: "power4.out" }, 0.6);
+      tl.fromTo("#l2", { y: 205 }, { y: 0, duration: 0.8, ease: "power4.out" }, 0.75);
+
+      // manuscrito escrito da esquerda para a direita
+      tl.fromTo("#mao-txt", { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -12% -20% -4%)", duration: 0.85, ease: "power1.inOut" }, 1.35);
+
+      // contatos
+      tl.fromTo("#c1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 2.3);
+      tl.fromTo("#c2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 2.45);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
