@@ -10,6 +10,7 @@ Cada vídeo tem o seu plano em `edits/<nome>.json`; os vídeos e renders ficam f
 | Live de Black Friday | `edits/black-friday.json` (voz tratada com `eq`) |
 | Tapetes de porta | `edits/tapetes-porta.json` (voz tratada com `eq`) |
 | Última live do ano (7 de dezembro) | `edits/loja.json` (estilo da INID; voz tratada com `eq`; o vídeo já vem com transições de celular, que ficam livres) |
+| Capas de almofadas bordadas (R$ 35) | `edits/almofadas.json` (estilo atual, Dani Fernandes; só takes de produto) |
 
 ## Fluxo
 
@@ -27,6 +28,9 @@ python tools/faces.py edits/black-friday.json
 # 3b. abertura com texto atrás da pessoa (como a INID): recorte só do gancho, limpo
 npx hyperframes remove-background gancho.mp4 -o gancho-cut.webm --quality best   # gancho.mp4 = 0 a FIM do vídeo
 python tools/refine_matte.py edits/black-friday.json gancho-cut.webm 0 FIM       # -> assets/cutout/<nome>-gancho.webm
+
+# 3c. estilo atual: posiciona os blocos de texto onde o fundo é mais escuro
+python tools/place_blocks.py edits/black-friday.json
 
 # 4. gera a composição (index.html + compositions/)
 node tools/build.mjs edits/black-friday.json
@@ -61,6 +65,8 @@ de 2,4–4,3 kHz e compressão 2,2:1. É cerca de metade da diferença medida co
 | `cutout` | recorte da pessoa: `src`, `dur` e `windows` (trechos em que ela fica na frente do texto). No estilo atual, só na abertura, com o recorte limpo por `tools/refine_matte.py` |
 | `motionBlur` | `true` liga o desfoque de movimento do HyperFrames (chicotes e zooms) |
 | `titles[]` | gancho, destaques e tópicos: `from`/`to` (palavras que saem da legenda), `y`, `align`, `padX`, `enter` (`blur-rise`, `blur`, `type`, `type-sync` (letra a letra no ritmo da fala, cada letra desfocada → nítida), `chars` (um caractere por vez, para números), `cut`, `pop`), `exit` (`blur`, `cut`), `end` ou `hold`, `sfx` (`each`, `first`, `whoosh`, `none`), `captions: "after-speech"` (legenda volta logo depois da fala), `dim` (escurece o fundo; não usar, o cliente não gosta) e `lines[]` com `gap`, `justify` e `tokens[]` (`w` palavra que dispara, `t` texto, `s` estilo `sans`/`sans-sm`/`serif`/`serif-up`/`num` (número gigante em degradê)/`badge`, `size`, `enter` próprio) |
+| `blocks[]` | blocos de tipografia do estilo atual (palavra-chave em Cormorant Garamond Italic + Poppins Light); ver STYLE.md, "Como aplicar". `blockFade` (0,18 s), `blockLead` (0,05 s), `blockShadow` |
+| `fadeOut` | fade para preto no fim, em segundos |
 | `cards[]` | trecho do vídeo num retângulo (não usado: o cliente não quer cards de B-roll) |
 | `zooms[]` | `{ t, scale, origin }` salto de zoom seco; com `dur` vira zoom suave; `sfx: "whoosh"` põe o som no salto |
 | `cuts[]` | instantes dos cortes que já existem no vídeo (a legenda não atravessa um corte depois que a fala acabou) |

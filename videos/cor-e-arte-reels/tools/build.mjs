@@ -47,12 +47,14 @@ const clampEnd = (t) => Math.min(t, D);
 
 // ---------- fontes (cada arquivo precisa declarar as suas) ----------
 const FONT_FACES = `
+      @font-face { font-family: "Poppins"; font-weight: 300; src: url("assets/fonts/Poppins-300.woff2") format("woff2"); }
       @font-face { font-family: "Poppins"; font-weight: 500; src: url("assets/fonts/Poppins-500.woff2") format("woff2"); }
       @font-face { font-family: "Poppins"; font-weight: 600; src: url("assets/fonts/Poppins-600.woff2") format("woff2"); }
       @font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/Poppins-700.woff2") format("woff2"); }
       @font-face { font-family: "Poppins"; font-weight: 800; src: url("assets/fonts/Poppins-800.woff2") format("woff2"); }
       @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 900; src: url("assets/fonts/PlayfairDisplay-VF.woff2") format("woff2"); }
-      @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; src: url("assets/fonts/PlayfairDisplay-Italic-VF.woff2") format("woff2"); }`;
+      @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; src: url("assets/fonts/PlayfairDisplay-Italic-VF.woff2") format("woff2"); }
+      @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; src: url("assets/fonts/CormorantGaramond-Italic-VF.woff2") format("woff2"); }`;
 
 // ---------- sons ----------
 // pico de cada arquivo (medido com `hyperframes audio --json`): o som entra 1 frame depois da imagem
@@ -213,6 +215,59 @@ ${lines}
   else if (mode === "each") uniq.forEach((t) => cue("click", t));
   else if (mode === "first") cue("click", uniq[0]);
   else if (mode === "whoosh") cue("whoosh", uniq[0]);
+});
+
+// ---------- blocos (referência Dani Fernandes, ver STYLE.md) ----------
+// Cada frase vira um bloco: uma palavra-chave em Cormorant Garamond Italic grande e as outras em Poppins Light,
+// encaixadas nos cantos. Cada palavra aparece quando é dita, com fade linear curto, sem movimento; o bloco some
+// seco em "end" (o corte ou o salto de zoom seguinte). As palavras do bloco saem da legenda corrida.
+// blocks: [{ id, from, to, end, x, y, anchor: left|right|center,
+//            lines: [{ align: left|right|center, indent, gap, tokens: [{ w, t, s: key|xl|l|m|s, size, click }] }] }]
+const BLOCK_SIZE = { key: 250, xl: 140, l: 95, m: 72, s: 50 };
+const blocks = (edit.blocks || []).map((b, n) => {
+  const id = b.id || `b${n}`;
+  const toks = [];
+  b.lines.forEach((ln, li) =>
+    ln.tokens.forEach((tk, ki) => {
+      const appear = Math.max(0.02, tk.at ?? wordAt(tk.w).start - (edit.blockLead ?? 0.05));
+      toks.push({ ...tk, li, ki, appear: r3(appear), kid: `${id}-${li}-${ki}` });
+    }),
+  );
+  const start = r3(Math.min(...toks.map((t) => t.appear)));
+  const end = r3(clampEnd(b.end ?? wordAt(b.to).end + (b.hold ?? 0.4)));
+  return { ...b, id, toks, start, end };
+});
+for (const b of blocks) if (b.from && b.to) for (let i = wordAt(b.from).i; i <= wordAt(b.to).i; i++) suppressed.add(words[i].id);
+const blockMarkup = [];
+const blockScript = [];
+blocks.forEach((b, n) => {
+  const lines = b.lines
+    .map((ln, li) => {
+      const toks = ln.tokens
+        .map((tk, ki) => {
+          const st = tk.s || "m";
+          const size = tk.size ?? BLOCK_SIZE[st];
+          const text = tk.t ?? wordAt(tk.w).text;
+          return `<span class="bk ${st === "key" ? "bk-key" : "bk-sans"}" id="${b.id}-${li}-${ki}" style="font-size:${size}px">${esc(text)}</span>`;
+        })
+        .join(" ");
+      const css = [`text-align:${ln.align || "left"}`];
+      if (ln.indent) css.push(`padding-${ln.align === "right" ? "right" : "left"}:${ln.indent}px`);
+      if (li > 0) css.push(`margin-top:${ln.gap ?? 0}px`);
+      return `<div class="bk-line" style="${css.join(";")}">${toks}</div>`;
+    })
+    .join("");
+  const anchor = b.anchor || "left";
+  const pos = anchor === "right" ? `right:${W - b.x}px` : anchor === "center" ? `left:${b.x}px;transform:translateX(-50%)` : `left:${b.x}px`;
+  blockMarkup.push(
+    `      <div id="${b.id}" class="clip block" data-start="${b.start}" data-duration="${r3(b.end - b.start)}" data-track-index="${4 + (n % 2)}"><div class="bk-in" style="${pos};top:${b.y}px">${lines}</div></div>`,
+  );
+  for (const tk of b.toks) {
+    blockScript.push(
+      `      tl.fromTo("#${tk.kid}", { opacity: 0 }, { opacity: 1, duration: ${edit.blockFade ?? 0.18}, ease: "none", immediateRender: false }, ${tk.appear});`,
+    );
+    if (tk.click) cue("click", tk.appear + 0.06);
+  }
 });
 
 // ---------- legendas ----------
@@ -482,7 +537,46 @@ const typed = (g, i, ws) =>
         .join("")}</span>`;
     })
     .join(" ");
-const captionMarkup = capGroups
+// Modo "run" (referência Dani Fernandes): legenda corrida pequena; a linha ganha palavra por palavra, seca, no
+// instante da fala. A posição final (centralizada, até 2 linhas de "lineChars") é calculada antes, então as
+// palavras não empurram a linha. Zera no fim da frase.
+const RUN = C.mode === "run";
+const runGroups = [];
+if (RUN) {
+  const LC = C.lineChars ?? 28;
+  for (const ph of phrases) {
+    let cur = null;
+    for (const w of ph) {
+      if (!cur) {
+        cur = { words: [], lines: [[]] };
+        runGroups.push(cur);
+      }
+      const line = cur.lines[cur.lines.length - 1];
+      const len = [...line, w].map((x) => x.text).join(" ").length;
+      if (line.length && len > LC) {
+        if (cur.lines.length < 2) cur.lines.push([w]);
+        else {
+          cur = { words: [], lines: [[w]] };
+          runGroups.push(cur);
+        }
+      } else line.push(w);
+      cur.words.push(w);
+    }
+  }
+  runGroups.forEach((g, i) => {
+    g.start = r3(Math.max(0.02, g.words[0].start - 0.02));
+    g.text = g.words.map((w) => w.text).join(" ");
+  });
+  runGroups.forEach((g, i) => {
+    const last = g.words[g.words.length - 1].end;
+    const next = runGroups[i + 1];
+    let end = next && next.start - last < 0.8 ? next.start : last + 0.5;
+    const blk = blocks.find((b) => b.start > g.start + 0.05); // não fica embaixo do próximo bloco
+    if (blk) end = Math.min(end, blk.start);
+    g.end = r3(clampEnd(end));
+  });
+}
+const captionMarkup = (RUN ? [] : capGroups)
   .map((g, i) => {
     if (TYPE) {
       const pos = `bottom:${H - capBottomFor(g)}px`;
@@ -495,7 +589,28 @@ const captionMarkup = capGroups
     const y = capYFor(g); // antes dos tempos: pode encurtar a legenda para o rosto não passar por ela
     return `      <div id="cap-${i}" class="clip cap" data-start="${r3(g.start)}" data-duration="${r3(g.end - g.start)}" data-track-index="${i % 2}" style="top:${y}px${g.dx ? `;transform:translateX(${g.dx}px)` : ""}"><span class="cap-t" style="color:${capColor(g)}">${html}</span></div>`;
   })
-  .join("\n");
+  .join("\n")
+  .concat(
+    runGroups
+      .map((g, i) => {
+        const lines = g.lines
+          .map((ln) =>
+            ln
+              .map((w) => {
+                const id = `r${i}-${w.i}`;
+                typeCues.push([id, r3(Math.max(g.start, w.start - 0.02))]);
+                let txt = w.text;
+                if (C.plain) txt = txt.replace(/[.,!?;:…]+$/g, "");
+                if (C.plain && !(C.keepCase || []).includes(w.id)) txt = txt.toLowerCase();
+                return `<span class="c" id="${id}">${esc(txt)}</span>`;
+              })
+              .join(" "),
+          )
+          .join("<br>");
+        return `      <div id="cap-${i}" class="clip cap run" data-start="${g.start}" data-duration="${r3(g.end - g.start)}" data-track-index="${i % 2}" style="top:${baseY(g.start)}px"><span class="cap-t">${lines}</span></div>`;
+      })
+      .join("\n"),
+  );
 
 // ---------- transições ----------
 const fxMarkup = [];
@@ -594,6 +709,8 @@ if (edit.cutout) {
 }
 
 for (const s of edit.sfx || []) cue(s.name, s.t, s.vol);
+// final: fade para preto (referência Dani Fernandes: 0,4 s)
+if (edit.fadeOut) camScript.push(`      tl.fromTo("#fadeout", { opacity: 0 }, { opacity: 1, duration: ${edit.fadeOut}, ease: "none", immediateRender: false }, ${r3(D - edit.fadeOut)});`);
 cues.sort((a, b) => a.start - b.start);
 
 // ---------- escrita ----------
@@ -646,7 +763,8 @@ const index = `<!doctype html>
       }</div></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${r3(D)}" data-track-index="3" data-track-kind="captions" data-width="${W}" data-height="${H}" style="z-index: 5"></div>
       <div id="fx" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="${r3(D)}" data-track-index="4" data-track-kind="graphics" data-width="${W}" data-height="${H}" style="z-index: 6"></div>
-${rootFx.join("\n")}
+${rootFx.join("\n")}${edit.fadeOut ? `
+      <div id="fadeout" class="clip" data-start="${r3(D - edit.fadeOut)}" data-duration="${r3(edit.fadeOut)}" data-track-index="14" style="position:absolute;inset:0;background:#000;opacity:0;z-index:9"></div>` : ""}
 ${audioMarkup}
     </div>
     <script>
@@ -681,6 +799,14 @@ const titlesHtml = `<template>
                background: #e3264a; text-shadow: none; }
       .badge::before { content: ""; width: 0.46em; height: 0.46em; border-radius: 50%; background: #fff; }
       .chars .ch { display: inline-block; will-change: transform, filter, opacity; }
+      .block { position: absolute; inset: 0; z-index: 3; }
+      .bk-in { position: absolute; white-space: nowrap; }
+      .bk-line { display: block; line-height: 0; font-size: 0; }
+      .bk + .bk-sans { margin-left: 0.2em; }
+      .bk + .bk-key { margin-left: 0.08em; }
+      .bk { display: inline-block; color: #fff; opacity: 0; text-shadow: ${edit.blockShadow || "none"}; }
+      .bk-key { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; word-spacing: -0.12em; line-height: 0.82; }
+      .bk-sans { font-family: "Poppins", sans-serif; font-weight: 300; letter-spacing: -0.06em; word-spacing: -0.04em; line-height: 0.92; }
       /* número gigante da ref ("30%"): Poppins ExtraBold, branco que se apaga para baixo */
       .num { font-family: "Poppins", sans-serif; font-weight: 800; letter-spacing: -0.075em; line-height: 0.8; text-shadow: none;
              filter: drop-shadow(0 8px 36px rgba(0, 0, 0, 0.16)); }
@@ -690,11 +816,13 @@ const titlesHtml = `<template>
   </style>
   <div id="root" data-composition-id="titles" data-width="${W}" data-height="${H}">
 ${titleMarkup.join("\n")}
+${blockMarkup.join("\n")}
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
 ${titleScript.join("\n")}
+${blockScript.join("\n")}
       window.__timelines["titles"] = tl;
     })();
   </script>
@@ -711,6 +839,8 @@ const captionsHtml = `<template>
                    letter-spacing: -0.03em; }
       .ty .cap-t { line-height: 1; white-space: nowrap; font-weight: ${C.weight ?? 600}; }
       .ty .c { opacity: 0; }
+      .run .cap-t { line-height: 1.02; white-space: nowrap; word-spacing: ${C.wordSpacing ?? -0.03}em; }
+      .run .c { opacity: 0; }
       .kb { display: inline-block; text-align: left; white-space: nowrap; color: #fff; font-family: "Poppins", sans-serif; }
       .kb.right { text-align: right; }
       .kb .lead { font-weight: ${C.leadWeight ?? 500}; font-size: ${LEAD}px; line-height: 1; letter-spacing: -0.03em; margin-bottom: ${Math.round(-LEAD * 0.08)}px; padding: 0 0.1em; }
@@ -763,4 +893,5 @@ fs.writeFileSync(path.join(dir, "compositions/captions.html"), captionsHtml);
 fs.writeFileSync(path.join(dir, "compositions/fx.html"), fxHtml);
 
 console.log(`duração ${r3(D)}s · ${titles.length} títulos · ${capGroups.length} legendas · ${(edit.transitions || []).length} transições · ${cues.length} efeitos sonoros`);
-for (const g of capGroups) console.log(`  ${r3(g.start).toFixed(2)}–${r3(g.end).toFixed(2)}  ${g.text}`);
+for (const g of RUN ? runGroups : capGroups) console.log(`  ${r3(g.start).toFixed(2)}–${r3(g.end).toFixed(2)}  ${RUN ? g.lines.map((l) => l.map((w) => w.text).join(" ")).join(" / ") : g.text}`);
+for (const b of blocks) console.log(`  bloco ${b.id} ${b.start.toFixed(2)}–${b.end.toFixed(2)}  ${b.toks.map((t) => (t.s === "key" ? `[${t.t ?? wordAt(t.w).text}]` : t.t ?? wordAt(t.w).text)).join(" ")}`);

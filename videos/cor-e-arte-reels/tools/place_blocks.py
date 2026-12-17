@@ -1,0 +1,144 @@
+"""Posiciona os blocos de texto (estilo Dani Fernandes) onde o fundo é mais escuro, para o texto branco aparecer.
+
+Uso: python tools/place_blocks.py edits/<video>.json [--keep]
+- mede cada bloco com as fontes de verdade (Cormorant Garamond Italic e Poppins Light, com o espaçamento do
+  STYLE.md); a palavra-chave sem "size" ganha o tamanho que a deixa com ~72% da largura (no máximo 270 px);
+- testa posições (esquerda, centro, direita × alturas de 180 a 1450 px) em quadros da janela do bloco e fica com
+  a de menor brilho médio sob o bloco, evitando rosto (assets/faces) se houver;
+- faz o mesmo para a legenda corrida (captions.mode "run"): escolhe a altura de cada frase e grava em captions.yAt;
+- grava x, y (e os tamanhos) no plano. Com --keep, só mede e mostra, sem gravar.
+Precisa de Pillow e numpy; lê as fontes de assets/fonts (woff2) convertidas na hora pelo fontTools.
+"""
+import io
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+from fontTools.ttLib import TTFont
+from PIL import ImageFont
+
+ROOT = __file__.rsplit("/tools/", 1)[0]
+plan_path = sys.argv[1]
+keep = "--keep" in sys.argv
+plan = json.load(open(plan_path))
+W, H = 1080, 1920
+words = {w["id"]: w for w in json.load(open(f"{ROOT}/{plan['transcript']}"))}
+fix = plan.get("fix", {})
+SIZE = {"key": 250, "xl": 140, "l": 95, "m": 72, "s": 50}
+
+
+def font_file(name, axes=None):
+    f = TTFont(f"{ROOT}/assets/fonts/{name}")
+    f.flavor = None
+    buf = io.BytesIO()
+    f.save(buf)
+    buf.seek(0)
+    return buf.getvalue()
+
+
+SERIF = font_file("CormorantGaramond-Italic-VF.woff2")
+SANS = font_file("Poppins-300.woff2")
+_cache = {}
+
+
+def fnt(kind, size):
+    k = (kind, size)
+    if k not in _cache:
+        f = ImageFont.truetype(io.BytesIO(SERIF if kind == "key" else SANS), size)
+        if kind == "key":
+            f.set_variation_by_axes([400])
+        _cache[k] = f
+    return _cache[k]
+
+
+def text_w(text, kind, size):
+    f = fnt(kind, size)
+    track = -0.02 if kind == "key" else -0.06
+    w = sum(f.getlength(c) for c in text) + track * size * max(0, len(text) - 1)
+    if kind != "key":
+        w += text.count(" ") * -0.15 * size
+    return w
+
+
+def token_text(tk):
+    return tk.get("t") or fix.get(tk["w"]) or words[tk["w"]]["text"]
+
+
+def measure(b):
+    """Largura e altura do bloco, e a largura de cada linha."""
+    widths, height = [], 0
+    for li, ln in enumerate(b["lines"]):
+        parts = []
+        lh = 0
+        for tk in ln["tokens"]:
+            kind = "key" if tk.get("s") == "key" else "sans"
+            if kind == "key" and "size" not in tk:
+                at100 = text_w(token_text(tk), "key", 100)
+                tk["size"] = int(min(270, 0.72 * W / at100 * 100))
+            size = tk.get("size", SIZE[tk.get("s", "m")])
+            parts.append(text_w(token_text(tk), kind, size))
+            lh = max(lh, size * (0.82 if kind == "key" else 0.92))
+        sp = 0.25 * min(tk.get("size", SIZE[tk.get("s", "m")]) for tk in ln["tokens"])
+        widths.append(sum(parts) + sp * (len(parts) - 1) + ln.get("indent", 0))
+        height += lh + (ln.get("gap", 0) if li else 0)
+    return max(widths), height, widths
+
+
+def frames(t0, t1, n=6):
+    out = []
+    for k in range(n):
+        t = t0 + (t1 - t0) * (k + 0.5) / n
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", f"{ROOT}/{plan['video']['src']}", "-frames:v", "1",
+                              "-vf", "scale=270:480,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+        if len(raw) == 270 * 480:
+            out.append(np.frombuffer(raw, dtype=np.uint8).reshape(480, 270).astype(np.float32))
+    return np.stack(out)
+
+
+def best_spot(stack, bw, bh, xs, ys):
+    """Posição (x, y em px de 1080×1920) de menor brilho médio sob a caixa; devolve também o brilho."""
+    best = None
+    for x in xs:
+        for y in ys:
+            x0, y0 = int(x / 4), int(y / 4)
+            x1, y1 = int(min(W, x + bw) / 4), int(min(H, y + bh) / 4)
+            if x1 <= x0 or y1 <= y0:
+                continue
+            v = float(stack[:, y0:y1, x0:x1].mean())
+            if best is None or v < best[0]:
+                best = (v, x, y)
+    return best
+
+
+blocks = plan.get("blocks", [])
+ends = []
+for b in blocks:
+    t0 = min(words[tk["w"]]["start"] for ln in b["lines"] for tk in ln["tokens"] if "w" in tk) - 0.05
+    t1 = b.get("end") or words[b["to"]]["end"] + 0.4
+    bw, bh, _ = measure(b)
+    stack = frames(t0, t1)
+    xs = [60, int((W - bw) / 2), int(W - 60 - bw)] if bw < W - 120 else [int((W - bw) / 2)]
+    ys = list(range(180, int(1450 - bh), 20))
+    lum, x, y = best_spot(stack, bw, bh, xs, ys)
+    print(f"{b['id']:5s} {t0:5.2f}-{t1:5.2f}  {bw:4.0f}×{bh:3.0f}px  -> x {x:4d} y {y:4d}  brilho {lum:5.1f}")
+    if not keep and not b.get("fixed"):
+        b["x"], b["y"], b["anchor"] = x, y, "left"
+
+C = plan.get("captions", {})
+if C.get("mode") == "run" and C.get("autoY"):
+    # alturas candidatas da legenda corrida: escolhe por trecho entre cortes
+    cuts = [0] + plan.get("cuts", []) + [999]
+    yat = []
+    for a, b in zip(cuts, cuts[1:]):
+        stack = frames(a, min(b, a + 15), 4)
+        cand = [best_spot(stack, 760, int(C.get("size", 52) * 2.1), [160], [y])[0] for y in range(1150, 1410, 20)]
+        y = 1150 + 20 * int(np.argmin(cand))
+        yat.append({"from": a, "to": b, "y": y})
+    print("legenda corrida:", yat)
+    if not keep:
+        C["yAt"] = yat
+if not keep:
+    json.dump(plan, open(plan_path, "w"), ensure_ascii=False, indent=2)
+    print("plano atualizado")

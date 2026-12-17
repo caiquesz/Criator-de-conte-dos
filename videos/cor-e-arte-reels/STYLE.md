@@ -114,6 +114,20 @@ Os tamanhos foram calculados pela largura medida na referência e convertidos pa
 - Música de fundo suave, com batida a cada 0,75 s, 15 dB abaixo da voz (voz −14 LUFS, música −29 LUFS). Não
   colocamos música: o cliente escolhe no Instagram.
 
+## Como aplicar (ferramentas)
+
+- `edits/<video>.json` → `blocks[]`: cada bloco tem `from`/`to` (as palavras saem da legenda), `end` (o corte ou o
+  salto de zoom seguinte) e `lines[]` com `tokens` (`w` palavra, `t` texto, `s`: `key` serifada, `xl`/`l`/`m`/`s`
+  Poppins Light de 140/95/72/50 px; `click` põe o clique do gancho). `gap` negativo encosta as linhas; `align` e
+  `indent` encaixam a sans nos cantos da serifada.
+- `python tools/place_blocks.py edits/<video>.json` mede cada bloco com as fontes de verdade, dá à palavra-chave o
+  tamanho que ocupa ~72% da largura (até 270 px) e põe o bloco onde o fundo é mais escuro naquele trecho (o
+  texto é branco). Com `captions.autoY` também escolhe a altura da legenda corrida em cada trecho entre cortes.
+- `captions.mode: "run"` é a legenda corrida (palavra a palavra, seca; `plain` deixa em minúsculas e sem
+  pontuação, como na referência). `zooms[]` são os saltos de zoom; `fadeOut: 0.4` é o fade para preto do fim.
+- Em fundo claro (almofadas, tecido cru), sombra bem discreta também nos blocos (`blockShadow`), a mesma ideia
+  da sombra da legenda que o cliente aprovou.
+
 ## Partitura da referência (para consulta)
 
 | Tempo | O que se ouve | O que se vê |
