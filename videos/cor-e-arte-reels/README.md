@@ -35,6 +35,7 @@ python tools/place_blocks.py edits/black-friday.json
 
 # 4. gera a composição (index.html + compositions/)
 #    e confere que nenhuma letra sai da área segura do Reels (empurra o bloco que passou)
+node tools/build.mjs edits/black-friday.json && node tools/fit_lines.mjs edits/black-friday.json --fix   # 10 px entre as linhas
 node tools/build.mjs edits/black-friday.json && node tools/safe_check.mjs edits/black-friday.json --fix
 
 node tools/build.mjs edits/black-friday.json

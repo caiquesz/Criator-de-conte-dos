@@ -59,6 +59,20 @@ O cliente achou a v4 "esparramada" e desproporcional em três pontos. Regras da�
   o meio da tela é quase branco e apaga as palavras finas. Medir antes: brilho médio do fundo no centro acima de
   ~170 (0–255) pede o fundo mais escuro, ou sombra mais forte.
 
+## Encaixe das linhas (beira cama, 17/12)
+
+O cliente achou o preço desproporcional ("que com" lá em cima, "R$45" lá embaixo, não encaixava) e pediu que tudo
+encaixe direitinho, cada coisa no seu espaço, com menos espaçamento.
+
+- **Entre uma linha e outra do bloco: exatamente 10 px de tinta a tinta**, medidos coluna a coluna no navegador
+  (`node tools/fit_lines.mjs edits/<video>.json --fix`). A caixa da Cormorant grande tem um vão em cima (espaço do
+  acento), então medir pela caixa deixava buraco; medir pela tinta deixa a haste da itálica subir entre as letras
+  da linha de cima, como no "cantinhos", mas nada encosta (acento, cedilha, "p", "q" contam).
+- **Preço proporcional**: o número a 290 px (não 470) e "R$" / ",00" a 110 px, com a sans do bloco a 64 px; "que
+  com" logo em cima e "apenas" logo embaixo, centralizado no valor, os dois a 10 px da tinta do número.
+- Ordem: `build.mjs` → `fit_lines.mjs --fix` → `build.mjs` → `place_blocks.py` → `build.mjs` → `fit_lines.mjs`
+  (conferir; se o bloco diminuiu para caber, repetir) → `safe_check.mjs`.
+
 ## Margens do Instagram (área segura)
 
 Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do Reels**. Todo texto fica dentro de:
@@ -78,7 +92,7 @@ da caixa da letra: o "f" de "sofá" desce e o de "favoritas" passa para a esquer
 ## Preço
 
 Sempre **"R$35,00"** (assim, junto e com centavos; pedido do cliente). No bloco: "R$" e ",00" em Cormorant
-pequenos (~190 px) e o número grande (~470 px), colados (`join` nos tokens).
+pequenos (110 px) e o número (290 px), colados (`join` nos tokens); proporção e encaixe na seção acima.
 
 ## As duas camadas de texto
 
