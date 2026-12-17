@@ -61,7 +61,7 @@ Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do
 | base | ≤ 1440 | nome do perfil, legenda do post, áudio |
 | canto dos botões | nada à direita de 900 abaixo de 1000 | curtir, comentar, compartilhar, salvar |
 
-`tools/place_blocks.py` já posiciona dentro dessa área. Depois de gerar, `node tools/safe_check.mjs edits/<video>.json
+`tools/place_blocks.py` já posiciona dentro dessa área e longe de qualquer rosto (`assets/faces/<nome>.json`, de `tools/faces.py`). Depois de gerar, `node tools/safe_check.mjs edits/<video>.json
 --fix` desenha cada bloco no navegador com as fontes de verdade, mede onde os pixels brancos terminam (a itálica passa
 da caixa da letra: o "f" de "sofá" desce e o de "favoritas" passa para a esquerda) e empurra o bloco que passou.
 

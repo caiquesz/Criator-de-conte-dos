@@ -76,7 +76,7 @@ def measure(b):
             kind = "key" if tk.get("s") == "key" else "sans"
             if kind == "key" and "size" not in tk:
                 at100 = text_w(token_text(tk), "key", 100)
-                tk["size"] = int(min(270, 0.72 * W / at100 * 100))
+                tk["size"] = int(min(280, 0.66 * W / at100 * 100))
             size = tk.get("size", SIZE[tk.get("s", "m")])
             parts.append(text_w(token_text(tk), kind, size))
             lh = max(lh, size * (0.82 if kind == "key" else 0.92))
@@ -132,6 +132,16 @@ def shrink(b, k):
             tk["size"] = int(tk.get("size", SIZE[tk.get("s", "m")]) * k)
 
 
+# rostos (tools/faces.py): bloco nenhum encosta num rosto enquanto está na tela
+_fp = f"{ROOT}/assets/faces/{os.path.splitext(os.path.basename(plan['video']['src']))[0]}.json"
+FACES = json.load(open(_fp)) if os.path.exists(_fp) else []
+
+
+def on_face(x, y, bw, bh, t0, t1, pad=50):
+    return any(t0 - 0.1 <= f["t"] <= t1 + 0.1 and x < f["x1"] + pad and x + bw > f["x0"] - pad
+               and y < f["chin"] + pad and y + bh > f["top"] - pad for f in FACES)
+
+
 blocks = plan.get("blocks", [])
 placed = []  # (início, fim, x0, y0, x1, y1) dos blocos já posicionados
 PAD = 26
@@ -160,7 +170,7 @@ for b in blocks:
     xs = [x for x in xs if x >= 20] or [max(20, center)]
     ys = list(range(int(z0), int(max(z0, z1 - bh)) + 1, 20))
     busy = [p for p in placed if p[0] < t1 - 0.02 and p[1] > t0 + 0.02]
-    ok = [(x, y) for x in xs for y in ys if fits(x, y, bw, bh)
+    ok = [(x, y) for x in xs for y in ys if fits(x, y, bw, bh) and not on_face(x, y, bw, bh, t0, t1)
           and not any(x < p[4] + PAD and x + bw > p[2] - PAD and y < p[5] + PAD and y + bh > p[3] - PAD for p in busy)]
     if not ok:
         print(f"{b['id']}: sem lugar livre na zona {z0}-{z1}; usando a zona toda")

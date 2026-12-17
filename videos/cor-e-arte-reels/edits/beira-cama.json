@@ -1,0 +1,1100 @@
+{
+  "video": {
+    "src": "assets/video/beira-cama.mp4",
+    "focus": "50% 50%"
+  },
+  "transcript": "assets/transcripts/beira-cama.json",
+  "fix": {
+    "w31": "Cor e Arte"
+  },
+  "captions": {
+    "mode": "run",
+    "size": 52,
+    "weight": 300,
+    "tracking": -0.06,
+    "wordSpacing": -0.03,
+    "lineChars": 28,
+    "pause": 0.25,
+    "y": 1330,
+    "autoY": false,
+    "shadow": "0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.18), 0 2px 20px rgba(0, 0, 0, 0.28)",
+    "yAt": [
+      {
+        "from": 0,
+        "to": 3.933,
+        "y": 1390
+      },
+      {
+        "from": 3.933,
+        "to": 5.467,
+        "y": 1370
+      },
+      {
+        "from": 5.467,
+        "to": 6.633,
+        "y": 1390
+      },
+      {
+        "from": 6.633,
+        "to": 8,
+        "y": 1390
+      },
+      {
+        "from": 8,
+        "to": 9.233,
+        "y": 1250
+      },
+      {
+        "from": 9.233,
+        "to": 24.1,
+        "y": 1390
+      },
+      {
+        "from": 24.1,
+        "to": 999,
+        "y": 1190
+      }
+    ],
+    "plain": true
+  },
+  "cuts": [
+    1.7,
+    3.467,
+    5.4,
+    6.167,
+    8.9,
+    10.933,
+    13.0,
+    15.067,
+    17.1,
+    19.2,
+    21.2,
+    23.233,
+    25.233
+  ],
+  "blocks": [
+    {
+      "id": "c01",
+      "from": "w0",
+      "to": "w3",
+      "end": 1.77,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w0",
+              "t": "você",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w1",
+              "t": "não",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w2",
+              "t": "vai",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w3",
+              "t": "acreditar",
+              "s": "key",
+              "size": 232
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 1160,
+      "anchor": "left"
+    },
+    {
+      "id": "c02",
+      "from": "w4",
+      "to": "w10",
+      "end": 3.89,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w4",
+              "t": "que",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w5",
+              "t": "com",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -30,
+          "tokens": [
+            {
+              "w": "w7",
+              "t": "R$",
+              "s": "key",
+              "size": 190
+            },
+            {
+              "w": "w9",
+              "t": "45",
+              "s": "key",
+              "size": 470,
+              "join": true
+            },
+            {
+              "w": "w10",
+              "t": ",00",
+              "s": "key",
+              "size": 190,
+              "join": true
+            }
+          ]
+        },
+        {
+          "gap": -14,
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w6",
+              "t": "apenas",
+              "s": "m",
+              "size": 88
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 900,
+      "anchor": "left"
+    },
+    {
+      "id": "c03",
+      "from": "w11",
+      "to": "w16",
+      "end": 5.59,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w11",
+              "t": "você",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w12",
+              "t": "consegue",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": 6,
+          "tokens": [
+            {
+              "w": "w13",
+              "t": "deixar",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w14",
+              "t": "o",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w15",
+              "t": "seu",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w16",
+              "t": "quarto",
+              "s": "key",
+              "size": 280
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 400,
+      "anchor": "left"
+    },
+    {
+      "id": "c04",
+      "from": "w17",
+      "to": "w19",
+      "end": 6.39,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w17",
+              "t": "muito",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w18",
+              "t": "mais",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w19",
+              "t": "bonito",
+              "s": "key",
+              "size": 280
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 420,
+      "anchor": "left"
+    },
+    {
+      "id": "c05",
+      "from": "w20",
+      "to": "w27",
+      "end": 8.03,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w20",
+              "t": "esse",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w21",
+              "t": "é",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w22",
+              "t": "o",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w23",
+              "t": "nosso",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w24",
+              "t": "beira",
+              "s": "key",
+              "size": 230
+            },
+            {
+              "w": "w25",
+              "t": "cama",
+              "s": "key",
+              "size": 230
+            }
+          ]
+        },
+        {
+          "gap": 8,
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w26",
+              "t": "de",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w27",
+              "t": "malha",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 112,
+      "y": 680,
+      "anchor": "left"
+    },
+    {
+      "id": "c06",
+      "from": "w28",
+      "to": "w34",
+      "end": 10.11,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w28",
+              "t": "produzido",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w29",
+              "t": "aqui",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w30",
+              "t": "na",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w31",
+              "t": "Cor e Arte",
+              "s": "key",
+              "size": 230
+            }
+          ]
+        },
+        {
+          "gap": 8,
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w32",
+              "t": "por",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w33",
+              "t": "nós",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w34",
+              "t": "mesmos",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 480,
+      "anchor": "left"
+    },
+    {
+      "id": "c07",
+      "from": "w35",
+      "to": "w41",
+      "end": 11.87,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w35",
+              "t": "é",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w36",
+              "t": "super",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w37",
+              "t": "prático",
+              "s": "key",
+              "size": 280
+            }
+          ]
+        },
+        {
+          "gap": 8,
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w38",
+              "t": "no",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w39",
+              "t": "dia",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w40",
+              "t": "a",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w41",
+              "t": "dia",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 360,
+      "anchor": "left"
+    },
+    {
+      "id": "c08",
+      "from": "w42",
+      "to": "w49",
+      "end": 13.85,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w42",
+              "t": "e",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w43",
+              "t": "tem",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w44",
+              "t": "uma",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w45",
+              "t": "qualidade",
+              "s": "key",
+              "size": 215
+            }
+          ]
+        },
+        {
+          "gap": 8,
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w46",
+              "t": "que",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w47",
+              "t": "você",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w48",
+              "t": "vai",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w49",
+              "t": "amar",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 360,
+      "anchor": "left"
+    },
+    {
+      "id": "c09",
+      "from": "w50",
+      "to": "w54",
+      "end": 14.87,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w50",
+              "t": "e",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w51",
+              "t": "o",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w52",
+              "t": "melhor",
+              "s": "key",
+              "size": 280
+            }
+          ]
+        },
+        {
+          "gap": 8,
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w53",
+              "t": "de",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w54",
+              "t": "tudo",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 500,
+      "anchor": "left"
+    },
+    {
+      "id": "c10",
+      "from": "w55",
+      "to": "w62",
+      "end": 17.41,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w55",
+              "t": "você",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w56",
+              "t": "pode",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w57",
+              "t": "lavar",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w58",
+              "t": "na",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w59",
+              "t": "máquina",
+              "s": "key",
+              "size": 236
+            }
+          ]
+        },
+        {
+          "gap": 8,
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w60",
+              "t": "quantas",
+              "s": "m",
+              "size": 56
+            },
+            {
+              "w": "w61",
+              "t": "vezes",
+              "s": "m",
+              "size": 56
+            },
+            {
+              "w": "w62",
+              "t": "precisar",
+              "s": "m",
+              "size": 56
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 460,
+      "anchor": "left"
+    },
+    {
+      "id": "c11",
+      "from": "w63",
+      "to": "w69",
+      "end": 18.89,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w63",
+              "t": "e",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w64",
+              "t": "mesmo",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w65",
+              "t": "assim",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": 6,
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w66",
+              "t": "você",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w67",
+              "t": "não",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w68",
+              "t": "vai",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w69",
+              "t": "perder",
+              "s": "key",
+              "size": 280
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 320,
+      "anchor": "left"
+    },
+    {
+      "id": "c12",
+      "from": "w70",
+      "to": "w73",
+      "end": 20.03,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w70",
+              "t": "a",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w71",
+              "t": "qualidade",
+              "s": "key",
+              "size": 215
+            }
+          ]
+        },
+        {
+          "gap": 8,
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w72",
+              "t": "do",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w73",
+              "t": "produto",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 275,
+      "y": 340,
+      "anchor": "left"
+    },
+    {
+      "id": "c13",
+      "from": "w74",
+      "to": "w79",
+      "end": 22.37,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w74",
+              "t": "ele",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w75",
+              "t": "mede",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w76",
+              "t": "80 cm",
+              "s": "key",
+              "size": 230
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w77",
+              "t": "por",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w78",
+              "t": "1,5 m",
+              "s": "key",
+              "size": 230
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 580,
+      "anchor": "left"
+    },
+    {
+      "id": "c14",
+      "from": "w80",
+      "to": "w86",
+      "end": 24.75,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w80",
+              "t": "e",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w81",
+              "t": "custa",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -30,
+          "tokens": [
+            {
+              "w": "w83",
+              "t": "R$",
+              "s": "key",
+              "size": 190
+            },
+            {
+              "w": "w85",
+              "t": "45",
+              "s": "key",
+              "size": 470,
+              "join": true
+            },
+            {
+              "w": "w86",
+              "t": ",00",
+              "s": "key",
+              "size": 190,
+              "join": true
+            }
+          ]
+        },
+        {
+          "gap": -14,
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w82",
+              "t": "apenas",
+              "s": "m",
+              "size": 88
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 480,
+      "anchor": "left"
+    },
+    {
+      "id": "c15",
+      "from": "w87",
+      "to": "w89",
+      "end": 25.85,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w87",
+              "t": "acesse",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w88",
+              "t": "nosso",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "indent": 30,
+          "tokens": [
+            {
+              "w": "w89",
+              "t": "site",
+              "s": "key",
+              "size": 340
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 572,
+      "y": 520,
+      "anchor": "left"
+    },
+    {
+      "id": "c16",
+      "from": "w90",
+      "to": "w94",
+      "end": 27.5,
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w90",
+              "t": "e",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "gap": -22,
+          "tokens": [
+            {
+              "w": "w91",
+              "t": "garanta",
+              "s": "key",
+              "size": 267
+            }
+          ]
+        },
+        {
+          "gap": 8,
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w92",
+              "t": "logo",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w93",
+              "t": "o",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w94",
+              "t": "seu",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        }
+      ],
+      "zone": [
+        220,
+        1440
+      ],
+      "x": 94,
+      "y": 400,
+      "anchor": "left"
+    }
+  ],
+  "blockShadow": "0 2px 18px rgba(0, 0, 0, 0.32), 0 0 5px rgba(0, 0, 0, 0.16)",
+  "blockClick": "key",
+  "clickVol": 0.9,
+  "zooms": [],
+  "transitions": [],
+  "fadeOut": 0.4
+}
