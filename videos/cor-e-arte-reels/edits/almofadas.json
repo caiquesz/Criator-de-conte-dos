@@ -317,7 +317,7 @@
           ]
         },
         {
-          "gap": -14,
+          "gap": 34,
           "align": "right",
           "tokens": [
             {
@@ -336,8 +336,9 @@
         }
       ],
       "x": 465,
-      "y": 660,
-      "anchor": "left"
+      "y": 627,
+      "anchor": "left",
+      "fixed": true
     },
     {
       "id": "b05b",
@@ -377,7 +378,7 @@
           ]
         },
         {
-          "gap": -14,
+          "gap": 8,
           "align": "right",
           "tokens": [
             {
