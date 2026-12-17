@@ -16,6 +16,23 @@ O vídeo chega já cortado: nada aqui altera tempo, só adiciona camadas por cim
 - Datas por extenso. Sem logo. Sem cards de B-roll.
 - **As transições entre takes são as do cliente.** Não pomos transição nossa.
 
+## O que o cliente aprovou e o que recusou (almofadas, 17/12)
+
+- **Aprovou** a tela "para deixar vários / **cantinhos** / da sua casa": Poppins Light 72 px em cima à esquerda,
+  a serifada grande no meio, o resto alinhado à direita embaixo, linhas encostando. É o modelo de todo bloco.
+- **Recusou** a primeira versão por ficar **vazia**: um bloco curto sozinho na tela ("apenas R$ 35") e um trecho
+  longo só com a legenda pequena. Também faltou **efeito sonoro** e **movimento**.
+- Daí em diante:
+  - **a tela nunca fica com um bloco pequeno sozinho**. Cada tela soma 2 a 3 blocos em zigue-zague (em cima,
+    meio, embaixo), como a referência faz em "o que falta / na sua casa pode ser / identidade apenas";
+  - **contraste de tamanhos dentro da sans**: uma palavra grande (Poppins Light 140 px: "olha", "todas essas",
+    "nova cara") ao lado de palavras pequenas (55–72 px) na mesma linha ou na de baixo;
+  - em vídeo só de produto, **tudo em blocos**, sem trecho só de legenda;
+  - **clique em toda palavra-chave serifada** e **whoosh em todo salto de zoom** (o cliente gosta de clique e
+    whoosh; a referência é mais seca, mas o pedido vale mais);
+  - saltos de zoom de 1,0 ↔ 1,18–1,25 a cada tela nova. Para o zoom não borrar, a fonte do vídeo é preparada em
+    1440×2560.
+
 ## As duas camadas de texto
 
 A referência tem só duas coisas escritas na tela:

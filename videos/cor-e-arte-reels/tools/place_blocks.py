@@ -113,17 +113,35 @@ def best_spot(stack, bw, bh, xs, ys):
 
 
 blocks = plan.get("blocks", [])
-ends = []
+placed = []  # (início, fim, x0, y0, x1, y1) dos blocos já posicionados
+PAD = 26
 for b in blocks:
     t0 = min(words[tk["w"]]["start"] for ln in b["lines"] for tk in ln["tokens"] if "w" in tk) - 0.05
     t1 = b.get("end") or words[b["to"]]["end"] + 0.4
     bw, bh, _ = measure(b)
+    if b.get("fixed"):
+        placed.append((t0, t1, b["x"], b["y"], b["x"] + bw, b["y"] + bh))
+        print(f"{b['id']:5s} {t0:5.2f}-{t1:5.2f}  {bw:4.0f}×{bh:3.0f}px  fixo em x {b['x']} y {b['y']}")
+        continue
+    # zona (faixa de altura) e lado: o bloco fica onde o fundo é mais escuro dentro dela, sem encostar nos blocos
+    # que estão na tela ao mesmo tempo (vários blocos se somam numa tela, como na referência)
+    z0, z1 = b.get("zone", [170, 1480])
+    side = b.get("side")
+    left, right, center = 60, int(W - 60 - bw), int((W - bw) / 2)
+    xs = {"left": [left], "right": [right], "center": [center]}.get(side, [left, center, right])
+    xs = [x for x in xs if x >= 20] or [max(20, center)]
+    ys = list(range(int(z0), int(max(z0, z1 - bh)) + 1, 20))
+    busy = [p for p in placed if p[0] < t1 - 0.02 and p[1] > t0 + 0.02]
+    ok = [(x, y) for x in xs for y in ys
+          if not any(x < p[4] + PAD and x + bw > p[2] - PAD and y < p[5] + PAD and y + bh > p[3] - PAD for p in busy)]
+    if not ok:
+        print(f"{b['id']}: sem lugar livre na zona {z0}-{z1}; usando a zona toda")
+        ok = [(x, y) for x in xs for y in ys]
     stack = frames(t0, t1)
-    xs = [60, int((W - bw) / 2), int(W - 60 - bw)] if bw < W - 120 else [int((W - bw) / 2)]
-    ys = list(range(180, int(1450 - bh), 20))
-    lum, x, y = best_spot(stack, bw, bh, xs, ys)
+    lum, x, y = min((best_spot(stack, bw, bh, [x], [y])[0], x, y) for x, y in ok)
+    placed.append((t0, t1, x, y, x + bw, y + bh))
     print(f"{b['id']:5s} {t0:5.2f}-{t1:5.2f}  {bw:4.0f}×{bh:3.0f}px  -> x {x:4d} y {y:4d}  brilho {lum:5.1f}")
-    if not keep and not b.get("fixed"):
+    if not keep:
         b["x"], b["y"], b["anchor"] = x, y, "left"
 
 C = plan.get("captions", {})

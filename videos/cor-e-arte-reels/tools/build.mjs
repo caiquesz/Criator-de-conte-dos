@@ -260,13 +260,16 @@ blocks.forEach((b, n) => {
   const anchor = b.anchor || "left";
   const pos = anchor === "right" ? `right:${W - b.x}px` : anchor === "center" ? `left:${b.x}px;transform:translateX(-50%)` : `left:${b.x}px`;
   blockMarkup.push(
-    `      <div id="${b.id}" class="clip block" data-start="${b.start}" data-duration="${r3(b.end - b.start)}" data-track-index="${4 + (n % 2)}"><div class="bk-in" style="${pos};top:${b.y}px">${lines}</div></div>`,
+    `      <div id="${b.id}" class="clip block" data-start="${b.start}" data-duration="${r3(b.end - b.start)}" data-track-index="${4 + (n % 2)}"><div class="bk-in" data-layout-allow-overlap style="${pos};top:${b.y}px">${lines}</div></div>`,
   );
+  // clique na entrada da palavra-chave (edit.blockClick: "key" põe em todo bloco; senão só onde tiver "click")
+  const firstKey = b.toks.filter((t) => t.s === "key").sort((p, q) => p.appear - q.appear)[0];
+  if (edit.blockClick === "key" && firstKey && !b.toks.some((t) => t.click)) cue("click", firstKey.appear + 0.06, edit.clickVol);
   for (const tk of b.toks) {
     blockScript.push(
       `      tl.fromTo("#${tk.kid}", { opacity: 0 }, { opacity: 1, duration: ${edit.blockFade ?? 0.18}, ease: "none", immediateRender: false }, ${tk.appear});`,
     );
-    if (tk.click) cue("click", tk.appear + 0.06);
+    if (tk.click) cue("click", tk.appear + 0.06, edit.clickVol);
   }
 });
 

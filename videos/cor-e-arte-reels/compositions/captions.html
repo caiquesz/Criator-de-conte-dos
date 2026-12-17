@@ -24,17 +24,13 @@
       .kb .key { font-weight: 600; font-size: 80px; line-height: 0.95; letter-spacing: -0.05em; }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
-      <div id="cap-0" class="clip cap run" data-start="6.44" data-duration="2.52" data-track-index="0" style="top:1390px"><span class="cap-t"><span class="c" id="r0-20">daquelas</span> <span class="c" id="r0-21">peças</span> <span class="c" id="r0-22">que</span> <span class="c" id="r0-23">parecem</span><br><span class="c" id="r0-24">muito</span> <span class="c" id="r0-25">mais</span> <span class="c" id="r0-26">caras</span> <span class="c" id="r0-27">do</span> <span class="c" id="r0-28">que</span></span></div>
-      <div id="cap-1" class="clip cap run" data-start="8.96" data-duration="0.74" data-track-index="1" style="top:1250px"><span class="cap-t"><span class="c" id="r1-29">realmente</span> <span class="c" id="r1-30">são</span></span></div>
-      <div id="cap-2" class="clip cap run" data-start="9.7" data-duration="2.36" data-track-index="0" style="top:1390px"><span class="cap-t"><span class="c" id="r2-31">e</span> <span class="c" id="r2-32">o</span> <span class="c" id="r2-33">melhor</span> <span class="c" id="r2-34">é</span> <span class="c" id="r2-35">que</span> <span class="c" id="r2-36">você</span> <span class="c" id="r2-37">pode</span><br><span class="c" id="r2-38">usar</span> <span class="c" id="r2-39">no</span> <span class="c" id="r2-40">sofá</span></span></div>
-      <div id="cap-3" class="clip cap run" data-start="12.06" data-duration="0.68" data-track-index="1" style="top:1390px"><span class="cap-t"><span class="c" id="r3-41">na</span> <span class="c" id="r3-42">cama</span></span></div>
-      <div id="cap-4" class="clip cap run" data-start="12.74" data-duration="2.01" data-track-index="0" style="top:1390px"><span class="cap-t"><span class="c" id="r4-43">naquela</span> <span class="c" id="r4-44">poltrona</span> <span class="c" id="r4-45">ou</span> <span class="c" id="r4-46">até</span> <span class="c" id="r4-47">nas</span><br><span class="c" id="r4-48">cadeiras</span></span></div>
+
   </div>
   <script>
     (function () {
       // legendas: fade curto na entrada (ref A) e corte seco na saída
       const tl = gsap.timeline({ paused: true });
-      const cues = [["r0-20",6.44],["r0-21",6.88],["r0-22",7.18],["r0-23",7.34],["r0-24",7.82],["r0-25",8.08],["r0-26",8.34],["r0-27",8.72],["r0-28",8.84],["r1-29",8.96],["r1-30",9.3],["r2-31",9.7],["r2-32",9.8],["r2-33",9.9],["r2-34",10.18],["r2-35",10.4],["r2-36",10.5],["r2-37",10.7],["r2-38",10.96],["r2-39",11.22],["r2-40",11.4],["r3-41",12.06],["r3-42",12.2],["r4-43",12.74],["r4-44",13.04],["r4-45",13.62],["r4-46",13.8],["r4-47",14.02],["r4-48",14.22]];
+      const cues = [];
       for (const [id, t] of cues) tl.set("#" + id, { opacity: 1 }, t);
       const fades = [];
       for (const [id, t] of fades) tl.fromTo("#" + id + " .cap-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none", immediateRender: false }, t);
