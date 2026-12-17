@@ -314,6 +314,22 @@ página aguenta uma entrega por vez.
   textos pequenos começando no #BE9D62, porque o dourado claro do começo some no fundo claro); "AGENDE SUA /
   AVALIAÇÃO" com 132 px de uma linha à outra (era 152): mais junto que isso, o til do "Ã" encosta no "S" de cima e
   parece um "Ş".
+- **"Menos é mais" (17/12, `projetos/menos-e-mais/`):** chegou sem tema, sem observação e sem música (2026, a virada da
+  harmonização corporal: "saiu o volume, entrou a proporção"). Editado no padrão do Preenchimento v3 sem perguntar:
+  - **takes uniformes**: ela sentada na poltrona branca, 11 takes com corte seco; o celular mudou o balanço de branco
+    entre eles (na parede da direita, azul − vermelho de −0,2 a +18,6 e brilho de 166 a 180). Ganho por canal por take
+    até a mediana dos takes, medido na parede (`PAREDE` no `montar_video.py`); depois, todos a 1–2 do alvo;
+  - **veio a 16,7 quadros/s** (exportado pelo CapCut/Dreamina: `DreaminaMetaInfo`, `te_is_reencode`): 42% dos quadros
+    repetidos a 30. O movimento fica como ela mandou; se ela puder, exportar a 30;
+  - P&B de "exagero" até o corte dela (26,48–30,13 s); o "2026" do começo contando (2000→2026) em bege;
+  - **fundo todo claro** (poltrona branca, blazer bege, parede clara): a letra branca sem sombra só lê bem sobre o
+    cabelo dela. Ficou o padrão dela (é o da referência de blazer branco), mas o número bege passou para Roboto 300 (a
+    100 sumia) e a entrelinha das maiúsculas com acento na 2ª linha abriu para 0,96 (o Ú de GLÚTEA e o Ô de HARMÔNICA
+    quase encostavam na linha de cima com 0,92);
+  - **o motion final (3ª versão) no fim**, entrando em 0,4 s por cima do último take, logo depois da fala (no lugar do
+    chamado e da assinatura do Preenchimento): o vídeo dele numa camada (`compositions/motion-fim.html`) e o som dele
+    como efeito (`assets/sfx/motion-final.mp3`, vol 2,0 × `volume_efeitos` 0,5); a voz vai de `assets/video/voz.wav`
+    (o original mais silêncio) e a música (Airport Lounge, a do Verão) continua por baixo do cartão até o fim.
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
