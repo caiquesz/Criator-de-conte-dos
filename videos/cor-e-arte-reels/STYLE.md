@@ -49,6 +49,15 @@ O cliente achou a v4 "esparramada" e desproporcional em três pontos. Regras da�
 - **Preço**: "apenas" vai **embaixo** do valor, centralizado e encostado ("R$35,00" / "apenas"), não em cima e longe.
 - Números na serifada com algarismos alinhados (`lining-nums`), para nada descer abaixo da linha.
 
+## Posição: centralizado ou no fundo mais escuro
+
+- **Centralizado** (`"center": true` no plano): todo bloco no meio da largura e no meio da área visível do Reels
+  (y ≈ 830). Escolha do cliente no **beira cama** (tecido xadrez colorido, fundo médio: o branco aparece).
+  Bloco que encostaria nos botões sobe um pouco; se ainda não couber, diminui.
+- **No fundo mais escuro** (padrão do `place_blocks.py`): para produto muito claro (almofadas de tecido cru), onde
+  o meio da tela é quase branco e apaga as palavras finas. Medir antes: brilho médio do fundo no centro acima de
+  ~170 (0–255) pede o fundo mais escuro, ou sombra mais forte.
+
 ## Margens do Instagram (área segura)
 
 Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do Reels**. Todo texto fica dentro de:

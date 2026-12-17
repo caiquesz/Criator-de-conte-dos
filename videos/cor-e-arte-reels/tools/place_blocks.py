@@ -157,9 +157,30 @@ for b in blocks:
     if b.get("fixed") and not fits(b["x"], b["y"], bw, bh):
         print(f"{b['id']}: posição fixa fora da área segura; reposicionando")
         b.pop("fixed")
-    if b.get("fixed"):
+    if b.get("fixed") and not plan.get("center"):
         placed.append((t0, t1, b["x"], b["y"], b["x"] + bw, b["y"] + bh))
         print(f"{b['id']:5s} {t0:5.2f}-{t1:5.2f}  {bw:4.0f}×{bh:3.0f}px  fixo em x {b['x']} y {b['y']}")
+        continue
+    if plan.get("center"):
+        # "center": true no plano (pedido do cliente no beira cama): bloco no meio da largura e no meio da área
+        # visível do Reels (entre o topo e a legenda do post). Se encostar nos botões, sobe; se ainda assim não
+        # couber, diminui o bloco inteiro na mesma proporção.
+        cy = (SAFE["top"] + SAFE["bottom"]) / 2
+        for _ in range(12):
+            x, y = int((W - bw) / 2), int(cy - bh / 2)
+            if fits(x, y, bw, bh) and not on_face(x, y, bw, bh, t0, t1):
+                break
+            up = int(SAFE["btn_y"] - BUF - bh)  # base do bloco acima dos botões
+            if up >= SAFE["top"] + BUF and fits(x, up, bw, bh) and not on_face(x, up, bw, bh, t0, t1):
+                y = up
+                break
+            shrink(b, 0.94)
+            bw, bh, _ = measure(b)
+        placed.append((t0, t1, x, y, x + bw, y + bh))
+        print(f"{b['id']:5s} {t0:5.2f}-{t1:5.2f}  {bw:4.0f}×{bh:3.0f}px  -> centralizado x {x:4d} y {y:4d}")
+        if not keep:
+            b["x"], b["y"], b["anchor"] = x, y, "left"
+            b.pop("fixed", None)
         continue
     # zona (faixa de altura) e lado: o bloco fica onde o fundo é mais escuro dentro dela, sem encostar nos blocos
     # que estão na tela ao mesmo tempo (vários blocos se somam numa tela, como na referência)
