@@ -33,7 +33,7 @@ CAPTIONS = [
     (B, 9, 11, "base", "que fica até"),
     (B, 12, 13, "base", "difícil escolher."),
     (C_, 0, 4, "base", "Ele tem o tamanho de"),
-    (C_, 5, 8, "stack", [(5, "80 cm x 1,5 m", "big")], 0.1),
+    (C_, 5, 8, "stack", [(5, "0,80 x 1,5", "big")], 0.1),
     (C_, 9, 12, "base", "e ele é perfeito"),
     (C_, 13, 16, "base", "para colocar na lateral"),
     (C_, 17, 18, "base", "da cama"),
@@ -52,6 +52,6 @@ CAPTION_Y_BY_INDEX = {0: 1540, 1: 1540, 3: 1540, 4: 1540,          # gancho: fai
                       5: 700, 6: 420, 7: 1500, 8: 1500, 9: 1500,     # b-roll da pilha: dobras escuras / sombra embaixo da mesa
                       10: 1540, 12: 940, 13: 940, 14: 940, 15: 900, 16: 860,   # tapete aberto: listras, longe do rosto
                       17: 1260, 18: 1260}                            # CTA: abaixo do rosto
-_SY = {2: 1490, 11: 1180, 19: 1480}
+_SY = {2: 1490, 11: 1080, 19: 1480}   # 11: medida subida a pedido do cliente
 STACK_DY_BY_INDEX = {i: y - STACK_C0 for i, y in _SY.items()}
 SMALL_DY_BY_INDEX = {19: -48}   # CTA: "COMENTA AQUI EMBAIXO" mais perto de "beira cama" (pedido do cliente)
