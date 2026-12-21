@@ -49,7 +49,7 @@ SFX = []
 SFX_MUTE = {}
 STACK_C0 = 1085
 # Legendas: branco + sombra suave (SOFT_SHADOW=1 SHADOW_ALPHA=40 SHADOW_BLUR=9) - escolhido pelo cliente so neste video (cenas muito claras)
-CAPTION_Y_BY_INDEX = {0: 1540, 1: 1540, 3: 1540, 4: 1540,          # gancho: faixa mais escura embaixo (prateleira/chao)
+CAPTION_Y_BY_INDEX = {0: 1540, 1: 1540, 3: 960, 4: 960,          # gancho: faixa mais escura embaixo (prateleira/chao)
                       5: 700, 6: 420, 7: 1500, 8: 1500, 9: 1500,     # b-roll da pilha: dobras escuras / sombra embaixo da mesa
                       10: 1540, 12: 940, 13: 940, 14: 940, 15: 900, 16: 860,   # tapete aberto: listras, longe do rosto
                       17: 1260, 18: 1260}                            # CTA: abaixo do rosto
