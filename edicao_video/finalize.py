@@ -20,6 +20,7 @@ EDL (alem do que o render_video usa):
   STACK_DY_BY_INDEX  {i: dy}     centro do stack = STACK_C0 (1085) + dy
   STACK_EM_BY_INDEX  {i: em}     tamanho da palavra grande
   SMALL_DY_BY_INDEX  {i: dy}     aproxima/afasta a linha pequena da palavra grande (padrao -75)
+  SMALL2_DY_BY_INDEX {i: dy}     desloca a linha pequena de baixo (small2); negativo aproxima da palavra grande
   TBOX_Y (centro do bloco), TBOX_EM (46)
   STACK_SFX {"small": "click", "big": "pop", "small2": "click"}; SFX [(t_timeline, nome, ganho_dB)]; SFX_MUTE {i: True}
   WORD_FIX {take: {"s12": 3.40, "e12": 3.80}}   corrige inicio (s) / fim (e) de palavras do whisper
@@ -129,6 +130,7 @@ def main():
     CY = getattr(edl, "CAPTION_Y_BY_INDEX", {}); SDY = getattr(edl, "STACK_DY_BY_INDEX", {})
     SEM = getattr(edl, "STACK_EM_BY_INDEX", {}); C0 = getattr(edl, "STACK_C0", 1085)
     SMALL_DY = getattr(edl, "SMALL_DY_BY_INDEX", {})  # centro da linha pequena em relacao ao centro do stack (padrao -75)
+    SMALL2_DY = getattr(edl, "SMALL2_DY_BY_INDEX", {})  # deslocamento da linha pequena de baixo (padrao 0)
     STACK_SFX = getattr(edl, "STACK_SFX", {"small": "click", "big": "pop", "small2": "click"})
     MUTE = getattr(edl, "SFX_MUTE", {}) or {}
     TBOX_Y = getattr(edl, "TBOX_Y", 1130); TBOX_EM = getattr(edl, "TBOX_EM", 46)
@@ -172,7 +174,7 @@ def main():
                 ta = max(st, t_of(take, w) - lead)
                 if role in ("small", "small2"):
                     capm = fs.cap * SMALL_EM / fs.upm
-                    sb = (C + SMALL_DY.get(i, -75) + capm / 2) if role == "small" else (b_base + fg.desc * em / fg.upm + 40 + capm)
+                    sb = (C + SMALL_DY.get(i, -75) + capm / 2) if role == "small" else (b_base + fg.desc * em / fg.upm + 40 + capm + SMALL2_DY.get(i, 0))
                     ev.append((ta, en, "Small", f"{{\\an5\\pos(540,{fs.an5_y(sb, SMALL_EM):.1f})\\fsp{SMALL_SP:g}\\fad(80,0)}}{esc(txt)}"))
                     d["small" if role == "small" else "small2"] = txt
                     d["small_w"] = round(fs.width(txt, SMALL_EM, SMALL_SP))

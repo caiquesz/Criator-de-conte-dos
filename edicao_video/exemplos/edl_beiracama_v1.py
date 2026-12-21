@@ -25,7 +25,7 @@ CAPTIONS = [
     (A, 0, 4, "base", "Prepare-se para se apaixonar"),
     (A, 5, 6, "base", "pelas nossas"),
     (A, 7, 8, "stack", [(7, "novas cores", "big")], 0.1),
-    (A, 9, 16, "stack", [(9, "DO NOSSO", "small"), (11, "beira cama", "big"), (13, "DE LINHA COM BICO", "small2")], 0.1),   # destaque pedido pelo cliente
+    (A, 11, 16, "stack", [(11, "beira cama", "big"), (13, "DE LINHA COM BICO", "small2")], 0.1),   # destaque pedido pelo cliente, sem "do nosso" ("novas cores" fica na tela durante o "do nosso")
     (B, 0, 1, "base", "Recebemos reposição"),
     (B, 2, 5, "base", "em todas essas cores,"),
     (B, 6, 8, "base", "são tantas opções"),
@@ -53,6 +53,7 @@ CAPTION_Y_BY_INDEX = {0: 1340, 1: 1340,                              # gancho
                       4: 700, 5: 420, 6: 1340, 7: 1340, 8: 1340,     # b-roll da pilha
                       9: 1340, 11: 940, 12: 940, 13: 940, 14: 900, 15: 860,   # tapete aberto: longe do rosto
                       16: 1260, 17: 1260}                            # CTA: abaixo do rosto
-_SY = {2: 1300, 3: 840, 10: 1080, 18: 1250}   # 3: "beira cama de linha com bico" em destaque no centro; 10: medida
+_SY = {2: 1300, 3: 900, 10: 1080, 18: 1250}   # 3: "beira cama de linha com bico" em destaque no centro; 10: medida
 STACK_DY_BY_INDEX = {i: y - STACK_C0 for i, y in _SY.items()}
 SMALL_DY_BY_INDEX = {18: -48}   # CTA: "COMENTA AQUI EMBAIXO" mais perto de "beira cama" (pedido do cliente)
+SMALL2_DY_BY_INDEX = {3: -45}   # "DE LINHA COM BICO" mais perto de "beira cama" (pedido do cliente)
