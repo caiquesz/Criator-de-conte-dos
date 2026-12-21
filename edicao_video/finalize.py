@@ -46,6 +46,9 @@ SHADOW_ALPHA = os.environ.get("SHADOW_ALPHA", "60")   # hex: 00 opaco .. FF invi
 SHADOW_BLUR = os.environ.get("SHADOW_BLUR", "10")
 SOFT_SHADOW = os.environ.get("SOFT_SHADOW", "0") == "1"   # sombra difusa (sem contorno) so para videos muito claros
 SFX_DB = {"click": -2.0, "pop": -1.0, "key": -4.0}
+NO_SFX = os.environ.get("NO_SFX", "0") == "1"           # sem efeitos sonoros (tambem: SFX_OFF = True na EDL)
+CRF = os.environ.get("CRF", "17")
+MAXRATE = os.environ.get("MAXRATE", "20M")               # teto de bitrate: arquivo leve e compativel com celular
 FONT_FILES = {"Manrope ExtraBold": "ManropeExtraBold.ttf", "Manrope SemiBold": "ManropeSemiBold.ttf",
               "Instrument Serif": "InstrumentSerif-Regular.ttf"}
 
@@ -251,6 +254,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     # ---------- audio: narracao + SFX ----------
     a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", src_video, "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"],
                                      capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+    if NO_SFX or getattr(edl, "SFX_OFF", False):
+        hits = []
     cache = {}
     for h in hits:
         t, name = h[0], h[1]; g = h[2] if len(h) > 2 else SFX_DB.get(name.split("_")[0], 0.0)
@@ -266,8 +271,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     print(f"peak {20 * np.log10(pk + 1e-9):.1f} dBFS")
     raw = stem + "_mix.f32"; a.astype(np.float32).tofile(raw)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src_video, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw,
-                    "-map", "0:v", "-map", "1:a", "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "16",
-                    "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out],
+                    "-map", "0:v", "-map", "1:a", "-map_metadata", "-1", "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", CRF,
+                    "-maxrate", MAXRATE, "-bufsize", str(int(MAXRATE.rstrip("M")) * 2) + "M", "-g", "60",
+                    "-pix_fmt", "yuv420p", "-profile:v", "high", "-level:v", "4.1",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2", "-movflags", "+faststart", out],
                    check=True)
     os.remove(raw)
     print("FINAL", out)

@@ -54,6 +54,11 @@ As pastas `fonts/` e `sfx/` são geradas pelo `setup.sh` e não vão para o git.
 - Click na linha pequena.
 - Pop na palavra grande.
 - Teclado no texto digitado.
+- Para um vídeo sem efeitos sonoros, use `SFX_OFF = True` na EDL ou `NO_SFX=1` no `finalize` (o beira cama saiu assim a pedido do cliente).
+
+**Encode final**
+- x264 High, nível 4.1, `CRF` 17 com teto `MAXRATE` de 20M; AAC 192k 48 kHz estéreo.
+- O teto deixa o arquivo com cerca de 50 MB por 20 s, mais leve para tocar no celular e no app.
 
 **Posicionamento**
 - Nunca cobrir rosto.

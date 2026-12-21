@@ -43,7 +43,8 @@ CAPTIONS = [
     (D, 4, 5, "base", "sobre ele?"),
     (D, 6, 10, "stack", [(6, "COMENTA AQUI EMBAIXO", "small"), (9, "beira cama", "big")], 0.1),
 ]
-STACK_SFX = {"small": "click", "big": "pop", "small2": "click"}
+STACK_SFX = {}
+SFX_OFF = True   # cliente pediu sem efeitos sonoros
 SFX = []
 SFX_MUTE = {}
 STACK_C0 = 1085
