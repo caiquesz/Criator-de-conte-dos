@@ -355,6 +355,20 @@ página aguenta uma entrega por vez.
     linha do bloco), **o "2026" do fim contando** como o do começo e **MENOS É MAIS palavra por palavra** na hora em
     que ela fala, no lugar de cada uma.
 
+- **"Bioestimulador de colágeno" (21/12, `projetos/bioestimulador/`):** chegou com o tema e sem destaque, observação nem
+  música; editado sem perguntar no padrão do "Menos é mais" v3 (scripts copiados de lá e adaptados). O que mudou:
+  - **ela em pé** (blazer bege, blusa branca, iPad na mão, na frente da estante iluminada): a 1159 px o texto cairia no
+    iPad e nas mãos. `Y_TEXTO` 1020, logo abaixo do queixo, onde o cabelo dela é a parte escura do quadro; a lista de 5
+    linhas do gancho começa logo abaixo do queixo (no zoom de 1,45x com o rosto a 32% da altura);
+  - **3 takes só** (8,5 s de frente, 2,8 s de lado no corredor do espelho, 29 s de frente): os planos aberto e fechado
+    alternam por frase com zooms meus em corte seco (6, de 1,45x e 2,1x), e cada volta ao aberto ganha o whoosh dos
+    cortes dela. Zoom que cai no começo do P&B fica só com o grave (sem o whoosh-rapido);
+  - **a gramática do texto:** o que não funciona riscado (CREMES / ÁGUA / COLÁGENO EM PÓ / TREINO no "nada";
+    RECEITINHAS; CREME / TREINO / OU DIETA, uma por linha: "CREME TREINO" sem a vírgula parecia uma palavra só), a solução
+    sublinhada (É O ESTÍMULO palavra por palavra, E SUSTENTAÇÃO); P&B do problema ("frustração" até "na mesma
+    intensidade") e a cor voltando com a solução ("O que existe é o estímulo");
+  - exportado do CapCut/Dreamina a 16,2 quadros/s (46% dos quadros repetidos a 30).
+
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,
