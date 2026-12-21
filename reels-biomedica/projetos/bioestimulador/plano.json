@@ -15,6 +15,11 @@
  "transicoes": [],
  "extras": [
   {
+   "id": "grafico-bio",
+   "src": "compositions/grafico-bio.html",
+   "z": 6
+  },
+  {
    "id": "legendas-bio",
    "src": "compositions/legendas-bio.html",
    "z": 7
@@ -31,6 +36,11 @@
    "t": 1.9,
    "som": "click-agudo",
    "vol": 0.7
+  },
+  {
+   "t": 2.6666666666666665,
+   "som": "whoosh",
+   "vol": 0.45
   },
   {
    "t": 4.06,
@@ -58,26 +68,6 @@
    "vol": 0.55
   },
   {
-   "t": 7.62,
-   "som": "lapis",
-   "vol": 0.4
-  },
-  {
-   "t": 7.7,
-   "som": "lapis",
-   "vol": 0.4
-  },
-  {
-   "t": 7.78,
-   "som": "lapis",
-   "vol": 0.4
-  },
-  {
-   "t": 7.86,
-   "som": "lapis",
-   "vol": 0.4
-  },
-  {
    "t": 8.5,
    "som": "whoosh",
    "vol": 0.45
@@ -98,74 +88,24 @@
    "vol": 0.45
   },
   {
-   "t": 12.123,
+   "t": 12.32,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 16.523,
    "som": "whoosh-rapido",
    "vol": 0.55
   },
   {
-   "t": 12.32,
-   "som": "tique",
-   "vol": 0.7
-  },
-  {
-   "t": 12.39,
-   "som": "tique",
-   "vol": 0.7
-  },
-  {
-   "t": 12.46,
-   "som": "tique",
-   "vol": 0.7
-  },
-  {
-   "t": 12.53,
-   "som": "tique",
-   "vol": 0.7
-  },
-  {
-   "t": 12.6,
-   "som": "tique",
-   "vol": 0.7
-  },
-  {
-   "t": 12.67,
-   "som": "tique",
-   "vol": 0.7
-  },
-  {
-   "t": 12.74,
-   "som": "tique",
-   "vol": 0.7
-  },
-  {
-   "t": 12.82,
-   "som": "click-agudo",
-   "vol": 0.7
-  },
-  {
-   "t": 14.92,
-   "som": "click-agudo",
-   "vol": 0.7
-  },
-  {
-   "t": 16.666666666666668,
+   "t": 18.733333333333334,
    "som": "whoosh",
    "vol": 0.45
-  },
-  {
-   "t": 17.8,
-   "som": "click-agudo",
-   "vol": 0.7
   },
   {
    "t": 19.66,
    "som": "click-agudo",
    "vol": 0.7
-  },
-  {
-   "t": 20.8,
-   "som": "lapis",
-   "vol": 0.4
   },
   {
    "t": 22.21,
@@ -223,14 +163,9 @@
    "vol": 0.6
   },
   {
-   "t": 31.08,
+   "t": 31.3,
    "som": "click-agudo",
    "vol": 0.6
-  },
-  {
-   "t": 31.36,
-   "som": "lapis",
-   "vol": 0.35
   },
   {
    "t": 31.789,
@@ -248,9 +183,9 @@
    "vol": 0.7
   },
   {
-   "t": 35.789,
-   "som": "whoosh-rapido",
-   "vol": 0.55
+   "t": 35.93333333333333,
+   "som": "whoosh",
+   "vol": 0.45
   },
   {
    "t": 37.2,
@@ -259,8 +194,13 @@
   },
   {
    "t": 37.88,
-   "som": "lapis",
-   "vol": 0.35
+   "som": "brilho",
+   "vol": 0.6
+  },
+  {
+   "t": 38.356,
+   "som": "whoosh-rapido",
+   "vol": 0.55
   },
   {
    "t": 40.54666666666667,
@@ -270,7 +210,7 @@
  ],
  "volume_efeitos": 0.5,
  "trilha": {
-  "src": "assets/musica/Airport_Lounge.mp3",
+  "src": "assets/musica/airport-bio.mp3",
   "inicio_trilha": 0.0,
   "fade_in": 0.5,
   "fade_out": 2.0

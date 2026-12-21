@@ -368,6 +368,19 @@ página aguenta uma entrega por vez.
     sublinhada (É O ESTÍMULO palavra por palavra, E SUSTENTAÇÃO); P&B do problema ("frustração" até "na mesma
     intensidade") e a cor voltando com a solução ("O que existe é o estímulo");
   - exportado do CapCut/Dreamina a 16,2 quadros/s (46% dos quadros repetidos a 30).
+  **2ª versão ("não gostei desses riscos em várias frases; pode deixar em alguma para algo mais dramático, mas em todas
+  ficou enjoativo"; "desça as legendas um pouco"; "use muito sua criatividade, todos estão ficando muito iguais"):**
+  - **um recurso de ênfase não se repete pelo vídeo todo.** O risco ficou num momento só, o mais dramático (no P&B:
+    "Não existe / CREME / TREINO / OU DIETA") e o sublinhado saiu. Cada palavra que pesa ganhou um jeito próprio de
+    entrar: a lista do gancho trocando no lugar, uma palavra grande por vez; VISÍVEL saindo do desfoque; SILENCIOSO
+    letra por letra e sem som; FRUSTRAÇÃO e É O ESTÍMULO grandes;
+  - **cada vídeo com uma ideia que é só dele, tirada da fala:** aqui, o gráfico do colágeno em linha branca fina
+    (`compositions/grafico-bio.html`, desenhado com `stroke-dashoffset` e `pathLength="1"`), subindo até o "25 anos" e
+    caindo devagar na frase seguinte; no fim, a queda apagada e uma linha nova subindo no "Ele devolve". Sem números no
+    eixo da produção (é o desenho do que ela diz). O gráfico fica entre o queixo e a legenda, só no plano aberto, e a
+    legenda no tempo dele tem uma linha só. E a música conta junto: abafada no P&B, limpa quando a cor volta
+    (`preparar_musica.py`);
+  - texto 90 px mais baixo (`Y_TEXTO` 1110); abre fechado no rosto e abre no "eu já sei".
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 

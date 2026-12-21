@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Roboto Ref"; font-weight: 100; src: url("assets/fonts/Roboto-100.woff2") format("woff2"); }
+    @font-face { font-family: "Roboto Ref"; font-weight: 300; src: url("assets/fonts/Roboto-300.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #graf { position: absolute; left: 130px; top: 840px; width: 820px; height: 220px; opacity: 0; }
+    #graf svg { display: block; overflow: visible; }
+    #graf text { font-family: "Roboto Ref"; fill: #FFFFFF; }
+    .eixo { font-weight: 300; font-size: 28px; letter-spacing: -0.02em; }
+    .eixo.destaque { font-size: 32px; }
+    .nome { font-weight: 300; font-size: 28px; letter-spacing: 0.14em; }
+    #g-base, #g-subida, #g-queda, #g-volta { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+    #g-subida, #g-queda, #g-volta { opacity: 0; }
+    #g-marcas, #g-nome, #g-guia, #g-pico, #g-25, #g-ini, #g-fim { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="grafico-bio" data-width="1080" data-height="1920">
+    <div id="graf"><svg width="820" height="220" viewBox="0 0 820 220">
+      <line id="g-base" x1="40" y1="175" x2="780" y2="175" stroke="#FFFFFF" stroke-width="2" pathLength="1"/>
+      <g id="g-marcas"><line x1="80" y1="175" x2="80" y2="183" stroke="#FFFFFF" stroke-width="2"/><text x="80" y="215" text-anchor="middle" class="eixo">20</text><line x1="280" y1="175" x2="280" y2="183" stroke="#FFFFFF" stroke-width="2"/><text x="280" y="215" text-anchor="middle" class="eixo">30</text><line x1="480" y1="175" x2="480" y2="183" stroke="#FFFFFF" stroke-width="2"/><text x="480" y="215" text-anchor="middle" class="eixo">40</text><line x1="680" y1="175" x2="680" y2="183" stroke="#FFFFFF" stroke-width="2"/><text x="680" y="215" text-anchor="middle" class="eixo">50</text></g>
+      <text id="g-nome" x="40" y="22" class="nome">COLÁGENO</text>
+      <g id="g-velha">
+        <path id="g-subida" d="M40.0,67.0 C46.7,65.2 66.7,59.6 80.0,56.2 C93.3,52.8 103.3,49.5 120.0,46.8 C136.7,44.0 170.0,41.1 180.0,40.0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+        <path id="g-queda" d="M180.0,40.0 C190.0,41.1 220.0,44.0 240.0,46.8 C260.0,49.5 276.7,52.6 300.0,56.2 C323.3,59.8 350.0,63.8 380.0,68.3 C410.0,72.8 446.7,78.5 480.0,83.2 C513.3,87.9 546.7,92.2 580.0,96.7 C613.3,101.2 646.7,106.2 680.0,110.2 C713.3,114.2 763.3,119.2 780.0,121.0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+        <line id="g-guia" x1="180" y1="52.0" x2="180" y2="175" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 7"/>
+        <circle id="g-pico" cx="180" cy="40.0" r="9" fill="#FFFFFF"/>
+      </g>
+      <text id="g-25" x="180" y="215" text-anchor="middle" class="eixo destaque">25 anos</text>
+      <circle id="g-ini" cx="480" cy="83.19999999999999" r="7" fill="#FFFFFF"/>
+      <path id="g-volta" d="M480.0,83.2 C490.0,81.8 520.0,77.8 540.0,75.1 C560.0,72.4 580.0,69.5 600.0,67.0 C620.0,64.5 640.0,62.0 660.0,60.2 C680.0,58.5 700.0,57.3 720.0,56.2 C740.0,55.1 770.0,54.0 780.0,53.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+      <circle id="g-fim" cx="780" cy="53.5" r="9" fill="#FFFFFF"/>
+    </svg></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 46 }, 0);
+    tl.set("#graf", {opacity:1}, 11.6);
+    tl.fromTo("#g-base", {strokeDashoffset:1}, {strokeDashoffset:0, duration:0.5, ease:"power2.out", immediateRender:false}, 11.6);
+    tl.fromTo(["#g-nome", "#g-marcas"], {opacity:0}, {opacity:0.9, duration:0.3, ease:"none", immediateRender:false}, 11.75);
+    tl.set("#g-subida", {opacity:1}, 11.7);
+    tl.fromTo("#g-subida", {strokeDashoffset:1}, {strokeDashoffset:0, ease:"none", immediateRender:false, duration:0.62}, 11.7);
+    tl.fromTo(["#g-pico", "#g-25"], {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 12.32);
+    tl.fromTo("#g-guia", {opacity:0}, {opacity:0.7, duration:0.3, ease:"none", immediateRender:false}, 12.42);
+    tl.set("#g-queda", {opacity:1}, 13.3);
+    tl.fromTo("#g-queda", {strokeDashoffset:1}, {strokeDashoffset:0, ease:"none", immediateRender:false, duration:3.32}, 13.3);
+    tl.set("#graf", {opacity:0}, 16.667);
+    tl.set(["#g-base", "#g-subida", "#g-queda"], {strokeDashoffset:0}, 35.933);
+    tl.set("#g-velha", {opacity:0.35}, 35.933);
+    tl.set("#g-25", {opacity:0}, 35.933);
+    tl.fromTo("#graf", {opacity:0}, {opacity:1, duration:0.25, ease:"none", immediateRender:false}, 35.933);
+    tl.fromTo("#g-ini", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 36.32);
+    tl.set("#g-volta", {opacity:1}, 36.32);
+    tl.fromTo("#g-volta", {strokeDashoffset:1}, {strokeDashoffset:0, ease:"power1.out", immediateRender:false, duration:1.56}, 36.32);
+    tl.fromTo("#g-fim", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 37.88);
+    tl.set("#graf", {opacity:0}, 38.5);
+    window.__timelines["grafico-bio"] = tl;
+  </script>
+</template>
