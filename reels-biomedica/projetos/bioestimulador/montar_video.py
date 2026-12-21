@@ -30,6 +30,9 @@ colágeno que entra por cima dela (montar_plano.py), que fica no plano aberto (n
     silencioso";
   - aberto em "Ele devolve toda a firmeza e sustentação" (a 2ª vez do gráfico) e fechado (2,1x) no "que você vem
     perdendo ao longo dos anos" até o fim.
+
+3ª versão ("o zoom ficou muito agressivo, ficou muito focado no rosto dela"; o gráfico saiu): abre no plano aberto,
+e os zooms são leves (1,2x; 1,35x no "frustração" e no fecho), com o rosto na altura em que já estava.
 """
 import subprocess
 import tempfile
@@ -52,13 +55,14 @@ W4, H4, W, H = 2160, 3840, 1080, 1920
 # quadro). O recorte do 4K tem 18k × 32k px (9:16 exato); o rosto, medido com o YuNet no take (mediana), fica no meio
 # da largura e na altura pedida. O corte cai 1 quadro antes da palavra.
 ZOOMS = [
-    (0, 80, 57, (0.4738, 0.3540), 0.31),       # 2ª versão: abre fechado no "Quando o assunto é colágeno" (2,1x)
-    (218, 255, 83, (0.4886, 0.3551), 0.33),    # "e nada resolveu" (7,32 s) até o corte dela: 1,45x
-    (500, 562, 83, (0.5641, 0.3581), 0.33),    # "É gradual, silencioso" (16,72 s) até o "e não depende": 1,45x
-    (666, 694, 57, (0.5107, 0.3514), 0.31),    # "frustração" (22,24 s, P&B) até o "Não existe": 2,1x
-    (770, 895, 83, (0.5023, 0.3467), 0.33),    # "que vai devolver..." (25,70 s, P&B) até o "O que existe": 1,45x
-    (958, 1078, 83, (0.5016, 0.3397), 0.33),   # "O bioestimulador..." (31,97 s) até o "Ele devolve": 1,45x
-    (1155, QUADROS, 57, (0.4973, 0.3432), 0.31),   # "que você vem perdendo ao longo dos anos" (38,56 s) até o fim: 2,1x
+    # 3ª versão ("o zoom ficou muito agressivo, muito focado no rosto"): 1,2x e 1,35x (eram 1,45x e 2,1x), com o rosto
+    # na mesma altura do plano aberto (35%): o quadro só chega um pouco mais perto, sem caçar o rosto
+    (218, 255, 100, (0.4886, 0.3551), 0.35),   # "e nada resolveu" (7,32 s) até o corte dela: 1,2x
+    (368, 500, 100, (0.5207, 0.3403), 0.35),   # "25 anos..." (12,32 s) até o "É gradual" (16,72 s): 1,2x
+    (666, 694, 89, (0.5107, 0.3514), 0.35),    # "frustração" (22,24 s, P&B) até o "Não existe": 1,35x
+    (770, 895, 100, (0.5023, 0.3467), 0.35),   # "que vai devolver..." (25,70 s, P&B) até o "O que existe": 1,2x
+    (958, 1078, 100, (0.5016, 0.3397), 0.35),  # "O bioestimulador..." (31,97 s) até o "Ele devolve": 1,2x
+    (1155, QUADROS, 89, (0.4973, 0.3432), 0.35),   # "que você vem perdendo ao longo dos anos" (38,56 s) até o fim: 1,35x
 ]
 COR_TAGS = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"]
 CODIFICAR = ["-c:v", "libx264", "-crf", "12", "-preset", "medium", "-g", "30", "-pix_fmt", "yuv420p", *COR_TAGS]

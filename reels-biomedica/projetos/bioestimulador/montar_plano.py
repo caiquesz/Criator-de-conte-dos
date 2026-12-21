@@ -1,6 +1,5 @@
 """Edição do "Bioestimulador de colágeno" (Dra. Nádia, 21/12).
-Escreve compositions/legendas-bio.html, compositions/grafico-bio.html, compositions/motion-fim.html, o plano.json e
-roda o gerar.py.
+Escreve compositions/legendas-bio.html, compositions/motion-fim.html, o plano.json e roda o gerar.py.
 
 Uso: python3 montar_video.py; python3 preparar_musica.py; python3 montar_plano.py   (na pasta do projeto)
 
@@ -23,6 +22,15 @@ iguais"). Este vídeo ganhou uma ideia só dele, que conta a fala:
   - o texto desceu 90 px (`Y_TEXTO` 1110, era 1020), sempre com o meio na mesma altura; o gráfico fica entre o queixo
     dela e a legenda, que no tempo dele tem uma linha só;
   - os planos (montar_video.py): abre fechado no rosto ("Quando o assunto é colágeno") e abre no "eu já sei".
+3ª versão (21/12: "não gostei dos gráficos"; "pode descer a legenda um pouco mais"; "o zoom ficou muito agressivo,
+muito focado no rosto dela"):
+  - **o gráfico saiu**: no lugar, "Por volta dos / 25 / ANOS" com o 25 contando (0→25) e "o corpo para de produzir /
+    COLÁGENO / na mesma intensidade"; no fim, "Ele devolve toda a / FIRMEZA / E SUSTENTAÇÃO" num bloco só, com o brilho
+    no "sustentação";
+  - o texto desceu mais 90 px (`Y_TEXTO` 1200);
+  - os zooms ficaram leves (montar_video.py) e o whoosh deles, mais baixo (0,45, o mesmo das voltas ao aberto).
+  Ficou da 2ª: o risco só no "creme, treino ou dieta", a lista trocando no lugar, VISÍVEL do desfoque, SILENCIOSO letra
+  por letra, a música abafada no P&B.
 """
 import json
 import re
@@ -45,7 +53,7 @@ for w in ws:
     w["s"] = round(max(inicio_corrigido(w["s"], trechos), ant + 0.06), 3)
     ant = w["s"]
 TEXTO = {}
-CONTA = {}                           # palavra → (de, até, duração): nenhum número contando nesta versão
+CONTA = {30: (0, 25, 0.5)}           # palavra → (de, até, duração): o "25 anos" (3ª versão, no lugar do gráfico)
 
 # ── os blocos: cada um, uma lista de linhas (tipo, primeira palavra, última palavra[, opções]) ──────────────────────
 #   f: fina (a fala)   m: maiúscula fina   b: maiúscula mais cheia (Roboto 300)   n: número contando; tudo branco
@@ -60,29 +68,30 @@ BLOCOS = [
     [("b", 13, 15, {"grande": True})], [("b", 16, 16, {"grande": True})],
     [("b", 17, 18, {"grande": True}), ("f", 19, 19)],                              # E NADA / resolveu. (o zoom in)
     [("f", 20, 21), ("b", 22, 22)],                                                # Existe um / MOTIVO
-    [("f", 23, 25), ("m", 26, 26, {"desfoca": True})],                             # só não é / VISÍVEL
-    # o gráfico (uma linha de legenda por vez, embaixo dele)
-    [("f", 27, 31)], [("f", 32, 36)], [("f", 37, 40)],
-    [("f", 41, 42), ("m", 43, 43, {"letras": True})],                              # É gradual, / SILENCIOSO
-    [("f", 44, 47, {"aparece": 18.92}), ("m", 48, 48), ("f", 49, 53)],             # ... / RECEITINHAS / ... (o
+    [("f", 23, 25), ("b", 26, 26, {"desfoca": True})],                             # só não é / VISÍVEL
+    [("f", 27, 29), ("n", 30, 30), ("b", 31, 31)],                                 # Por volta dos / 25 / ANOS
+    [("f", 32, 36), ("b", 37, 37), ("f", 38, 40)],                                 # ... / COLÁGENO / na mesma intensidade.
+    [("f", 41, 42), ("b", 43, 43, {"letras": True})],                              # É gradual, / SILENCIOSO
+    [("f", 44, 47, {"aparece": 18.92}), ("b", 48, 48), ("f", 49, 53)],             # ... / RECEITINHAS / ... (o
                                                                                    # SILENCIOSO fica meio segundo inteiro)
     [("f", 54, 57), ("b", 58, 58, {"grande": True})],                              # E por isso a / FRUSTRAÇÃO (P&B)
     # o único risco do vídeo
-    [("f", 59, 60), ("m", 61, 61, {"risco": 25.20}), ("m", 62, 62, {"risco": 25.28}),
-     ("m", 63, 64, {"risco": 25.36})],                                             # Não existe / CREME / TREINO / OU DIETA
+    [("f", 59, 60), ("b", 61, 61, {"risco": 25.20}), ("b", 62, 62, {"risco": 25.28}),
+     ("b", 63, 64, {"risco": 25.36})],                                             # Não existe / CREME / TREINO / OU DIETA
     [("f", 65, 67)], [("f", 68, 71), ("f", 72, 74)], [("f", 75, 77)],
     [("f", 78, 80), ("b", 81, 83, {"grande": True, "palavras": True})],            # O que existe / É O ESTÍMULO (a cor)
     [("b", 84, 85), ("b", 86, 87)],                                                # O BIOESTIMULADOR / DE COLÁGENO
     [("f", 88, 90), ("b", 91, 92), ("f", 93, 94)],                                 # entra como um / GRANDE ALIADO / ...
-    # o gráfico de novo, subindo
-    [("f", 95, 98)], [("b", 99, 99)], [("b", 100, 101)],                           # Ele devolve toda a / FIRMEZA / E SUST.
+    [("f", 95, 98), ("b", 99, 99), ("b", 100, 101)],                               # Ele devolve toda a / FIRMEZA / E SUST.
     [("f", 102, 105), ("f", 106, 109)],                                            # que você vem perdendo / ao longo dos anos.
 ]
 linhas_todas = [l for b in BLOCOS for l in b]
 assert linhas_todas[0][1] == 0 and linhas_todas[-1][2] == len(ws) - 1
 assert all(b[1] == a[2] + 1 for a, b in zip(linhas_todas, linhas_todas[1:])), "os blocos têm que cobrir todas as palavras"
 
-Y_TEXTO = 1110                       # a altura de todo texto (1ª versão: 1020; "desça as legendas um pouco")
+Y_TEXTO = 1200                       # a altura de todo texto (1ª versão: 1020; 2ª: 1110; 3ª: "desça mais um pouco")
+# a 1200 o texto cai na blusa branca, no blazer e no iPad (tudo claro): a maiúscula ultrafina (Roboto 100) sumia ali,
+# então na 3ª versão todas as maiúsculas são Roboto 300 (VISÍVEL, ANOS, SILENCIOSO, RECEITINHAS, CREME / TREINO / OU DIETA)
 
 
 def palavra(i, caixa_alta):
@@ -217,100 +226,10 @@ css_l = f"""    #txt {{ position: absolute; inset: 0; }}
 (AQUI / "compositions" / "legendas-bio.html").write_text(
     composicao("legendas-bio", css_l, "    " + "\n    ".join(html_l), js_l))
 
-# ── o gráfico do colágeno ────────────────────────────────────────────────────────────────────────────────────────
-# SVG de 820 × 220 no meio da largura, de 840 a 1060 px: entre o queixo dela (~780 no plano aberto) e a legenda
-# (1076–1144). Idade 18–55 anos no eixo x (20 px por ano); a produção de 0 a 1 no y, sem números (o desenho do que
-# ela diz: pico perto dos 25, queda gradual depois; e a volta com o estímulo).
-G_W, G_H, G_TOPO, BASE = 820, 220, 840, 175
-
-
-def gx(idade):
-    return 40 + (idade - 18) * 20
-
-
-def gy(v):
-    return BASE - v * 135
-
-
-def caminho(pontos):
-    """Curva suave (Catmull-Rom em Bézier cúbica) pelos pontos (idade, produção)."""
-    p = [(gx(a), gy(v)) for a, v in pontos]
-    d = f"M{p[0][0]:.1f},{p[0][1]:.1f}"
-    for i in range(len(p) - 1):
-        p0, p1, p2 = p[max(i - 1, 0)], p[i], p[i + 1]
-        p3 = p[min(i + 2, len(p) - 1)]
-        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
-        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
-        d += f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
-    return d
-
-
-SUBIDA = [(18, .80), (20, .88), (22, .95), (25, 1.0)]
-QUEDA = [(25, 1.0), (28, .95), (31, .88), (35, .79), (40, .68), (45, .58), (50, .48), (55, .40)]
-VOLTA = [(40, .68), (43, .74), (46, .80), (49, .85), (52, .88), (55, .90)]
-traco = 'fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" pathLength="1"'
-marcas = "".join(
-    f'<line x1="{gx(a)}" y1="{BASE}" x2="{gx(a)}" y2="{BASE + 8}" stroke="#FFFFFF" stroke-width="2"/>'
-    f'<text x="{gx(a)}" y="{BASE + 40}" text-anchor="middle" class="eixo">{a}</text>' for a in (20, 30, 40, 50))
-svg = f"""<div id="graf"><svg width="{G_W}" height="{G_H}" viewBox="0 0 {G_W} {G_H}">
-      <line id="g-base" x1="{gx(18)}" y1="{BASE}" x2="{gx(55)}" y2="{BASE}" stroke="#FFFFFF" stroke-width="2" pathLength="1"/>
-      <g id="g-marcas">{marcas}</g>
-      <text id="g-nome" x="{gx(18)}" y="22" class="nome">COLÁGENO</text>
-      <g id="g-velha">
-        <path id="g-subida" d="{caminho(SUBIDA)}" {traco}/>
-        <path id="g-queda" d="{caminho(QUEDA)}" {traco}/>
-        <line id="g-guia" x1="{gx(25)}" y1="{gy(1.0) + 12}" x2="{gx(25)}" y2="{BASE}" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 7"/>
-        <circle id="g-pico" cx="{gx(25)}" cy="{gy(1.0)}" r="9" fill="#FFFFFF"/>
-      </g>
-      <text id="g-25" x="{gx(25)}" y="{BASE + 40}" text-anchor="middle" class="eixo destaque">25 anos</text>
-      <circle id="g-ini" cx="{gx(40)}" cy="{gy(.68)}" r="7" fill="#FFFFFF"/>
-      <path id="g-volta" d="{caminho(VOLTA)}" {traco}/>
-      <circle id="g-fim" cx="{gx(55)}" cy="{gy(.90)}" r="9" fill="#FFFFFF"/>
-    </svg></div>"""
-css_g = f"""    #graf {{ position: absolute; left: {(1080 - G_W) // 2}px; top: {G_TOPO}px; width: {G_W}px; height: {G_H}px; opacity: 0; }}
-    #graf svg {{ display: block; overflow: visible; }}
-    #graf text {{ font-family: "Roboto Ref"; fill: #FFFFFF; }}
-    .eixo {{ font-weight: 300; font-size: 28px; letter-spacing: -0.02em; }}
-    .eixo.destaque {{ font-size: 32px; }}
-    .nome {{ font-weight: 300; font-size: 28px; letter-spacing: 0.14em; }}
-    #g-base, #g-subida, #g-queda, #g-volta {{ stroke-dasharray: 1 1; stroke-dashoffset: 1; }}
-    #g-subida, #g-queda, #g-volta {{ opacity: 0; }}
-    #g-marcas, #g-nome, #g-guia, #g-pico, #g-25, #g-ini, #g-fim {{ opacity: 0; }}"""
-
-
 def w_(i):
     return ws[i]["s"]
 
 
-CORTE_G1 = 500 / FPS                 # o corte para o close do "É gradual": o gráfico sai junto
-CORTE_G2_INI, CORTE_G2_FIM = 1078 / FPS, 1155 / FPS
-desenha = 'strokeDashoffset:0, ease:"none", immediateRender:false'
-js_g = [
-    # 1ª vez: "Por volta dos 25 anos, o corpo para de produzir colágeno na mesma intensidade."
-    f'tl.set("#graf", {{opacity:1}}, {n(w_(27))});',
-    f'tl.fromTo("#g-base", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:0.5, ease:"power2.out", immediateRender:false}}, {n(w_(27))});',
-    f'tl.fromTo(["#g-nome", "#g-marcas"], {{opacity:0}}, {{opacity:0.9, duration:0.3, ease:"none", immediateRender:false}}, {n(w_(27) + 0.15)});',
-    f'tl.set("#g-subida", {{opacity:1}}, {n(w_(27) + 0.1)});',
-    f'tl.fromTo("#g-subida", {{strokeDashoffset:1}}, {{{desenha}, duration:{n(w_(30) - w_(27) - 0.1)}}}, {n(w_(27) + 0.1)});',
-    # o pico no "25"
-    f'tl.fromTo(["#g-pico", "#g-25"], {{opacity:0}}, {{opacity:1, duration:0.12, ease:"none", immediateRender:false}}, {n(w_(30))});',
-    f'tl.fromTo("#g-guia", {{opacity:0}}, {{opacity:0.7, duration:0.3, ease:"none", immediateRender:false}}, {n(w_(30) + 0.1)});',
-    # a queda, devagar, no ritmo da frase
-    f'tl.set("#g-queda", {{opacity:1}}, {n(w_(32))});',
-    f'tl.fromTo("#g-queda", {{strokeDashoffset:1}}, {{{desenha}, duration:{n(ws[40]["e"] - w_(32))}}}, {n(w_(32))});',
-    f'tl.set("#graf", {{opacity:0}}, {n(CORTE_G1)});',
-    # 2ª vez: "Ele devolve toda a firmeza e sustentação": a queda apagada e a linha subindo dos 40
-    f'tl.set(["#g-base", "#g-subida", "#g-queda"], {{strokeDashoffset:0}}, {n(CORTE_G2_INI)});',
-    f'tl.set("#g-velha", {{opacity:0.35}}, {n(CORTE_G2_INI)});',
-    f'tl.set("#g-25", {{opacity:0}}, {n(CORTE_G2_INI)});',
-    f'tl.fromTo("#graf", {{opacity:0}}, {{opacity:1, duration:0.25, ease:"none", immediateRender:false}}, {n(CORTE_G2_INI)});',
-    f'tl.fromTo("#g-ini", {{opacity:0}}, {{opacity:1, duration:0.12, ease:"none", immediateRender:false}}, {n(w_(96))});',
-    f'tl.set("#g-volta", {{opacity:1}}, {n(w_(96))});',
-    f'tl.fromTo("#g-volta", {{strokeDashoffset:1}}, {{strokeDashoffset:0, ease:"power1.out", immediateRender:false, duration:{n(w_(101) - w_(96))}}}, {n(w_(96))});',
-    f'tl.fromTo("#g-fim", {{opacity:0}}, {{opacity:1, duration:0.12, ease:"none", immediateRender:false}}, {n(w_(101))});',
-    f'tl.set("#graf", {{opacity:0}}, {n(CORTE_G2_FIM)});',
-]
-(AQUI / "compositions" / "grafico-bio.html").write_text(composicao("grafico-bio", css_g, "    " + svg, js_g))
 
 # ── o cartão de fim: o motion final por cima do último take, entrando em 0,4 s (o vídeo dele, sem som; o som vai na
 # mixagem como efeito) ──
@@ -326,10 +245,9 @@ PB_INI = PB[0] / FPS
 sons = [{"t": PB_INI + 0.01, "som": "impacto", "vol": 0.9},                              # o grave do P&B
         # o zoom in (corte seco): o pico do whoosh-rapido (0,144 s) no corte; o do "frustração" cai no P&B (fica só
         # o grave) e o da abertura é o primeiro quadro
-        *[{"t": round(z[0] / FPS - 0.144, 3), "som": "whoosh-rapido", "vol": 0.55} for z in ZOOMS
+        *[{"t": round(z[0] / FPS - 0.144, 3), "som": "whoosh-rapido", "vol": 0.45} for z in ZOOMS
           if z[0] not in (0, PB[0])],
-        # o gráfico: um clique no pico ("25") e um brilho quando a linha nova chega ao alto ("sustentação")
-        {"t": w_(30), "som": "click-agudo", "vol": 0.7},
+        # um brilho no "sustentação" (o fecho da solução)
         {"t": w_(101), "som": "brilho", "vol": 0.6},
         # o som do cartão (whoosh, brilho, caneta, clique) no mesmo instante do vídeo dele; o volume_efeitos (0,5) e o
         # ajuste à voz dela entram como nos outros efeitos, então 2,0 deixa o cartão na mesma proporção que os outros
@@ -358,8 +276,7 @@ plano = {
     "legendas": [],
     "fotos": [],
     "transicoes": [],
-    "extras": [{"id": "grafico-bio", "src": "compositions/grafico-bio.html", "z": 6},
-               {"id": "legendas-bio", "src": "compositions/legendas-bio.html", "z": 7},
+    "extras": [{"id": "legendas-bio", "src": "compositions/legendas-bio.html", "z": 7},
                {"id": "motion-fim", "src": "compositions/motion-fim.html", "z": 9}],
     "js_raiz": [],
     "sfx_extra": sons,

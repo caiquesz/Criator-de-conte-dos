@@ -381,6 +381,15 @@ página aguenta uma entrega por vez.
     legenda no tempo dele tem uma linha só. E a música conta junto: abafada no P&B, limpa quando a cor volta
     (`preparar_musica.py`);
   - texto 90 px mais baixo (`Y_TEXTO` 1110); abre fechado no rosto e abre no "eu já sei".
+  **3ª versão ("não gostei dos gráficos"; "pode descer a legenda um pouco mais"; "o zoom ficou muito agressivo, muito
+  focado no rosto dela"):**
+  - **nada de gráfico/infográfico** nos vídeos dela (a linha do colágeno saiu); no lugar, "Por volta dos / 25 / ANOS" com
+    o número contando. A criatividade fica no jeito de cada palavra entrar, nos planos, nos sons e na música;
+  - **zoom leve**: 1,2x (1,35x no momento mais forte), com o rosto na mesma altura do plano aberto, e o whoosh dele a
+    0,45. Os 1,45x/2,1x com o rosto subindo para 31–33% da altura ele achou agressivos, "focados no rosto". Nada de abrir
+    o vídeo já fechado no rosto;
+  - **legenda a 1200 px** (Y_TEXTO) com ela em pé: cai na blusa branca e no iPad, então as maiúsculas são todas Roboto
+    300 (a 100 sumia no claro).
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
