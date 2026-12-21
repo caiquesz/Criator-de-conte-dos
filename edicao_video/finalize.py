@@ -44,6 +44,8 @@ BIG_MAXW = 820
 TEXT_COLOR = os.environ.get("TEXT_COLOR", "FFFFFF")   # RRGGBB (padrao branco)
 SHADOW_ALPHA = os.environ.get("SHADOW_ALPHA", "60")   # hex: 00 opaco .. FF invisivel
 SHADOW_BLUR = os.environ.get("SHADOW_BLUR", "10")
+SMALL_SHADOW_ALPHA = os.environ.get("SMALL_SHADOW_ALPHA", SHADOW_ALPHA)   # linha pequena (fina): sombra mais justa ajuda
+SMALL_SHADOW_BLUR = os.environ.get("SMALL_SHADOW_BLUR", SHADOW_BLUR)
 SOFT_SHADOW = os.environ.get("SOFT_SHADOW", "0") == "1"   # sombra difusa (sem contorno) so para videos muito claros
 SFX_DB = {"click": -2.0, "pop": -1.0, "key": -4.0}
 NO_SFX = os.environ.get("NO_SFX", "0") == "1"           # sem efeitos sonoros (tambem: SFX_OFF = True na EDL)
@@ -238,7 +240,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for (a, b, sty, txt) in sorted(ev, key=lambda e: e[0]):
             if SOFT_SHADOW:
                 m = re.match(r"\{\\an5\\pos\(540,([0-9.]+)\)", txt)
-                sh = txt.replace(m.group(0), "{\\an5\\pos(540,%.1f)\\1c&H000000&\\alpha&H%s&\\blur%s" % (float(m.group(1)) + 3, SHADOW_ALPHA, SHADOW_BLUR), 1)
+                al, bl = (SMALL_SHADOW_ALPHA, SMALL_SHADOW_BLUR) if sty == "Small" else (SHADOW_ALPHA, SHADOW_BLUR)
+                sh = txt.replace(m.group(0), "{\\an5\\pos(540,%.1f)\\1c&H000000&\\alpha&H%s&\\blur%s" % (float(m.group(1)) + 3, al, bl), 1)
                 f.write(f"Dialogue: 0,{ts(a)},{ts(b)},{sty},,0,0,0,,{sh}\n")
             f.write(f"Dialogue: 1,{ts(a)},{ts(b)},{sty},,0,0,0,,{txt}\n")
     json.dump(info, open(stem + "_caps.json", "w"), ensure_ascii=False, indent=1)

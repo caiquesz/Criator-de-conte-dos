@@ -25,8 +25,7 @@ CAPTIONS = [
     (A, 0, 4, "base", "Prepare-se para se apaixonar"),
     (A, 5, 6, "base", "pelas nossas"),
     (A, 7, 8, "stack", [(7, "novas cores", "big")], 0.1),
-    (A, 9, 12, "base", "do nosso beira cama"),
-    (A, 13, 16, "base", "de linha com bico."),
+    (A, 9, 16, "stack", [(9, "DO NOSSO", "small"), (11, "beira cama", "big"), (13, "DE LINHA COM BICO", "small2")], 0.1),   # destaque pedido pelo cliente
     (B, 0, 1, "base", "Recebemos reposição"),
     (B, 2, 5, "base", "em todas essas cores,"),
     (B, 6, 8, "base", "são tantas opções"),
@@ -49,10 +48,11 @@ SFX = []
 SFX_MUTE = {}
 STACK_C0 = 1085
 # Legendas: branco + sombra suave (SOFT_SHADOW=1 SHADOW_ALPHA=40 SHADOW_BLUR=9) - escolhido pelo cliente so neste video (cenas muito claras)
-CAPTION_Y_BY_INDEX = {0: 1540, 1: 1540, 3: 960, 4: 960,          # gancho: faixa mais escura embaixo (prateleira/chao)
-                      5: 700, 6: 420, 7: 1500, 8: 1500, 9: 1500,     # b-roll da pilha: dobras escuras / sombra embaixo da mesa
-                      10: 1540, 12: 940, 13: 940, 14: 940, 15: 900, 16: 860,   # tapete aberto: listras, longe do rosto
-                      17: 1260, 18: 1260}                            # CTA: abaixo do rosto
-_SY = {2: 1490, 11: 1080, 19: 1480}   # 11: medida subida a pedido do cliente
+# Tudo acima de y~1400: a legenda do Instagram (perfil + texto) cobre a parte de baixo da tela (pedido do cliente)
+CAPTION_Y_BY_INDEX = {0: 1340, 1: 1340,                              # gancho
+                      4: 700, 5: 420, 6: 1340, 7: 1340, 8: 1340,     # b-roll da pilha
+                      9: 1340, 11: 940, 12: 940, 13: 940, 14: 900, 15: 860,   # tapete aberto: longe do rosto
+                      16: 1260, 17: 1260}                            # CTA: abaixo do rosto
+_SY = {2: 1300, 3: 840, 10: 1080, 18: 1250}   # 3: "beira cama de linha com bico" em destaque no centro; 10: medida
 STACK_DY_BY_INDEX = {i: y - STACK_C0 for i, y in _SY.items()}
-SMALL_DY_BY_INDEX = {19: -48}   # CTA: "COMENTA AQUI EMBAIXO" mais perto de "beira cama" (pedido do cliente)
+SMALL_DY_BY_INDEX = {18: -48}   # CTA: "COMENTA AQUI EMBAIXO" mais perto de "beira cama" (pedido do cliente)

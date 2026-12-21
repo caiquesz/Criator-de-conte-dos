@@ -45,7 +45,7 @@ As pastas `fonts/` e `sfx/` são geradas pelo `setup.sh` e não vão para o git.
 
 **Legendas**
 - Brancas, centralizadas, sem borda e sem sombra.
-- Exceção: a sombra suave (`SOFT_SHADOW=1 SHADOW_ALPHA=40 SHADOW_BLUR=9`) foi aprovada só para o vídeo beira cama, que tem cenas muito claras.
+- Exceção: a sombra suave (`SOFT_SHADOW=1 SHADOW_ALPHA=40 SHADOW_BLUR=9 SMALL_SHADOW_ALPHA=20 SMALL_SHADOW_BLUR=4`) foi aprovada só para o vídeo beira cama, que tem cenas muito claras. A linha pequena usa uma sombra mais justa porque a letra é fina.
 - Base: Manrope ExtraBold, tamanho 64.
 - Destaque: linha pequena em caixa alta Manrope SemiBold, espaçada, sobre palavra grande Instrument Serif (`BIG_EM` 160).
 - Poucos destaques.
@@ -62,7 +62,7 @@ As pastas `fonts/` e `sfx/` são geradas pelo `setup.sh` e não vão para o git.
 
 **Posicionamento**
 - Nunca cobrir rosto.
-- Ficar dentro da área segura: y entre 285 e 1635 (ideal até cerca de 1580).
+- Ficar dentro da área segura: y entre 285 e ~1400. Abaixo disso a legenda do Instagram (perfil e texto do post) cobre a legenda do vídeo: legenda base com centro até ~1340, destaque com a palavra grande terminando até ~1360 (pedido do cliente no beira cama).
 - Sobre fundo escuro, com nota de legibilidade ≤ 0.03.
 
 **Variações e pergunta final**
