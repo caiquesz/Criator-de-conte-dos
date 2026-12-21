@@ -51,6 +51,10 @@ desta sessão pode ser reiniciado e perder `renders/` e `assets/video/` (ficam f
 editado, veja se ainda há cópia local; se não houver, avise que a versão cheia só existe na página. Em 27/11, com
 isso dito, ele mandou apagar o "Posso pesar o clima?" v7 e o "Caso de paciente" v8 (página de 836 para 622 MiB).
 O arquivo 4d6a4a4f5d0fe08f0dde5c780d1f8cdb (19 MiB, sem envio) fica: ele recusou apagá-lo.
+**Limpeza interrompida:** em 07/12 a limpeza parou no meio ("não apague mais", com um vídeo subindo) e 109 pedaços dos
+originais do Caso de paciente e do Verão ficaram soltos (os documentos já diziam que tinham saído). Em 21/12, quando
+ele pediu "libere espaço", eles saíram (423 MiB; a página de 1002 para 646 MiB). Antes de apagar, compare os soltos com
+a lista da limpeza aprovada (`apagar.txt` no rascunho da sessão, se ainda existir).
 **Página cheia no meio de uma reentrega** (27/11, "Verão" v2: 1 GB batido na 4ª parte): o `upload_asset` guarda as
 partes antes da que falhou. Tire `entrega` do documento (status `editando` e uma nota "2ª versão sendo enviada"), apague
 as partes da versão anterior (só as que nenhum outro documento cita), suba o resto, confira o sha256 de cada parte e
