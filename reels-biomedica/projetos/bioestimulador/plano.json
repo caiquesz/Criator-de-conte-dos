@@ -28,9 +28,9 @@
  "js_raiz": [],
  "sfx_extra": [
   {
-   "t": 1.9,
-   "som": "click-agudo",
-   "vol": 0.7
+   "t": 1.695,
+   "som": "whoosh-grave",
+   "vol": 0.55
   },
   {
    "t": 4.06,
@@ -61,11 +61,6 @@
    "t": 8.5,
    "som": "whoosh",
    "vol": 0.45
-  },
-  {
-   "t": 9.46,
-   "som": "click-agudo",
-   "vol": 0.7
   },
   {
    "t": 10.84,
@@ -123,19 +118,9 @@
    "vol": 0.7
   },
   {
-   "t": 14.92,
-   "som": "click-agudo",
-   "vol": 0.7
-  },
-  {
    "t": 16.666666666666668,
    "som": "whoosh",
    "vol": 0.45
-  },
-  {
-   "t": 19.66,
-   "som": "click-agudo",
-   "vol": 0.7
   },
   {
    "t": 22.21,
@@ -188,14 +173,9 @@
    "vol": 0.45
   },
   {
-   "t": 30.68,
-   "som": "click-agudo",
-   "vol": 0.6
-  },
-  {
-   "t": 31.3,
-   "som": "click-agudo",
-   "vol": 0.6
+   "t": 31.095,
+   "som": "whoosh-grave",
+   "vol": 0.55
   },
   {
    "t": 31.789,
@@ -204,11 +184,6 @@
   },
   {
    "t": 32.68,
-   "som": "click-agudo",
-   "vol": 0.7
-  },
-  {
-   "t": 34.26,
    "som": "click-agudo",
    "vol": 0.7
   },
@@ -240,7 +215,7 @@
  ],
  "volume_efeitos": 0.5,
  "trilha": {
-  "src": "assets/musica/airport-bio.mp3",
+  "src": "assets/musica/bossa-bio.mp3",
   "inicio_trilha": 0.0,
   "fade_in": 0.5,
   "fade_out": 2.0

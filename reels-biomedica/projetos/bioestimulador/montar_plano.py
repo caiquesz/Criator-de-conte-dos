@@ -31,6 +31,14 @@ muito focado no rosto dela"):
   - os zooms ficaram leves (montar_video.py) e o whoosh deles, mais baixo (0,45, o mesmo das voltas ao aberto).
   Ficou da 2ª: o risco só no "creme, treino ou dieta", a lista trocando no lugar, VISÍVEL do desfoque, SILENCIOSO letra
   por letra, a música abafada no P&B.
+4ª versão (21/12: "dá uma diferencializada, faz ele bem diferente mesmo; o que você acha que ficaria bom nessa
+estética da Nádia, de acordo com o seu gosto"): a estética de **revista** (editorial de moda, como os posts dela):
+  - **menos texto em maiúscula, e o que fica, gigante**: COLÁGENO no gancho, o 25, FRUSTRAÇÃO e ESTÍMULO ocupam a largura
+    da tela (160–360 px), as letras aparecendo depressa uma a uma, com um whoosh grave; o resto é legenda calma, fina,
+    uma frase por vez (MOTIVO, RECEITINHAS, GRANDE ALIADO e o 2º COLÁGENO viraram legenda);
+  - a lista do gancho numerada, pequena, em cima de cada palavra (01, 02, 03, 04), como num índice; o "E NADA" sem número;
+  - **música nova**: "Bossa Antigua" (bossa nova, Kevin MacLeod, CC BY 4.0); a "Airport Lounge" estava em todos.
+  Ficou da 3ª: os zooms leves, a legenda a 1200, o risco só no "creme, treino ou dieta", VISÍVEL e SILENCIOSO.
 """
 import json
 import re
@@ -59,29 +67,30 @@ CONTA = {30: (0, 25, 0.5)}           # palavra → (de, até, duração): o "25 
 #   f: fina (a fala)   m: maiúscula fina   b: maiúscula mais cheia (Roboto 300)   n: número contando; tudo branco
 #   opções: "risco": instante em que o traço começa a riscar; "sublinha": o traço por baixo; "aparece": instante em que
 #   a linha aparece (senão, na primeira palavra dela); "palavras": cada palavra aparece na hora em que ela diz;
-#   "grande": maiúscula maior; "desfoca": aparece saindo do desfoque; "letras": letra por letra, sem som
+#   "grande": maiúscula maior; "desfoca": aparece saindo do desfoque; "letras": letra por letra, sem som;
+#   h: a palavra gigante (4ª versão), com "tam" (px), letra por letra depressa e um whoosh grave; "tam" também no n;
+#   "indice": um número pequeno em cima da palavra (a lista)
 BLOCOS = [
-    [("f", 0, 3), ("b", 4, 4, {"grande": True})],                                  # Quando o assunto é / COLÁGENO
+    [("f", 0, 3), ("h", 4, 4, {"tam": 190})],                                      # Quando o assunto é / COLÁGENO
     [("f", 5, 7), ("f", 8, 10)],                                                   # eu já sei, / você já tentou
-    # a lista, uma palavra grande por vez, trocando no lugar
-    [("b", 11, 11, {"grande": True})], [("b", 12, 12, {"grande": True})],
-    [("b", 13, 15, {"grande": True})], [("b", 16, 16, {"grande": True})],
+    # a lista: uma palavra por vez, no lugar, com o número dela pequeno em cima (01–04)
+    [("b", 11, 11, {"grande": True, "indice": "01"})], [("b", 12, 12, {"grande": True, "indice": "02"})],
+    [("b", 13, 15, {"grande": True, "indice": "03"})], [("b", 16, 16, {"grande": True, "indice": "04"})],
     [("b", 17, 18, {"grande": True}), ("f", 19, 19)],                              # E NADA / resolveu. (o zoom in)
-    [("f", 20, 21), ("b", 22, 22)],                                                # Existe um / MOTIVO
+    [("f", 20, 22)],                                                               # Existe um motivo,
     [("f", 23, 25), ("b", 26, 26, {"desfoca": True})],                             # só não é / VISÍVEL
-    [("f", 27, 29), ("n", 30, 30), ("b", 31, 31)],                                 # Por volta dos / 25 / ANOS
-    [("f", 32, 36), ("b", 37, 37), ("f", 38, 40)],                                 # ... / COLÁGENO / na mesma intensidade.
+    [("f", 27, 29), ("n", 30, 30, {"tam": 360}), ("f", 31, 31)],                   # Por volta dos / 25 / anos,
+    [("f", 32, 36), ("f", 37, 40)],                                                # o corpo para de produzir / colágeno ...
     [("f", 41, 42), ("b", 43, 43, {"letras": True})],                              # É gradual, / SILENCIOSO
-    [("f", 44, 47, {"aparece": 18.92}), ("b", 48, 48), ("f", 49, 53)],             # ... / RECEITINHAS / ... (o
-                                                                                   # SILENCIOSO fica meio segundo inteiro)
-    [("f", 54, 57), ("b", 58, 58, {"grande": True})],                              # E por isso a / FRUSTRAÇÃO (P&B)
+    [("f", 44, 48, {"aparece": 18.92}), ("f", 49, 53)],                            # ... receitinhas / que você vê na internet.
+    [("f", 54, 57), ("h", 58, 58, {"tam": 160})],                                  # E por isso a / FRUSTRAÇÃO (P&B)
     # o único risco do vídeo
     [("f", 59, 60), ("b", 61, 61, {"risco": 25.20}), ("b", 62, 62, {"risco": 25.28}),
      ("b", 63, 64, {"risco": 25.36})],                                             # Não existe / CREME / TREINO / OU DIETA
     [("f", 65, 67)], [("f", 68, 71), ("f", 72, 74)], [("f", 75, 77)],
-    [("f", 78, 80), ("b", 81, 83, {"grande": True, "palavras": True})],            # O que existe / É O ESTÍMULO (a cor)
+    [("f", 78, 80), ("f", 81, 82), ("h", 83, 83, {"tam": 205})],                   # O que existe / é o / ESTÍMULO (a cor)
     [("b", 84, 85), ("b", 86, 87)],                                                # O BIOESTIMULADOR / DE COLÁGENO
-    [("f", 88, 90), ("b", 91, 92), ("f", 93, 94)],                                 # entra como um / GRANDE ALIADO / ...
+    [("f", 88, 92), ("f", 93, 94)],                                                # entra como um grande aliado / ...
     [("f", 95, 98), ("b", 99, 99), ("b", 100, 101)],                               # Ele devolve toda a / FIRMEZA / E SUST.
     [("f", 102, 105), ("f", 106, 109)],                                            # que você vem perdendo / ao longo dos anos.
 ]
@@ -126,7 +135,7 @@ for k, bloco in enumerate(BLOCOS):
             conteudo = f'<span id="n{a}">{CONTA[a][0]}</span>'
         elif op.get("palavras"):
             conteudo = " ".join(f'<span class="pal" id="{lid}p{i}">{palavra(i, True)}</span>' for i in range(a, b + 1))
-        elif op.get("letras"):
+        elif op.get("letras") or tipo == "h":
             texto = " ".join(palavra(i, True) for i in range(a, b + 1))
             conteudo = "".join(f'<span class="pal" id="{lid}c{c}">{ch}</span>' for c, ch in enumerate(texto))
         else:
@@ -136,11 +145,14 @@ for k, bloco in enumerate(BLOCOS):
             conteudo = f'<span class="alvo" id="{lid}a">{conteudo}<i class="risco" id="{lid}r"></i></span>'
         if op.get("sublinha"):
             conteudo = f'<span class="alvo">{conteudo}<i class="sub" id="{lid}s"></i></span>'
-        classe = f"r r{tipo}" + (" grande" if op.get("grande") else "")
+        if op.get("indice"):
+            conteudo = f'<span class="idx">{op["indice"]}</span>' + conteudo
+        classe = f"r r{tipo}" + (" grande" if op.get("grande") else "") + (" com-idx" if op.get("indice") else "")
         # maiúscula com acento logo abaixo de outra maiúscula: um respiro para o acento não encostar
         if tipo in "mb" and j > 0 and bloco[j - 1][0] in "mb" and re.search("[ÁÉÍÓÚÂÊÔÃÕ]", conteudo):
             classe += " acento"
-        linhas.append(f'<div class="{classe}" id="{lid}">{conteudo}</div>')
+        estilo = f' style="font-size:{op["tam"]}px; line-height:0.86"' if op.get("tam") else ""
+        linhas.append(f'<div class="{classe}" id="{lid}"{estilo}>{conteudo}</div>')
         if tipo == "f":
             js_l.append(f'tl.set("#{lid}", {{opacity:1}}, {n(t)});')
         elif op.get("palavras"):
@@ -156,6 +168,12 @@ for k, bloco in enumerate(BLOCOS):
             js_l.append(f'tl.set("#{lid}", {{opacity:1}}, {n(t)});')
             for c in range(len(texto)):
                 js_l.append(f'tl.fromTo("#{lid}c{c}", {{opacity:0}}, {{opacity:1, duration:0.14, ease:"none", immediateRender:false}}, {n(t + 0.05 * c)});')
+        elif tipo == "h":
+            # a palavra gigante: as letras aparecem depressa, uma a cada 0,03 s, e o whoosh grave chega no pico (0,2 s)
+            js_l.append(f'tl.set("#{lid}", {{opacity:1}}, {n(t)});')
+            for c in range(len(texto)):
+                js_l.append(f'tl.fromTo("#{lid}c{c}", {{opacity:0}}, {{opacity:1, duration:0.2, ease:"none", immediateRender:false}}, {n(t + 0.03 * c)});')
+            sons_texto.append((round(t - 0.205, 3), "whoosh-grave", 0.55))
         elif op.get("desfoca"):
             # "só não é visível": a palavra sai do desfoque em 0,5 s
             js_l.append(f'tl.fromTo("#{lid}", {{opacity:0, filter:"blur(14px)"}}, {{opacity:1, filter:"blur(0px)", duration:0.5, ease:"power1.out", immediateRender:false}}, {n(t)});')
@@ -215,6 +233,10 @@ css_l = f"""    #txt {{ position: absolute; inset: 0; }}
     .rb {{ font-weight: 300; font-size: 84px; line-height: 0.98; letter-spacing: -0.045em; }}
     .rb.grande {{ font-size: 112px; }}
     .rn {{ font-weight: 300; font-size: 124px; line-height: 1.0; letter-spacing: -0.04em; }}
+    .rh {{ font-weight: 300; letter-spacing: -0.04em; }}
+    .com-idx {{ position: relative; }}
+    .idx {{ position: absolute; left: 0; right: 0; top: -52px; font-size: 38px; line-height: 1; font-weight: 300;
+           letter-spacing: 0.3em; text-indent: 0.3em; }}
     .pal {{ opacity: 0; }}
     .acento {{ padding-top: 14px; }}
     .alvo {{ position: relative; display: inline-block; }}
@@ -265,8 +287,9 @@ for t, som, vol in sorted(sons_texto):                                          
         sons.append({"t": t, "som": som, "vol": vol})
 sons.sort(key=lambda s: s["t"])
 
-# a música do Verão, abafada no P&B (preparar_musica.py)
-TRILHA = {"src": "assets/musica/airport-bio.mp3", "inicio_trilha": 0.0, "fade_in": 0.5, "fade_out": 2.0}
+# 4ª versão: "Bossa Antigua" (Kevin MacLeod, CC BY 4.0) no lugar da "Airport Lounge" dos últimos três vídeos;
+# abafada no P&B (preparar_musica.py)
+TRILHA = {"src": "assets/musica/bossa-bio.mp3", "inicio_trilha": 0.0, "fade_in": 0.5, "fade_out": 2.0}
 plano = {
     "video": "assets/video/base.mp4",
     "video_original": "assets/video/voz.wav",          # o som do original, amostra por amostra, mais silêncio no fim

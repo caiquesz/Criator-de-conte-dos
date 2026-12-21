@@ -390,6 +390,16 @@ página aguenta uma entrega por vez.
     o vídeo já fechado no rosto;
   - **legenda a 1200 px** (Y_TEXTO) com ela em pé: cai na blusa branca e no iPad, então as maiúsculas são todas Roboto
     300 (a 100 sumia no claro).
+  **4ª versão ("dá uma diferencializada, faz ele bem diferente mesmo; o que ficaria bom nessa estética da Nádia, de
+  acordo com o seu gosto"):** a estética de **revista** (editorial de moda), escolhida por mim:
+  - **pouca maiúscula, e a que fica é gigante**: COLÁGENO (190 px), o 25 contando (360 px), FRUSTRAÇÃO (160 px, no P&B) e
+    ESTÍMULO (205 px) ocupam a largura da tela, as letras aparecendo depressa uma a uma (0,03 s) com um whoosh grave
+    (`whoosh-grave`, pico a 0,205 s); o resto é legenda fina, uma frase por vez (tipo `h` e opção `tam` no `BLOCOS`);
+  - **a lista do gancho numerada** como um índice: 01, 02, 03, 04 em Roboto 300 de 38 px, espaçado (0,3em), em cima de
+    cada palavra (opção `indice`); a 30 px quase não se lia;
+  - **música nova** ("Bossa Antigua", bossa nova, Kevin MacLeod, CC BY 4.0, do incompetech): a "Airport Lounge" estava em
+    todos os vídeos dela. Continua abafada no P&B (`preparar_musica.py`).
+  Ficou da 3ª: zooms leves, legenda a 1200, o risco só no "creme, treino ou dieta", VISÍVEL e SILENCIOSO.
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
