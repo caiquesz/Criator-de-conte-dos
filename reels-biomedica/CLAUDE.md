@@ -442,6 +442,26 @@ página aguenta uma entrega por vez.
     biquíni branco não se lia);
   - **"uma música mais animada":** "Disco con Tutti" (Kevin MacLeod, CC BY 4.0, incompetech), 11 dB abaixo da voz e
     subindo 6 dB na abertura. O bumbo medido na faixa de 40–150 Hz deu o tempo e a fase.
+  **3ª versão:**
+  - **"não gostei nem um pouco dessa música":** o disco retrô do incompetech não serve para ele. Agora é o **Epidemic
+    Sound** (conector da conta dele): house animada sem voz cantada ("Conjunto", Duckmaw, 126 por minuto), baixada
+    com `DownloadRecording` para `assets/musica/`. Ache a volta do grave depois de um compasso sem ele, medindo beat a
+    beat na faixa de 40–120 Hz, e ponha essa volta no instante em que a abertura entra (`inicio_trilha`). O gancho
+    começa com a batida cheia. Mandei junto duas amostras de 22 s com outras faixas ("World of Magic", "NEWSFLASH"),
+    usando a prévia do catálogo. Trocar a música é só o `mixar.py`, sem renderizar de novo;
+  - **"uma linha por cada fala, não 3 linhas no mesmo take; passou de uma linha, troca pra próxima" (como no "Posso
+    pesar o clima"):** cada legenda é uma linha só, a fina ou a maiúscula, trocando seca. Nada empilhado (fina em cima de
+    maiúscula também conta como duas linhas). Uma fala curta demais (< 0,3 s) junta com a vizinha. Medi a largura no
+    Chromium (a maior, 851 px, cabe);
+  - **"baixa as legendas, ficou muito próximo do rosto dela":** no gancho, com ela de longe e o vídeo descido 140 px, a
+    legenda a 1200 caía no queixo. Agora fica a **1370**, na mão e no cabelo dela. O par e a única subiram para o alto,
+    acima da cabeça (a ~530 px), no lugar dos quadros da parede;
+  - **"não tô gostando desses riscos; construção não faz sentido com esse risco":** **nenhum risco nem sublinhado**
+    nos vídeos dela, nem no título;
+  - **"a entrada do caso, na hora que fala caso Boca Rosa, achei bem sem graça":** a da 2ª tinha planos em câmera lenta
+    (0,3–0,6x) trocando a cada dois tempos. Agora são seis planos em velocidade normal, um por tempo, alternando a
+    piscina e o quarto, com tranco de zoom, e o grave volta junto. "CASO" sobe no 2º tempo e BOCA ROSA (112 px) chega no
+    3º, as letras se juntando de longe e saindo do desfoque.
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 

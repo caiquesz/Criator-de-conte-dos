@@ -27,16 +27,21 @@ CLIPES = {
     "div-praia": ("insta-2", 2.30, 1.0, (360, 690), 720, (1080, 840), 100, "na praia, de costas (acima da legenda)"),
     "div-piscina": ("tela", 2.20, 1.0, (360, 950), 720, (1080, 840), 65, "na piscina, andando de costas"),
     "div-quarto": ("insta-1", 4.00, 1.0, (400, 1000), 720, (1080, 840), 93, "no quarto, de costas"),
-    # a abertura do quadro, em tela cheia: três planos trocando no tempo da música (dois tempos cada), devagar; o título
-    # (a 1200 px) cai na pele, nunca no biquíni branco (no quarto ele ficava em cima do biquíni)
-    "ab-1": ("tela", 10.95, 0.62, (360, 640), 720, (1080, 1920), 40, "na piscina, de lado (sem o rosto do começo)"),
-    "ab-2": ("tela", 14.62, 0.32, (360, 640), 720, (1080, 1920), 33, "na piscina, de costas (depois da mão de outra pessoa)"),
-    "ab-3": ("tela", 11.97, 0.38, (360, 640), 720, (1080, 1920), 43, "na piscina, de costas (antes da mão de outra pessoa, 12,6 s)"),
-    # o par, lado a lado com um fio branco: o que projeta (de lado) e o que sustenta (de costas)
-    "par-projeta": ("insta-1", 8.00, 1.0, (330, 1040), 500, (438, 420), 121, "de lado, a projeção"),
-    "par-sustenta": ("insta-2", 51.95, 1.0, (360, 735), 500, (438, 420), 60, "de costas, o resultado"),
+    # a abertura do quadro, em tela cheia (3ª versão): seis planos, um por tempo da música, alternando a piscina e o
+    # quarto, em velocidade normal (os da 2ª, em câmera lenta, deixavam a entrada parada). No quarto, o recorte começa
+    # abaixo da marca d'água; na piscina, nada da mão de outra pessoa (12,6–14,5 s) nem de frente
+    "ab-1": ("tela", 10.95, 1.0, (360, 640), 720, (1080, 1920), 26, "na piscina, de lado, de perto"),
+    "ab-2": ("insta-1", 12.20, 1.0, (400, 756), 590, (1080, 1920), 18, "no quarto, de costas"),
+    "ab-3": ("tela", 11.95, 1.0, (360, 640), 720, (1080, 1920), 18, "na piscina, de costas, de perto"),
+    "ab-4": ("insta-1", 14.30, 1.0, (400, 756), 590, (1080, 1920), 18, "no quarto, de costas, virando"),
+    "ab-5": ("tela", 14.50, 1.0, (360, 640), 720, (1080, 1920), 18, "na piscina, de costas (depois da mão de outra pessoa)"),
+    "ab-6": ("insta-1", 16.20, 1.0, (400, 756), 590, (1080, 1920), 28, "no quarto, de lado"),
+    # o par, lado a lado com um fio branco: o que projeta (de lado) e o que sustenta (de costas); 3ª versão: no alto,
+    # acima da cabeça dela (a legenda desceu e ficou embaixo)
+    "par-projeta": ("insta-1", 8.00, 1.0, (330, 1040), 500, (438, 390), 121, "de lado, a projeção"),
+    "par-sustenta": ("insta-2", 51.95, 1.0, (360, 735), 500, (438, 390), 60, "de costas, o resultado"),
     # a foto única de cantos arredondados, saindo do desfoque, devagar: de lado, com o glúteo inteiro na faixa
-    "unica": ("insta-1", 17.90, 0.8, (360, 1030), 720, (780, 480), 118, "no quarto, de lado, virando"),
+    "unica": ("insta-1", 17.90, 0.8, (360, 1030), 720, (660, 400), 118, "no quarto, de lado, virando"),
     # tela cheia esmaecendo: ela apertando o glúteo, inteiro no quadro (na faixa da 1ª versão ele ficava cortado ao meio)
     "cheia": ("tela", 14.98, 0.4, (360, 640), 720, (1080, 1920), 83, "na piscina, de costas, a mão dela no glúteo"),
 }

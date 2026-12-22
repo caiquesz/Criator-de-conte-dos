@@ -9,17 +9,17 @@
     .painel video { position: absolute; left: 0; top: 0; width: 1080px; height: 840px; object-fit: cover; }
     .cheia { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
     .cheia video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 50%; }
-    .par { position: absolute; left: 100px; top: 1300px; width: 880px; height: 420px; opacity: 0;
+    .par { position: absolute; left: 100px; top: 125px; width: 880px; height: 390px; opacity: 0;
            transform-origin: 50% 50%; }
-    .par .lado { position: absolute; top: 0; width: 438px; height: 420px; overflow: hidden; }
+    .par .lado { position: absolute; top: 0; width: 438px; height: 390px; overflow: hidden; }
     #par-e { left: 0; }
     #par-d { left: 442px; }
-    .par .lado video { width: 438px; height: 420px; object-fit: cover; display: block; }
-    #fio { position: absolute; left: 438px; top: 0; width: 4px; height: 420px; background: #FFFFFF;
+    .par .lado video { width: 438px; height: 390px; object-fit: cover; display: block; }
+    #fio { position: absolute; left: 438px; top: 0; width: 4px; height: 390px; background: #FFFFFF;
            transform: scaleY(0); transform-origin: 50% 0; }
-    .unica { position: absolute; left: 150px; top: 1300px; width: 780px; height: 480px; overflow: hidden;
+    .unica { position: absolute; left: 210px; top: 115px; width: 660px; height: 400px; overflow: hidden;
              border-radius: 26px; opacity: 0; transform-origin: 50% 50%; }
-    .unica video { width: 780px; height: 480px; object-fit: cover; display: block; }
+    .unica video { width: 660px; height: 400px; object-fit: cover; display: block; }
     #ab { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
     #ab .ab-p video { transform-origin: 50% 50%; }
     #ab-t { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Roboto Ref"; color: #FFFFFF;
@@ -27,22 +27,22 @@
     #ab-t .mask { display: inline-block; overflow: hidden; vertical-align: top; }
     #ab-t .sobe { display: inline-block; }
     #ab-caso { font-size: 40px; line-height: 64px; letter-spacing: 0.42em; padding-left: 0.42em; }
-    #ab-t .nome { position: relative; display: inline-block; font-size: 100px; line-height: 100px; letter-spacing: -0.04em; }
-    #ab-t .sub { position: absolute; left: 0; width: 100%; bottom: -10px; height: 3px; background: #FFFFFF;
-                 transform: scaleX(0); transform-origin: 0 50%; }
+    #ab-t .nome { font-size: 112px; line-height: 112px; letter-spacing: -0.03em; }
+    #ab-t .le { display: inline-block; opacity: 0; }
+    #ab-t .esp { width: 0.26em; }
   </style>
   <div id="root" data-composition-id="clipes-br" data-width="1080" data-height="1920">
     <div class="painel" id="p-div-praia"><video id="v-div-praia" class="clip" src="assets/broll/div-praia.mp4" data-start="0" data-duration="3.267" data-media-start="0.1" muted playsinline></video></div>
     <div class="painel" id="p-div-piscina"><video id="v-div-piscina" class="clip" src="assets/broll/div-piscina.mp4" data-start="3.167" data-duration="2.2" data-media-start="0" muted playsinline></video></div>
     <div class="painel" id="p-div-quarto"><video id="v-div-quarto" class="clip" src="assets/broll/div-quarto.mp4" data-start="5.267" data-duration="3.166" data-media-start="0" muted playsinline></video></div>
-    <div id="ab"><div class="cheia ab-p" id="c-ab-1"><video id="v-ab-1" class="clip" src="assets/broll/ab-1.mp4" data-start="8.013" data-duration="1.364" data-media-start="0" muted playsinline></video></div><div class="cheia ab-p" id="c-ab-2"><video id="v-ab-2" class="clip" src="assets/broll/ab-2.mp4" data-start="9.277" data-duration="1.143" data-media-start="0" muted playsinline></video></div><div class="cheia ab-p" id="c-ab-3"><video id="v-ab-3" class="clip" src="assets/broll/ab-3.mp4" data-start="10.32" data-duration="1.487" data-media-start="0" muted playsinline></video></div><div id="ab-t" style="top:1118px"><div class="mask"><span class="sobe" id="ab-caso">CASO</span></div><div><span class="nome"><span class="mask"><span class="sobe" id="ab-boca">BOCA</span></span> <span class="mask"><span class="sobe" id="ab-rosa">ROSA</span></span><i class="sub" id="ab-sub"></i></span></div></div></div>
-    <div class="par" id="par"><div class="lado" id="par-e"><video id="v-par-projeta" class="clip" src="assets/broll/par-projeta.mp4" data-start="33.073" data-duration="4.08" data-media-start="0" muted playsinline></video></div><i id="fio"></i><div class="lado" id="par-d"><video id="v-par-sustenta" class="clip" src="assets/broll/par-sustenta.mp4" data-start="35.113" data-duration="2.04" data-media-start="0" muted playsinline></video></div></div>
-    <div class="unica" id="unica"><video id="v-unica" class="clip" src="assets/broll/unica.mp4" data-start="42.853" data-duration="3.88" data-media-start="0" muted playsinline></video></div>
-    <div class="cheia" id="c-cheia"><video id="v-cheia" class="clip" src="assets/broll/cheia.mp4" data-start="54.843" data-duration="2.73" data-media-start="0" muted playsinline></video></div>
+    <div id="ab"><div class="cheia ab-p" id="c-ab-1"><video id="v-ab-1" class="clip" src="assets/broll/ab-1.mp4" data-start="8.013" data-duration="0.797" data-media-start="0" muted playsinline></video></div><div class="cheia ab-p" id="c-ab-2"><video id="v-ab-2" class="clip" src="assets/broll/ab-2.mp4" data-start="8.71" data-duration="0.576" data-media-start="0" muted playsinline></video></div><div class="cheia ab-p" id="c-ab-3"><video id="v-ab-3" class="clip" src="assets/broll/ab-3.mp4" data-start="9.186" data-duration="0.576" data-media-start="0" muted playsinline></video></div><div class="cheia ab-p" id="c-ab-4"><video id="v-ab-4" class="clip" src="assets/broll/ab-4.mp4" data-start="9.662" data-duration="0.576" data-media-start="0" muted playsinline></video></div><div class="cheia ab-p" id="c-ab-5"><video id="v-ab-5" class="clip" src="assets/broll/ab-5.mp4" data-start="10.138" data-duration="0.576" data-media-start="0" muted playsinline></video></div><div class="cheia ab-p" id="c-ab-6"><video id="v-ab-6" class="clip" src="assets/broll/ab-6.mp4" data-start="10.614" data-duration="0.926" data-media-start="0" muted playsinline></video></div><div id="ab-t" style="top:1282px"><div class="mask"><span class="sobe" id="ab-caso">CASO</span></div><div class="nome"><span class="le" id="ab-l0">B</span><span class="le" id="ab-l1">O</span><span class="le" id="ab-l2">C</span><span class="le" id="ab-l3">A</span><span class="le esp"> </span><span class="le" id="ab-l5">R</span><span class="le" id="ab-l6">O</span><span class="le" id="ab-l7">S</span><span class="le" id="ab-l8">A</span></div></div></div>
+    <div class="par" id="par"><div class="lado" id="par-e"><video id="v-par-projeta" class="clip" src="assets/broll/par-projeta.mp4" data-start="32.807" data-duration="4.08" data-media-start="0" muted playsinline></video></div><i id="fio"></i><div class="lado" id="par-d"><video id="v-par-sustenta" class="clip" src="assets/broll/par-sustenta.mp4" data-start="34.847" data-duration="2.04" data-media-start="0" muted playsinline></video></div></div>
+    <div class="unica" id="unica"><video id="v-unica" class="clip" src="assets/broll/unica.mp4" data-start="42.587" data-duration="3.88" data-media-start="0" muted playsinline></video></div>
+    <div class="cheia" id="c-cheia"><video id="v-cheia" class="clip" src="assets/broll/cheia.mp4" data-start="54.577" data-duration="2.73" data-media-start="0" muted playsinline></video></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.to({}, { duration: 72.567 }, 0);
+    tl.to({}, { duration: 72.333 }, 0);
     tl.fromTo("#p-div-praia", {opacity:1}, {opacity:1, duration:0.001}, 0);
     tl.set("#p-div-praia", {opacity:0}, 3.262);
     tl.set("#p-div-piscina", {opacity:1}, 3.262);
@@ -50,32 +50,46 @@
     tl.set("#p-div-quarto", {opacity:1}, 5.362);
     tl.set("#p-div-quarto", {opacity:0}, 8.428);
     tl.set("#ab", {opacity:1}, 8.113);
-    tl.set("#ab", {opacity:0}, 11.807);
+    tl.set("#ab", {opacity:0}, 11.54);
     tl.fromTo("#ab", {x:1080, filter:"blur(20px)"}, {x:0, filter:"blur(0px)", duration:0.3, ease:"power3.inOut", immediateRender:false}, 8.113);
-    tl.to("#ab", {x:-1080, filter:"blur(20px)", duration:0.34, ease:"power3.inOut"}, 11.467);
+    tl.to("#ab", {x:-1080, filter:"blur(20px)", duration:0.34, ease:"power3.inOut"}, 11.2);
     tl.to("#p-div-quarto", {x:-1080, filter:"blur(20px)", duration:0.3, ease:"power3.inOut"}, 8.113);
     tl.set("#c-ab-1", {opacity:1}, 8.108);
-    tl.set("#c-ab-1", {opacity:0}, 9.372);
-    tl.fromTo("#v-ab-1", {scale:1.13}, {scale:1, duration:0.5, ease:"power3.out", immediateRender:false}, 8.113);
-    tl.set("#c-ab-2", {opacity:1}, 9.372);
-    tl.set("#c-ab-2", {opacity:0}, 10.415);
-    tl.fromTo("#v-ab-2", {scale:1.13}, {scale:1, duration:0.5, ease:"power3.out", immediateRender:false}, 9.377);
-    tl.set("#c-ab-3", {opacity:1}, 10.415);
-    tl.set("#c-ab-3", {opacity:0}, 11.802);
-    tl.fromTo("#v-ab-3", {scale:1.13}, {scale:1, duration:0.5, ease:"power3.out", immediateRender:false}, 10.42);
-    tl.fromTo("#ab-caso", {yPercent:110}, {yPercent:0, duration:0.4, ease:"power3.out"}, 8.433);
-    tl.fromTo("#ab-boca", {yPercent:110}, {yPercent:0, duration:0.4, ease:"power3.out"}, 8.855);
-    tl.fromTo("#ab-rosa", {yPercent:110}, {yPercent:0, duration:0.4, ease:"power3.out"}, 9.116);
-    tl.fromTo("#ab-sub", {scaleX:0}, {scaleX:1, duration:0.4, ease:"power2.inOut", immediateRender:false}, 9.638);
-    tl.fromTo("#par", {opacity:0, scale:0.86}, {opacity:1, scale:1, duration:0.4, ease:"power2.out", immediateRender:false}, 33.173);
-    tl.fromTo("#fio", {scaleY:0}, {scaleY:1, duration:0.4, ease:"power2.out", immediateRender:false}, 33.273);
-    tl.fromTo("#par-d", {opacity:0, filter:"blur(14px)"}, {opacity:1, filter:"blur(0px)", duration:0.4, ease:"power2.out", immediateRender:false}, 35.213);
-    tl.to("#par", {opacity:0, duration:0.22, ease:"none"}, 36.933);
-    tl.fromTo("#unica", {opacity:0, scale:1.05, filter:"blur(16px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.5, ease:"power2.out", immediateRender:false}, 42.953);
-    tl.to("#unica", {opacity:0, duration:0.25, ease:"none"}, 46.483);
-    tl.fromTo("#c-cheia", {opacity:0, filter:"blur(12px)"}, {opacity:1, filter:"blur(0px)", duration:0.45, ease:"sine.inOut", immediateRender:false}, 54.943);
-    tl.fromTo("#v-cheia", {scale:1}, {scale:1.05, duration:2.63, ease:"none", immediateRender:false}, 54.943);
-    tl.to("#c-cheia", {opacity:0, duration:0.35, ease:"sine.inOut"}, 57.223);
+    tl.set("#c-ab-1", {opacity:0}, 8.805);
+    tl.fromTo("#v-ab-1", {scale:1.14}, {scale:1, duration:0.42, ease:"expo.out", immediateRender:false}, 8.113);
+    tl.set("#c-ab-2", {opacity:1}, 8.805);
+    tl.set("#c-ab-2", {opacity:0}, 9.281);
+    tl.fromTo("#v-ab-2", {scale:1.14}, {scale:1, duration:0.42, ease:"expo.out", immediateRender:false}, 8.81);
+    tl.set("#c-ab-3", {opacity:1}, 9.281);
+    tl.set("#c-ab-3", {opacity:0}, 9.757);
+    tl.fromTo("#v-ab-3", {scale:1.14}, {scale:1, duration:0.42, ease:"expo.out", immediateRender:false}, 9.286);
+    tl.set("#c-ab-4", {opacity:1}, 9.757);
+    tl.set("#c-ab-4", {opacity:0}, 10.233);
+    tl.fromTo("#v-ab-4", {scale:1.14}, {scale:1, duration:0.42, ease:"expo.out", immediateRender:false}, 9.762);
+    tl.set("#c-ab-5", {opacity:1}, 10.233);
+    tl.set("#c-ab-5", {opacity:0}, 10.709);
+    tl.fromTo("#v-ab-5", {scale:1.14}, {scale:1, duration:0.42, ease:"expo.out", immediateRender:false}, 10.238);
+    tl.set("#c-ab-6", {opacity:1}, 10.709);
+    tl.set("#c-ab-6", {opacity:0}, 11.535);
+    tl.fromTo("#v-ab-6", {scale:1.14}, {scale:1, duration:0.42, ease:"expo.out", immediateRender:false}, 10.714);
+    tl.fromTo("#ab-caso", {yPercent:110}, {yPercent:0, duration:0.35, ease:"power3.out"}, 8.81);
+    tl.fromTo("#ab-l0", {x:-280, opacity:0, filter:"blur(10px)"}, {x:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"expo.out"}, 9.286);
+    tl.fromTo("#ab-l1", {x:-210, opacity:0, filter:"blur(10px)"}, {x:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"expo.out"}, 9.286);
+    tl.fromTo("#ab-l2", {x:-140, opacity:0, filter:"blur(10px)"}, {x:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"expo.out"}, 9.286);
+    tl.fromTo("#ab-l3", {x:-70, opacity:0, filter:"blur(10px)"}, {x:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"expo.out"}, 9.286);
+    tl.fromTo("#ab-l5", {x:70, opacity:0, filter:"blur(10px)"}, {x:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"expo.out"}, 9.286);
+    tl.fromTo("#ab-l6", {x:140, opacity:0, filter:"blur(10px)"}, {x:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"expo.out"}, 9.286);
+    tl.fromTo("#ab-l7", {x:210, opacity:0, filter:"blur(10px)"}, {x:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"expo.out"}, 9.286);
+    tl.fromTo("#ab-l8", {x:280, opacity:0, filter:"blur(10px)"}, {x:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"expo.out"}, 9.286);
+    tl.fromTo("#par", {opacity:0, scale:0.86}, {opacity:1, scale:1, duration:0.4, ease:"power2.out", immediateRender:false}, 32.907);
+    tl.fromTo("#fio", {scaleY:0}, {scaleY:1, duration:0.4, ease:"power2.out", immediateRender:false}, 33.007);
+    tl.fromTo("#par-d", {opacity:0, filter:"blur(14px)"}, {opacity:1, filter:"blur(0px)", duration:0.4, ease:"power2.out", immediateRender:false}, 34.947);
+    tl.to("#par", {opacity:0, duration:0.22, ease:"none"}, 36.667);
+    tl.fromTo("#unica", {opacity:0, scale:1.05, filter:"blur(16px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.5, ease:"power2.out", immediateRender:false}, 42.687);
+    tl.to("#unica", {opacity:0, duration:0.25, ease:"none"}, 46.217);
+    tl.fromTo("#c-cheia", {opacity:0, filter:"blur(12px)"}, {opacity:1, filter:"blur(0px)", duration:0.45, ease:"sine.inOut", immediateRender:false}, 54.677);
+    tl.fromTo("#v-cheia", {scale:1}, {scale:1.05, duration:2.63, ease:"none", immediateRender:false}, 54.677);
+    tl.to("#c-cheia", {opacity:0, duration:0.35, ease:"sine.inOut"}, 56.957);
     window.__timelines["clipes-br"] = tl;
   </script>
 </template>
