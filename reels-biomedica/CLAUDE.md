@@ -401,6 +401,30 @@ página aguenta uma entrega por vez.
     todos os vídeos dela. Continua abafada no P&B (`preparar_musica.py`).
   Ficou da 3ª: zooms leves, legenda a 1200, o risco só no "creme, treino ou dieta", VISÍVEL e SILENCIOSO.
 
+- **"Caso Boca Rosa" (22/12, `projetos/boca-rosa/`, quadro de famosas):** "tipo o da Virgínia, com a estética de agora,
+  fundo esfumado"; três vídeos da Boca Rosa pelo chat ("em qualquer momento, desde que mostrando o glúteo") e "as
+  referências de antes e depois". Ela sentada no sofá branco, 3 takes. Ordem: `montar_video.py`, `preparar_clipes.py`,
+  `montar_plano.py`.
+  - **da Virgínia:** o gancho em tela dividida esfumada (painel de 840 px, 32% esfumado; o vídeo dela desce 140 px; os
+    três vídeos trocando em corte seco nas frases) e a abertura do quadro numa pausa de 2,4 s no corte do 1º para o 2º
+    take (8,333 s, no silêncio; a imagem parada fica debaixo da tela cheia). A abertura agora **sem luz, véu nem
+    brilho** (regra do Verão): a piscina dela em câmera lenta saindo do desfoque, "CASO" pequeno espaçado e BOCA ROSA
+    gigante letra por letra (whoosh grave); sai em corte seco para o 2º take;
+  - **o antes e depois (a dentista) com vídeos no lugar das fotos:** o par com o fio branco no "o ácido hialurônico, que
+    projeta, e o bioestimulador, que sustenta" (um lado por produto), a única de cantos arredondados no "volume e
+    sustentação, quando trabalhados juntos" e a tela cheia esmaecendo no "E o que o caso da Boca Rosa traz pra gente?";
+    o par e a única **abaixo do texto** (1300 px), sobre o colo e o iPad dela;
+  - **os vídeos que vêm de post de outro profissional:** só o glúteo dela; recorte acima das legendas queimadas
+    (~980–1090 px de 1280), abaixo da marca d'água ("@dr.verginelli", 147–213 px, do 3 s em diante) e sem a touca com a
+    marca da clínica, a aplicação, o médico ou a mão de outra pessoa (`CLIPES` no `preparar_clipes.py`, com o que cada
+    trecho mostra). Os originais ficam em `assets/broll-orig/` e os cortes em `assets/broll/`, fora do git;
+  - estética do Bioestimulador v4: Roboto branca a 1200, palavras gigantes letra por letra (1 LITRO, CONSTRUÇÃO,
+    AVALIAÇÃO), zoom leve em corte seco (1,2x; 1,35x no P&B e no fecho), P&B no "1 litro até assusta", **o único risco
+    no "1 LITRO / EM UMA ÚNICA SESSÃO"** com o "Associou os dois produtos" entrando embaixo ainda com o riscado na tela
+    (sozinho, o risco ficava 0,3 s: ela emenda a frase seguinte), "Airport Lounge" por baixo e o motion final;
+  - **texto branco sobre a tela cheia clara** (parede branca, pele): o recorte centrado no corpo dela, para a frase cair
+    na pele e não na parede.
+
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,

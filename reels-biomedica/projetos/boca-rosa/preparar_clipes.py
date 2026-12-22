@@ -1,0 +1,99 @@
+"""Os vídeos da Boca Rosa no "Caso Boca Rosa": cada trecho cortado no tamanho da caixa em que aparece, a 30 quadros/s e
+com o número exato de quadros que fica na tela (mais PRE no começo).
+
+Uso: python3 preparar_clipes.py [--conferir]   (na pasta do projeto; lê assets/broll-orig/, escreve assets/broll/, os
+dois fora do git; --conferir faz uma folha com o 1º, o do meio e o último quadro de cada um no rascunho)
+
+Os três vídeos vieram pelo chat (22/12), 720×1280: "tela" (gravação de tela: ela na piscina de biquíni de onça, 60
+quadros/s, sem texto), "insta-1" (de biquíni branco num quarto claro; do 3 s em diante tem a marca de outro
+profissional no alto, que fica fora do recorte) e "insta-2" (o post de outro médico: na praia, a aplicação e o
+resultado, com legendas queimadas a ~980–1010 px de altura). Regra dele: **só trechos mostrando o glúteo dela**; nada
+do outro médico, da aplicação, da marca d'água nem das legendas queimadas (os recortes param acima delas).
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).parent
+ORIG = AQUI / "assets" / "broll-orig"
+SAIDA = AQUI / "assets" / "broll"
+FPS = 30
+PRE = 3                          # quadros a mais no começo (o vídeo começa a tocar antes de aparecer)
+
+# nome: (arquivo, início (s), velocidade, centro do recorte (x, y em px do 720×1280), largura do recorte,
+#        tamanho de saída (l, a), quadros na tela, o que é)
+CLIPES = {
+    # tela dividida do gancho (o painel de cima, 1080×840, esfumando no vídeo dela)
+    "div-praia": ("insta-2", 2.30, 1.0, (360, 690), 720, (1080, 840), 100, "na praia, de costas (acima da legenda)"),
+    "div-piscina": ("tela", 2.20, 1.0, (360, 950), 720, (1080, 840), 65, "na piscina, andando de costas"),
+    "div-quarto": ("insta-1", 4.00, 1.0, (400, 1000), 720, (1080, 840), 91, "no quarto, de costas"),
+    # a abertura do quadro, em tela cheia, devagar (0,62x), sem o rosto do começo nem a mão de outra pessoa do fim
+    "abertura": ("tela", 10.95, 0.62, (360, 640), 720, (1080, 1920), 74, "na piscina, de lado"),
+    # o par, lado a lado com um fio branco: o que projeta (de lado) e o que sustenta (de costas)
+    "par-projeta": ("insta-1", 8.00, 1.0, (330, 1040), 500, (438, 420), 121, "de lado, a projeção"),
+    "par-sustenta": ("insta-2", 51.95, 1.0, (360, 735), 500, (438, 420), 60, "de costas, o resultado"),
+    # a foto única de cantos arredondados, saindo do desfoque, devagar (0,39x), depois que sai a mão de outra pessoa
+    "unica": ("tela", 14.62, 0.39, (360, 980), 720, (780, 480), 116, "de perto, na piscina"),
+    # tela cheia esmaecendo; abaixo da marca d'água (o resultado do insta-2 não serve: a touca tem a marca da clínica dele)
+    "cheia": ("insta-1", 14.00, 1.0, (300, 700), 520, (1080, 1920), 82, "no quarto, de costas, inteira"),
+}
+
+
+def quadros(arq):
+    return int(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+                               "stream=nb_read_frames", "-of", "csv=p=0", str(arq)], capture_output=True, text=True).stdout)
+
+
+def main():
+    SAIDA.mkdir(parents=True, exist_ok=True)
+    for nome, (arq, ini, vel, (cx, cy), cw, (ow, oh), n, desc) in CLIPES.items():
+        ch = round(cw * oh / ow / 2) * 2
+        cw = round(cw / 2) * 2
+        x = min(max(round(cx - cw / 2), 0), 720 - cw)
+        y = min(max(round(cy - ch / 2), 0), 1280 - ch)
+        n += PRE
+        ss = max(ini - PRE / FPS * vel, 0)
+        # a velocidade: os quadros do original espaçados por 1/vel (a 60 quadros/s, 0,5x ainda tem quadro novo a cada
+        # quadro de saída); depois, 30 quadros/s
+        vf = (f"setpts=(PTS-STARTPTS)/{vel},fps={FPS},crop={cw}:{ch}:{x}:{y},scale={ow}:{oh}:flags=lanczos,setsar=1,"
+              "format=yuv420p")
+        saida = SAIDA / f"{nome}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.4f}", "-i", str(ORIG / f"{arq}.mp4"), "-an", "-vf", vf,
+                        "-frames:v", str(n), "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-g", "15",
+                        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                        "-movflags", "+faststart", str(saida)], check=True)
+        q = quadros(saida)
+        assert q == n, f"{nome}: {q} quadros, esperava {n}"
+        print(f"ok: {saida.name} ({n} quadros, {arq} {ini:.2f} s, {vel}x, recorte {cw}×{ch} em {x},{y}: {desc})")
+    if "--conferir" in sys.argv:
+        conferir()
+
+
+def conferir():
+    S = Path("/tmp/claude-0/-home-user-Criator-de-conte-dos/b4710c26-f76e-548d-a433-062b4c5d2969/scratchpad/br")
+    imgs = []
+    for nome, c in CLIPES.items():
+        n = c[6] + PRE
+        for k, q in enumerate((PRE, PRE + n // 2, n - 1)):
+            png = S / f"cf-{nome}-{k}.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(SAIDA / f"{nome}.mp4"), "-vf",
+                            f"select=eq(n\\,{q}),scale=-2:300", "-frames:v", "1", str(png)], check=True)
+            imgs.append(png)
+    from PIL import Image
+    ims = [Image.open(p) for p in imgs]
+    larg = max(sum(im.width for im in ims[i:i + 3]) for i in range(0, len(ims), 3))
+    out = Image.new("RGB", (larg * 2 + 20, 4 * 310), "white")
+    for i in range(0, len(ims), 3):
+        r = i // 3
+        x0 = (r % 2) * (larg + 20)
+        y0 = (r // 2) * 310
+        x = x0
+        for im in ims[i:i + 3]:
+            out.paste(im, (x, y0))
+            x += im.width + 4
+    out.save(S / "clipes.jpg")
+    print("folha:", S / "clipes.jpg")
+
+
+if __name__ == "__main__":
+    main()

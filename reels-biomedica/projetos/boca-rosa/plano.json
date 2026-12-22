@@ -1,0 +1,241 @@
+{
+ "video": "assets/video/base.mp4",
+ "video_original": "assets/video/voz.wav",
+ "video_tem_audio": true,
+ "duracao": 71.8667,
+ "cores": {
+  "texto": "#FFFFFF",
+  "destaque": "#FFFFFF",
+  "destaque_escuro": "#FFFFFF",
+  "brilho": false,
+  "vazamento": "#FF7A2E"
+ },
+ "legendas": [],
+ "fotos": [],
+ "transicoes": [],
+ "extras": [
+  {
+   "id": "clipes-br",
+   "src": "compositions/clipes-br.html",
+   "z": 6
+  },
+  {
+   "id": "legendas-br",
+   "src": "compositions/legendas-br.html",
+   "z": 7
+  },
+  {
+   "id": "motion-fim",
+   "src": "compositions/motion-fim.html",
+   "z": 9
+  }
+ ],
+ "js_raiz": [
+  "tl.fromTo(\".cam\", {y:140}, {y:140, duration:0.001}, 0);",
+  "tl.set(\".cam\", {y:0}, 8.383);"
+ ],
+ "sfx_extra": [
+  {
+   "t": 1.46,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 3.2666666666666666,
+   "som": "click",
+   "vol": 0.5
+  },
+  {
+   "t": 5.366666666666666,
+   "som": "click",
+   "vol": 0.5
+  },
+  {
+   "t": 8.189,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 8.748,
+   "som": "whoosh-grave",
+   "vol": 0.55
+  },
+  {
+   "t": 10.733333333333333,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 13.356,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 14.771,
+   "som": "whoosh-grave",
+   "vol": 0.55
+  },
+  {
+   "t": 17.666666666666668,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 18.843333333333334,
+   "som": "impacto",
+   "vol": 0.9
+  },
+  {
+   "t": 19.24,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 19.9,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 21.8,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 23.389,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 23.68,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 25.44,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 25.9,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 26.5,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 28.86,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 29.28,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 29.459999999999997,
+   "som": "lapis",
+   "vol": 0.4
+  },
+  {
+   "t": 29.88,
+   "som": "lapis",
+   "vol": 0.4
+  },
+  {
+   "t": 32.296,
+   "som": "whoosh-rapido",
+   "vol": 0.6
+  },
+  {
+   "t": 33.58,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 34.48,
+   "som": "click",
+   "vol": 0.6
+  },
+  {
+   "t": 35.712,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 36.289,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 38.06,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 41.58,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 42.076,
+   "som": "whoosh-rapido",
+   "vol": 0.6
+  },
+  {
+   "t": 47.66,
+   "som": "brilho",
+   "vol": 0.6
+  },
+  {
+   "t": 48.156,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 52.435,
+   "som": "whoosh-grave",
+   "vol": 0.55
+  },
+  {
+   "t": 54.21,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 59.78,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 61.689,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 63.072,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 65.595,
+   "som": "whoosh-grave",
+   "vol": 0.55
+  },
+  {
+   "t": 66.39666666666666,
+   "som": "motion-final",
+   "vol": 2.0
+  }
+ ],
+ "volume_efeitos": 0.5,
+ "trilha": {
+  "src": "assets/musica/Airport_Lounge.mp3",
+  "inicio_trilha": 0.0,
+  "fade_in": 0.5,
+  "fade_out": 2.0
+ }
+}
