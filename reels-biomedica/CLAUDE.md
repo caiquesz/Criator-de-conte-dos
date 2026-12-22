@@ -424,6 +424,24 @@ página aguenta uma entrega por vez.
     (sozinho, o risco ficava 0,3 s: ela emenda a frase seguinte), "Airport Lounge" por baixo e o motion final;
   - **texto branco sobre a tela cheia clara** (parede branca, pele): o recorte centrado no corpo dela, para a frase cair
     na pele e não na parede.
+  **2ª versão ("no geral tá indo no caminho bom; ficou ótimo esteticamente, gostei dos esfumados e das partes que você
+  pegou dos vídeos"):**
+  - **"a letra maiúscula ficou muito grande"; "mantenha o minimalismo de sempre; a do bioestimulador (v4) eu não gostei,
+    pode manter as anteriores, por exemplo a do Menos é mais":** a estética de revista do Bioestimulador v4 (palavras
+    gigantes letra por letra, de 160–230 px) não volta. Maiúsculas de 84 px (Roboto 300), um risco e um sublinhado,
+    como no "Menos é mais" v3;
+  - **"a parte que ela tá apertando o glúteo ficou cortada errado":** um vídeo vertical de glúteo de perto não cabe na
+    faixa deitada da "única" (780×480): cortava o glúteo ao meio. Na faixa, só plano mais aberto em que o glúteo inteiro
+    cabe (de lado, no quarto); o de perto vai em tela cheia. Confira na folha do `--conferir` que o glúteo aparece
+    inteiro em todo recorte;
+  - **"a entrada do caso ficou sem graça, dá uma mais animada":** montagem no tempo da música (a pausa passou a 3,13 s,
+    seis tempos a 115 por minuto, `inicio_trilha` calculado para um tempo forte cair no começo): entra empurrando o
+    vídeo dela para o lado (chicote com desfoque, `.cam` no `js_raiz` e o painel juntos), três planos do glúteo
+    trocando a cada dois tempos com tranco de zoom, CASO / BOCA / ROSA subindo de uma máscara no tempo, traço
+    sublinhando o nome; sai empurrada pelo 2º take já andando. Movimento, nada de luz. O título a 1200 cai na pele (no
+    biquíni branco não se lia);
+  - **"uma música mais animada":** "Disco con Tutti" (Kevin MacLeod, CC BY 4.0, incompetech), 11 dB abaixo da voz e
+    subindo 6 dB na abertura. O bumbo medido na faixa de 40–150 Hz deu o tempo e a fase.
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 

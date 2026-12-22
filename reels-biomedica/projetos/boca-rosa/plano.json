@@ -2,7 +2,7 @@
  "video": "assets/video/base.mp4",
  "video_original": "assets/video/voz.wav",
  "video_tem_audio": true,
- "duracao": 71.8667,
+ "duracao": 72.5667,
  "cores": {
   "texto": "#FFFFFF",
   "destaque": "#FFFFFF",
@@ -32,7 +32,9 @@
  ],
  "js_raiz": [
   "tl.fromTo(\".cam\", {y:140}, {y:140, duration:0.001}, 0);",
-  "tl.set(\".cam\", {y:0}, 8.383);"
+  "tl.fromTo(\".cam\", {x:0, filter:\"blur(0px)\"}, {x:-1080, filter:\"blur(20px)\", duration:0.3, ease:\"power3.inOut\", immediateRender:false}, 8.113);",
+  "tl.set(\".cam\", {y:0}, 11.447);",
+  "tl.fromTo(\".cam\", {x:1080, filter:\"blur(20px)\"}, {x:0, filter:\"blur(0px)\", duration:0.34, ease:\"power3.inOut\", immediateRender:false}, 11.467);"
  ],
  "sfx_extra": [
   {
@@ -51,191 +53,198 @@
    "vol": 0.5
   },
   {
-   "t": 8.189,
-   "som": "whoosh-rapido",
-   "vol": 0.55
-  },
-  {
-   "t": 8.748,
-   "som": "whoosh-grave",
-   "vol": 0.55
-  },
-  {
-   "t": 10.733333333333333,
+   "t": 8.063,
    "som": "whoosh",
-   "vol": 0.45
+   "vol": 0.6
   },
   {
-   "t": 13.356,
+   "t": 9.233,
    "som": "whoosh-rapido",
    "vol": 0.45
   },
   {
-   "t": 14.771,
-   "som": "whoosh-grave",
-   "vol": 0.55
+   "t": 9.638,
+   "som": "lapis",
+   "vol": 0.3
   },
   {
-   "t": 17.666666666666668,
+   "t": 10.276,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 11.417,
+   "som": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "t": 14.089,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 15.709,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 18.4,
    "som": "whoosh",
    "vol": 0.45
   },
   {
-   "t": 18.843333333333334,
+   "t": 19.576666666666668,
    "som": "impacto",
    "vol": 0.9
   },
   {
-   "t": 19.24,
+   "t": 19.973,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 19.9,
+   "t": 20.633333333333333,
    "som": "whoosh",
    "vol": 0.45
   },
   {
-   "t": 21.8,
+   "t": 22.533,
    "som": "click-agudo",
    "vol": 0.6
   },
   {
-   "t": 23.389,
+   "t": 24.123,
    "som": "whoosh-rapido",
    "vol": 0.45
   },
   {
-   "t": 23.68,
+   "t": 26.173,
    "som": "click-agudo",
    "vol": 0.6
   },
   {
-   "t": 25.44,
+   "t": 26.633,
    "som": "click-agudo",
    "vol": 0.6
   },
   {
-   "t": 25.9,
-   "som": "click-agudo",
-   "vol": 0.6
-  },
-  {
-   "t": 26.5,
+   "t": 27.233333333333334,
    "som": "whoosh",
    "vol": 0.45
   },
   {
-   "t": 28.86,
+   "t": 29.593,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 29.28,
+   "t": 30.013,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 29.459999999999997,
+   "t": 30.19333333333333,
    "som": "lapis",
    "vol": 0.4
   },
   {
-   "t": 29.88,
+   "t": 30.613333333333333,
    "som": "lapis",
    "vol": 0.4
   },
   {
-   "t": 32.296,
+   "t": 33.029,
    "som": "whoosh-rapido",
    "vol": 0.6
   },
   {
-   "t": 33.58,
+   "t": 34.313,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 34.48,
+   "t": 35.213,
    "som": "click",
    "vol": 0.6
   },
   {
-   "t": 35.712,
+   "t": 36.445,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 36.289,
+   "t": 37.023,
    "som": "whoosh-rapido",
    "vol": 0.45
   },
   {
-   "t": 38.06,
+   "t": 38.793,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 41.58,
+   "t": 42.313,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 42.076,
+   "t": 42.809,
    "som": "whoosh-rapido",
    "vol": 0.6
   },
   {
-   "t": 47.66,
+   "t": 48.393,
    "som": "brilho",
    "vol": 0.6
   },
   {
-   "t": 48.156,
+   "t": 48.889,
    "som": "whoosh-rapido",
    "vol": 0.45
   },
   {
-   "t": 52.435,
-   "som": "whoosh-grave",
-   "vol": 0.55
+   "t": 53.573,
+   "som": "lapis",
+   "vol": 0.35
   },
   {
-   "t": 54.21,
+   "t": 54.943,
    "som": "whoosh",
    "vol": 0.5
   },
   {
-   "t": 59.78,
+   "t": 60.513,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 61.689,
+   "t": 62.423,
    "som": "whoosh-rapido",
    "vol": 0.45
   },
   {
-   "t": 63.072,
+   "t": 63.805,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 65.595,
-   "som": "whoosh-grave",
-   "vol": 0.55
+   "t": 66.533,
+   "som": "click-agudo",
+   "vol": 0.7
   },
   {
-   "t": 66.39666666666666,
+   "t": 67.12966666666667,
    "som": "motion-final",
    "vol": 2.0
   }
  ],
  "volume_efeitos": 0.5,
  "trilha": {
-  "src": "assets/musica/Airport_Lounge.mp3",
-  "inicio_trilha": 0.0,
+  "src": "assets/musica/Disco_con_Tutti.mp3",
+  "inicio_trilha": 2.0557,
   "fade_in": 0.5,
-  "fade_out": 2.0
+  "fade_out": 2.0,
+  "abaixo_da_voz_db": 11,
+  "sobe_nas_pausas_db": 6
  }
 }

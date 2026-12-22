@@ -26,16 +26,19 @@ CLIPES = {
     # tela dividida do gancho (o painel de cima, 1080×840, esfumando no vídeo dela)
     "div-praia": ("insta-2", 2.30, 1.0, (360, 690), 720, (1080, 840), 100, "na praia, de costas (acima da legenda)"),
     "div-piscina": ("tela", 2.20, 1.0, (360, 950), 720, (1080, 840), 65, "na piscina, andando de costas"),
-    "div-quarto": ("insta-1", 4.00, 1.0, (400, 1000), 720, (1080, 840), 91, "no quarto, de costas"),
-    # a abertura do quadro, em tela cheia, devagar (0,62x), sem o rosto do começo nem a mão de outra pessoa do fim
-    "abertura": ("tela", 10.95, 0.62, (360, 640), 720, (1080, 1920), 74, "na piscina, de lado"),
+    "div-quarto": ("insta-1", 4.00, 1.0, (400, 1000), 720, (1080, 840), 93, "no quarto, de costas"),
+    # a abertura do quadro, em tela cheia: três planos trocando no tempo da música (dois tempos cada), devagar; o título
+    # (a 1200 px) cai na pele, nunca no biquíni branco (no quarto ele ficava em cima do biquíni)
+    "ab-1": ("tela", 10.95, 0.62, (360, 640), 720, (1080, 1920), 40, "na piscina, de lado (sem o rosto do começo)"),
+    "ab-2": ("tela", 14.62, 0.32, (360, 640), 720, (1080, 1920), 33, "na piscina, de costas (depois da mão de outra pessoa)"),
+    "ab-3": ("tela", 11.97, 0.38, (360, 640), 720, (1080, 1920), 43, "na piscina, de costas (antes da mão de outra pessoa, 12,6 s)"),
     # o par, lado a lado com um fio branco: o que projeta (de lado) e o que sustenta (de costas)
     "par-projeta": ("insta-1", 8.00, 1.0, (330, 1040), 500, (438, 420), 121, "de lado, a projeção"),
     "par-sustenta": ("insta-2", 51.95, 1.0, (360, 735), 500, (438, 420), 60, "de costas, o resultado"),
-    # a foto única de cantos arredondados, saindo do desfoque, devagar (0,39x), depois que sai a mão de outra pessoa
-    "unica": ("tela", 14.62, 0.39, (360, 980), 720, (780, 480), 116, "de perto, na piscina"),
-    # tela cheia esmaecendo; abaixo da marca d'água (o resultado do insta-2 não serve: a touca tem a marca da clínica dele)
-    "cheia": ("insta-1", 14.00, 1.0, (300, 700), 520, (1080, 1920), 82, "no quarto, de costas, inteira"),
+    # a foto única de cantos arredondados, saindo do desfoque, devagar: de lado, com o glúteo inteiro na faixa
+    "unica": ("insta-1", 17.90, 0.8, (360, 1030), 720, (780, 480), 118, "no quarto, de lado, virando"),
+    # tela cheia esmaecendo: ela apertando o glúteo, inteiro no quadro (na faixa da 1ª versão ele ficava cortado ao meio)
+    "cheia": ("tela", 14.98, 0.4, (360, 640), 720, (1080, 1920), 83, "na piscina, de costas, a mão dela no glúteo"),
 }
 
 
@@ -82,7 +85,7 @@ def conferir():
     from PIL import Image
     ims = [Image.open(p) for p in imgs]
     larg = max(sum(im.width for im in ims[i:i + 3]) for i in range(0, len(ims), 3))
-    out = Image.new("RGB", (larg * 2 + 20, 4 * 310), "white")
+    out = Image.new("RGB", (larg * 2 + 20, (len(ims) // 3 + 1) // 2 * 310), "white")
     for i in range(0, len(ims), 3):
         r = i // 3
         x0 = (r % 2) * (larg + 20)
