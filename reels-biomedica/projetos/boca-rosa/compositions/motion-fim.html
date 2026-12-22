@@ -7,12 +7,12 @@
     #fim video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
   </style>
   <div id="root" data-composition-id="motion-fim" data-width="1080" data-height="1920">
-    <div id="fim"><video id="v-fim" class="clip" src="assets/video/motion-final.mp4" data-start="66.817" data-duration="5.5" data-media-start="0" muted playsinline></video></div>
+    <div id="fim"><video id="v-fim" class="clip" src="assets/video/motion-final.mp4" data-start="66.85" data-duration="5.5" data-media-start="0" muted playsinline></video></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 72.333 }, 0);
-    tl.fromTo("#fim", {opacity:0}, {opacity:1, duration:0.4, ease:"power1.inOut"}, 66.817);
+    tl.fromTo("#fim", {opacity:0}, {opacity:1, duration:0.4, ease:"power1.inOut"}, 66.85);
     window.__timelines["motion-fim"] = tl;
   </script>
 </template>

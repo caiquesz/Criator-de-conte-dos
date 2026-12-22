@@ -462,6 +462,18 @@ página aguenta uma entrega por vez.
     (0,3–0,6x) trocando a cada dois tempos. Agora são seis planos em velocidade normal, um por tempo, alternando a
     piscina e o quarto, com tranco de zoom, e o grave volta junto. "CASO" sobe no 2º tempo e BOCA ROSA (112 px) chega no
     3º, as letras se juntando de longe e saindo do desfoque.
+  **4ª versão:**
+  - **"um dos tratamentos está pegando uma bordinha branca":** o fio branco do par crescia logo depois do primeiro
+    lado, sozinho na borda dele por 2 s, e parecia moldura. Agora ele só entra com o segundo lado. Confira também as
+    bordas de cada recorte: nenhuma faixa clara colada na borda (o batente da porta e a quina do armário no quarto);
+  - **"o que vem depois deu um corte no glúteo":** o recorte de perto na clínica parava acima da legenda queimada do
+    post, e a legenda passa por cima da parte de baixo do glúteo. Lá o glúteo inteiro só cabe no plano de longe
+    (56–58 s), que fica acima dela. Regra: o glúteo inteiro, com folga dos quatro lados, em todo quadro do trecho; se
+    uma legenda queimada o atravessa, troque de trecho;
+  - **música: ele escolheu a "World of Magic"** (Duckmaw, Epidemic Sound, funky house, 123,94 por minuto), uma das
+    amostras da 3ª. A batida cheia entra na abertura (15,44 s do arquivo) e a pausa passou a 87 quadros (seis tempos
+    nesse andamento). **"A música está um pouco alta":** 15 dB abaixo da voz (11 era alto) e +6 nas pausas. Comece os
+    próximos vídeos dela já em 15.
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 

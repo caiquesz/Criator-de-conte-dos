@@ -12,7 +12,7 @@ branco, blusa branca sem manga, calça clara florida, iPad no colo, na frente de
 0–8,33 s aberto (o sofá inteiro), 8,33–39,73 s e 39,73–64,32 s de perto (o rosto a 42% da altura). Exportado do
 CapCut a 16,7 quadros/s (o movimento fica como ela mandou). A cor é a do vídeo dela.
 
-- **A pausa da abertura do quadro** (como na Virgínia): 2,87 s no corte do 1º para o 2º take (8,333 s, no silêncio
+- **A pausa da abertura do quadro** (como na Virgínia): 2,90 s no corte do 1º para o 2º take (8,333 s, no silêncio
   entre "mencionado" e "Em agosto"), com a imagem parada debaixo da abertura em tela cheia e silêncio na voz.
 - **Zoom in em corte seco, leve** (1,2x; 1,35x no P&B e no fecho), com o rosto na altura em que já estava, alternando
   com o plano aberto por frase (a referência de blazer marrom), como no "Bioestimulador" v3/v4.
@@ -26,13 +26,13 @@ AQUI = Path(__file__).parent
 V = AQUI / "assets" / "video"
 FPS = 30
 QUADROS = 1930                       # os quadros dela (64,33 s)
-PAUSA_Q, PAUSA_N = 250, 86           # a pausa da abertura: no quadro 250 (8,333 s), 86 quadros (2,87 s: seis tempos
-#                                       da música, "Conjunto", a 126 batidas por minuto)
+PAUSA_Q, PAUSA_N = 250, 87           # a pausa da abertura: no quadro 250 (8,333 s), 87 quadros (2,90 s: seis tempos
+#                                       da música, "World of Magic", a 123,94 batidas por minuto)
 PAUSA_EM, PAUSA_DUR = PAUSA_Q / FPS, PAUSA_N / FPS
 MOTION = AQUI.parent / "motion-final" / "renders" / "motion-final.mp4"
 MOTION_DUR = 5.5
 MOTION_INI = round(63.95 + PAUSA_DUR, 3)   # ela termina "avaliação" em 63,84 s
-TOTAL = round((MOTION_INI + MOTION_DUR) * FPS)      # 2169 quadros, 72,3 s
+TOTAL = round((MOTION_INI + MOTION_DUR) * FPS)      # 2170 quadros, 72,3 s
 TAKES = [0, 250, 1192, QUADROS]      # trocas de take do vídeo dela (quadros do original)
 PB = (493, 525)                      # "1 litro até assusta" (16,44 s) até o "Mas repara" (17,50 s)
 FILTRO_PB = "hue=s=0,eq=contrast=1.06"

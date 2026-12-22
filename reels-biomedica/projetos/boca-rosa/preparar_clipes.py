@@ -34,12 +34,16 @@ CLIPES = {
     "ab-2": ("insta-1", 12.20, 1.0, (400, 756), 590, (1080, 1920), 18, "no quarto, de costas"),
     "ab-3": ("tela", 11.95, 1.0, (360, 640), 720, (1080, 1920), 18, "na piscina, de costas, de perto"),
     "ab-4": ("insta-1", 14.30, 1.0, (400, 756), 590, (1080, 1920), 18, "no quarto, de costas, virando"),
-    "ab-5": ("tela", 14.50, 1.0, (360, 640), 720, (1080, 1920), 18, "na piscina, de costas (depois da mão de outra pessoa)"),
+    "ab-5": ("tela", 14.60, 1.0, (360, 640), 720, (1080, 1920), 18, "na piscina, de costas (a mão de outra pessoa sai em 14,55 s)"),
     "ab-6": ("insta-1", 16.20, 1.0, (400, 756), 590, (1080, 1920), 28, "no quarto, de lado"),
-    # o par, lado a lado com um fio branco: o que projeta (de lado) e o que sustenta (de costas); 3ª versão: no alto,
-    # acima da cabeça dela (a legenda desceu e ficou embaixo)
-    "par-projeta": ("insta-1", 8.00, 1.0, (330, 1040), 500, (438, 390), 121, "de lado, a projeção"),
-    "par-sustenta": ("insta-2", 51.95, 1.0, (360, 735), 500, (438, 390), 60, "de costas, o resultado"),
+    # o par, lado a lado com um fio branco: o que projeta e o que sustenta; 3ª versão: no alto, acima da cabeça dela.
+    # 4ª versão ("um está pegando uma bordinha branca; o que vem depois deu um corte no glúteo"): no quarto, de 11,6 s em
+    # diante, quando ela já se afastou do batente branco da porta (até 11,3 s o glúteo encosta nele, x ~600) e o
+    # recorte não pega a quina do armário; o resultado na clínica é o plano de longe (56–58 s), em que o glúteo inteiro
+    # fica acima da legenda queimada (no de perto, 50–55 s, a legenda passa por cima da parte de baixo dele) e o médico
+    # fica fora, à esquerda
+    "par-projeta": ("insta-1", 11.60, 1.0, (300, 1040), 520, (438, 390), 121, "no quarto, de costas e virando"),
+    "par-sustenta": ("insta-2", 56.00, 1.0, (375, 660), 360, (438, 390), 60, "na clínica, de costas, o resultado"),
     # a foto única de cantos arredondados, saindo do desfoque, devagar: de lado, com o glúteo inteiro na faixa
     "unica": ("insta-1", 17.90, 0.8, (360, 1030), 720, (660, 400), 118, "no quarto, de lado, virando"),
     # tela cheia esmaecendo: ela apertando o glúteo, inteiro no quadro (na faixa da 1ª versão ele ficava cortado ao meio)

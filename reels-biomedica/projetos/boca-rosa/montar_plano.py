@@ -23,7 +23,8 @@ mesma estética que a gente vem usando". Então:
     próxima"; "baixa um pouco, ficou muito próximo do rosto dela"; "não tô gostando desses riscos"): uma linha por vez
     trocando seca, a fala fina e as palavras que pesam em maiúscula de 84 px, Roboto branca sem sombra, sempre a 1370;
     nenhum risco nem sublinhado; zoom leve em corte seco, P&B no "1 litro até assusta" e o motion final;
-  - **música animada** (3ª versão): "Conjunto" (Duckmaw, Epidemic Sound), com o grave voltando na abertura.
+  - **música animada**: "World of Magic" (Duckmaw, Epidemic Sound; a que ele escolheu entre as amostras da 3ª
+    versão), com a batida cheia voltando na abertura; 4ª versão: 4 dB mais baixa ("a música está um pouco alta").
 """
 import json
 import re
@@ -83,10 +84,10 @@ assert all(b[1] == a[2] + 1 for a, b in zip(L, L[1:])), "as legendas têm que co
 Y_TEXTO = 1370                       # 3ª versão: "baixa um pouco as legendas, ficou muito próximo do rosto dela" (era
 #   1200: no gancho, com ela de longe, caía no queixo). Aqui fica na mão e no cabelo dela (a parte escura do quadro)
 PAUSA_INI, PAUSA_FIM = PAUSA_EM, PAUSA_EM + PAUSA_DUR
-# a abertura no tempo da música ("Conjunto", 126 por minuto): seis tempos, um plano por tempo
-BPM, FASE = 126.0, 0.424             # o bumbo (40–150 Hz) a 126 por minuto, o primeiro a 0,424 s do arquivo
+# a abertura no tempo da música ("World of Magic", 123,94 por minuto): seis tempos, um plano por tempo
+BPM, FASE = 123.94, 0.430            # o bumbo (40–150 Hz) a 123,94 por minuto, o primeiro a 0,430 s do arquivo
 BATIDA = 60 / BPM
-VOLTA = FASE + 63 * BATIDA           # 30,42 s do arquivo: o grave volta depois de um compasso sem ele (28,5–30,4 s)
+VOLTA = FASE + 31 * BATIDA           # 15,44 s do arquivo: a batida cheia entra depois de dois tempos sem grave (14,5–15,4 s)
 AB_INI = round(PAUSA_INI - 0.22, 3)  # o empurrão de entrada começa com o vídeo dela ainda andando
 CORTES = [round(PAUSA_INI + k * BATIDA, 3) for k in range(1, 6)]
 AB_FIM = round(PAUSA_FIM + 0.34, 3)  # o empurrão de saída: o 2º take chega andando
@@ -240,11 +241,12 @@ for i, c in enumerate(LETRAS):           # as letras chegam de longe, cada uma d
         js_c.append(f'tl.fromTo("#ab-l{i}", {{x:{round((i - meio) * 70)}, opacity:0, filter:"blur(10px)"}}, '
                     f'{{x:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"expo.out"}}, {n(T_NOME)});')
 # o par lado a lado com o fio branco no meio (referência do antes e depois): cresce de leve ao entrar; o lado do
-# bioestimulador entra quando ela diz o produto; sai num esmaecer rápido antes da frase seguinte
+# bioestimulador entra quando ela diz o produto, e o fio só com ele (4ª versão: sozinho, na borda do primeiro, o fio
+# parecia uma bordinha branca); sai num esmaecer rápido antes da frase seguinte
 html_c.append(f'<div class="par" id="par"><div class="lado" id="par-e">{video("par-projeta", PAR_E, PAR_FIM)}</div>'
               f'<i id="fio"></i><div class="lado" id="par-d">{video("par-sustenta", PAR_D, PAR_FIM)}</div></div>')
 js_c += [f'tl.fromTo("#par", {{opacity:0, scale:0.86}}, {{opacity:1, scale:1, duration:0.4, ease:"power2.out", immediateRender:false}}, {n(PAR_E)});',
-         f'tl.fromTo("#fio", {{scaleY:0}}, {{scaleY:1, duration:0.4, ease:"power2.out", immediateRender:false}}, {n(PAR_E + 0.1)});',
+         f'tl.fromTo("#fio", {{scaleY:0}}, {{scaleY:1, duration:0.4, ease:"power2.out", immediateRender:false}}, {n(PAR_D)});',
          f'tl.fromTo("#par-d", {{opacity:0, filter:"blur(14px)"}}, {{opacity:1, filter:"blur(0px)", duration:0.4, ease:"power2.out", immediateRender:false}}, {n(PAR_D)});',
          f'tl.to("#par", {{opacity:0, duration:0.22, ease:"none"}}, {n(PAR_FIM - 0.22)});']
 # a única de cantos arredondados, saindo do desfoque
@@ -333,12 +335,13 @@ for t, som, vol in sorted(sons_texto):                                          
         sons.append({"t": t, "som": som, "vol": vol})
 sons.sort(key=lambda s: s["t"])
 
-# música (3ª versão: "não gostei nem um pouco dessa música"): "Conjunto" (Duckmaw, Epidemic Sound), house animada sem
-# voz cantada, 126 por minuto. Começa já no meio dela (o gancho com a batida cheia); o compasso sem grave cai no fim do
-# gancho e o grave volta no instante em que a abertura entra
+# música (4ª versão: "eu gostei da música World of Magic", uma das amostras da 3ª; "a música está um pouco alta"):
+# "World of Magic" (Duckmaw, Epidemic Sound), funky house, 123,94 por minuto. O gancho vai na introdução (grave leve),
+# os dois tempos sem grave caem no fim dele e a batida cheia entra no instante em que a abertura entra. 15 dB abaixo da
+# voz (eram 11) e subindo 6 nas pausas
 INICIO_TRILHA = round(VOLTA - PAUSA_INI, 4)
-TRILHA = {"src": "assets/musica/ES_Conjunto-Duckmaw.mp3", "inicio_trilha": INICIO_TRILHA, "fade_in": 0.3,
-          "fade_out": 2.0, "abaixo_da_voz_db": 11, "sobe_nas_pausas_db": 6}
+TRILHA = {"src": "assets/musica/ES_World-of-Magic-Duckmaw.mp3", "inicio_trilha": INICIO_TRILHA, "fade_in": 0.3,
+          "fade_out": 2.0, "abaixo_da_voz_db": 15, "sobe_nas_pausas_db": 6}
 plano = {
     "video": "assets/video/base.mp4",
     "video_original": "assets/video/voz.wav",          # o som do original, amostra por amostra, com a pausa e o fim
