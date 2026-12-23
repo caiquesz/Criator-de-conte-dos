@@ -1,0 +1,18 @@
+<template>
+  <style>
+    @font-face { font-family: "Roboto Ref"; font-weight: 100; src: url("assets/fonts/Roboto-100.woff2") format("woff2"); }
+    @font-face { font-family: "Roboto Ref"; font-weight: 300; src: url("assets/fonts/Roboto-300.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #fim { position: absolute; inset: 0; opacity: 0; }
+    #fim video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="motion-fim" data-width="1080" data-height="1920">
+    <div id="fim"><video id="v-fim" class="clip" src="assets/video/motion-final.mp4" data-start="72.55" data-duration="5.5" data-media-start="0" muted playsinline></video></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 78.067 }, 0);
+    tl.fromTo("#fim", {opacity:0}, {opacity:1, duration:0.4, ease:"power1.inOut"}, 72.55);
+    window.__timelines["motion-fim"] = tl;
+  </script>
+</template>

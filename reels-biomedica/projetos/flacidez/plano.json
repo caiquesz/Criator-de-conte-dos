@@ -1,0 +1,259 @@
+{
+ "video": "assets/video/base.mp4",
+ "video_original": "assets/video/voz.wav",
+ "video_tem_audio": true,
+ "duracao": 78.0667,
+ "cores": {
+  "texto": "#FFFFFF",
+  "destaque": "#FFFFFF",
+  "destaque_escuro": "#FFFFFF",
+  "brilho": false,
+  "vazamento": "#FF7A2E"
+ },
+ "legendas": [],
+ "fotos": [],
+ "transicoes": [],
+ "extras": [
+  {
+   "id": "legendas-fl",
+   "src": "compositions/legendas-fl.html",
+   "z": 7
+  },
+  {
+   "id": "motion-fim",
+   "src": "compositions/motion-fim.html",
+   "z": 9
+  }
+ ],
+ "sfx_extra": [
+  {
+   "t": 0.84,
+   "som": "tique",
+   "vol": 0.5
+  },
+  {
+   "t": 0.91,
+   "som": "tique",
+   "vol": 0.5
+  },
+  {
+   "t": 0.98,
+   "som": "tique",
+   "vol": 0.5
+  },
+  {
+   "t": 1.05,
+   "som": "tique",
+   "vol": 0.5
+  },
+  {
+   "t": 1.12,
+   "som": "tique",
+   "vol": 0.5
+  },
+  {
+   "t": 1.19,
+   "som": "tique",
+   "vol": 0.5
+  },
+  {
+   "t": 1.26,
+   "som": "tique",
+   "vol": 0.5
+  },
+  {
+   "t": 1.36,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 3.723,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 5.476666666666667,
+   "som": "impacto",
+   "vol": 0.9
+  },
+  {
+   "t": 5.94,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 6.5,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 8.866666666666667,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 12.223,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 14.16,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 14.633333333333333,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 17.38,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 19.889,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 22.58,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 23.1,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 23.56,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 27.789,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 28.72,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 30.333333333333332,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 31.46,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 32.189,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 35.2,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 36.11,
+   "som": "impacto",
+   "vol": 0.9
+  },
+  {
+   "t": 37.248,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 38.13333333333333,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 41.056,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 42.12,
+   "som": "brilho",
+   "vol": 0.6
+  },
+  {
+   "t": 42.93333333333333,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 47.823,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 51.88,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 54.233333333333334,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 56.06,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 56.956,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 59.264,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 60.666666666666664,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 63.766666666666666,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 66.856,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 71.9,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 72.59666666666666,
+   "som": "motion-final",
+   "vol": 2.0
+  }
+ ],
+ "volume_efeitos": 0.5,
+ "trilha": {
+  "src": "assets/musica/ES_Sona-Valante.mp3",
+  "inicio_trilha": 15.9496,
+  "fade_in": 0.05,
+  "fade_out": 2.0,
+  "abaixo_da_voz_db": 15,
+  "sobe_nas_pausas_db": 6
+ }
+}

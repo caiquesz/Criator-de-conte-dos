@@ -1,0 +1,263 @@
+<template>
+  <style>
+    @font-face { font-family: "Roboto Ref"; font-weight: 100; src: url("assets/fonts/Roboto-100.woff2") format("woff2"); }
+    @font-face { font-family: "Roboto Ref"; font-weight: 300; src: url("assets/fonts/Roboto-300.woff2") format("woff2"); }
+    @font-face { font-family: "Helvetica Ref"; font-weight: 700; src: url("assets/fonts/FreeSansBold.ttf"); }
+    @font-face { font-family: "Assinatura"; src: url("assets/fonts/Satisfy-400.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .c { position: absolute; left: 60px; width: 960px; transform: translateY(-50%); text-align: center; opacity: 0;
+         font-family: "Roboto Ref"; font-weight: 300; font-size: 59px; line-height: 1.1; letter-spacing: -0.055em;
+         color: #FFFFFF; text-shadow: none; white-space: nowrap; }
+    .m { position: absolute; left: 20px; width: 1040px; transform: translateY(-50%); text-align: center; opacity: 0;
+         font-family: "Roboto Ref"; font-weight: 100; font-size: 98px; line-height: 0.84; letter-spacing: -0.052em;
+         color: #FFFFFF; text-shadow: none; }
+    .ml { white-space: nowrap; }
+    #txt { position: absolute; inset: 0; }
+    #assin { position: absolute; inset: 0; opacity: 0; }
+    #assin-in { position: absolute; left: 220px; top: 1089px; width: 760px; height: 380px;
+                transform: rotate(-9deg); transform-origin: 0 0; --w: 0%;
+                -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--w) - 35%), transparent var(--w));
+                mask-image: linear-gradient(90deg, #000 calc(var(--w) - 35%), transparent var(--w)); }
+    #assin-an { position: absolute; inset: 0; transform-origin: 50% 50%; opacity: 0; }
+    .w { position: absolute; font-family: "Assinatura"; color: #FFFFFF; line-height: 1; text-shadow: none;
+          white-space: nowrap; transform: skewX(-10deg); transform-origin: 0 100%; }
+    .dra { left: 30px; top: 95px; font-size: 80px; color: #FFFFFF; }
+    .nome1 { left: 196px; top: 31px; font-size: 140px; color: #FFFFFF; }
+    .nome2 { left: 74px; top: 161px; font-size: 140px; color: #FFFFFF; }
+  </style>
+  <div id="root" data-composition-id="legendas-verao" data-width="1080" data-height="1920">
+    <div id="txt">
+    <div class="c" id="g1" style="top:1159px">Você já percebeu</div>
+    <div class="c" id="g2" style="top:1159px">que a gente passa</div>
+    <div class="c" id="g3" style="top:1159px">o ano todo</div>
+    <div class="m" id="g4" style="top:1107px"><div class="ml">ESPERANDO</div><div class="ml">PELO VERÃO</div></div>
+    <div class="c" id="g5" style="top:1159px">e quando ele chega</div>
+    <div class="c" id="g6" style="top:1159px">algumas</div>
+    <div class="m" id="g7" style="top:1107px"><div class="ml">INSEGURANÇAS</div></div>
+    <div class="c" id="g8" style="top:1159px">acabam falando</div>
+    <div class="c" id="g9" style="top:1159px">mais alto?</div>
+    <div class="c" id="g10" style="top:1159px">Você separa o biquíni,</div>
+    <div class="c" id="g11" style="top:1159px">experimenta,</div>
+    <div class="c" id="g12" style="top:1159px">olha no espelho</div>
+    <div class="c" id="g13" style="top:1159px">e troca por outro.</div>
+    <div class="c" id="g14" style="top:1159px">Acaba pensando se</div>
+    <div class="m" id="g15" style="top:1107px"><div class="ml">A SAÍDA</div><div class="ml">DE PRAIA</div></div>
+    <div class="m" id="g16" style="top:1107px"><div class="ml">VAI</div><div class="ml">DISFARÇAR</div></div>
+    <div class="c" id="g17" style="top:1159px">o que te incomoda.</div>
+    <div class="c" id="g18" style="top:1159px">E você sempre</div>
+    <div class="c" id="g19" style="top:1159px">opta pelas peças</div>
+    <div class="c" id="g20" style="top:1159px">que vão disfarçar</div>
+    <div class="c" id="g21" style="top:1159px">as suas inseguranças</div>
+    <div class="c" id="g22" style="top:1159px">e nunca pensa</div>
+    <div class="c" id="g23" style="top:1159px">que você</div>
+    <div class="m" id="g24" style="top:1107px"><div class="ml">REALMENTE</div><div class="ml">GOSTA</div></div>
+    <div class="c" id="g25" style="top:1159px">E às vezes</div>
+    <div class="c" id="g26" style="top:1159px">uma coisa que</div>
+    <div class="c" id="g27" style="top:1159px">deveria ser tão simples</div>
+    <div class="c" id="g28" style="top:1159px">como aproveitar</div>
+    <div class="c" id="g29" style="top:1159px">um dia de praia</div>
+    <div class="c" id="g30" style="top:1159px">ou um dia</div>
+    <div class="c" id="g31" style="top:1159px">de piscina</div>
+    <div class="c" id="g32" style="top:1159px">acaba virando</div>
+    <div class="m" id="g33" style="top:1107px"><div class="ml">MOTIVO DE</div><div class="ml">PREOCUPAÇÃO</div></div>
+    <div class="c" id="g34" style="top:1159px">E esse tipo de</div>
+    <div class="c" id="g35" style="top:1159px">relato</div>
+    <div class="c" id="g36" style="top:1159px">é o que mais</div>
+    <div class="c" id="g37" style="top:1159px">chega pra mim</div>
+    <div class="c" id="g38" style="top:1159px">aqui no consultório.</div>
+    <div class="c" id="g39" style="top:1159px">E é por isso</div>
+    <div class="c" id="g40" style="top:1159px">que eu gosto sempre</div>
+    <div class="c" id="g41" style="top:1159px">de conversar</div>
+    <div class="c" id="g42" style="top:1159px">de forma muito</div>
+    <div class="m" id="g43" style="top:1107px"><div class="ml">INDIVIDUALIZADA</div></div>
+    <div class="c" id="g44" style="top:1159px">sobre a</div>
+    <div class="m" id="g45" style="top:1145px; left:200px; width:auto; text-align:left; font-size:83.5px; line-height:1.02; letter-spacing:0.05em"><div class="ml">HARMONIZAÇÃO</div><div class="ml">CORPORAL</div></div>
+    <div class="c" id="g46" style="top:1159px">Porque muitas mulheres</div>
+    <div class="c" id="g47" style="top:1159px">chegam pra mim</div>
+    <div class="c" id="g48" style="top:1159px">com essas queixas</div>
+    <div class="c" id="g49" style="top:1159px">e que são</div>
+    <div class="c" id="g50" style="top:1159px">queixas muito específicas.</div>
+    <div class="c" id="g51" style="top:1159px">E o meu trabalho</div>
+    <div class="c" id="g52" style="top:1159px">é sempre entender</div>
+    <div class="c" id="g53" style="top:1159px">essas necessidades</div>
+    <div class="c" id="g54" style="top:1159px">e apresentar as</div>
+    <div class="m" id="g55" style="top:1107px"><div class="ml">POSSIBILIDADES</div></div>
+    <div class="m" id="g56" style="top:1107px"><div class="ml">O VERÃO É</div><div class="ml">PRA SER VIVIDO</div></div>
+    <div class="c" id="g57" style="top:1159px">e você tem</div>
+    <div class="c" id="g58" style="top:1159px">que aproveitar</div>
+    <div class="c" id="g59" style="top:1159px">todos os momentos</div>
+    <div class="c" id="g60" style="top:1159px">sem deixar que</div>
+    <div class="c" id="g61" style="top:1159px">essas inseguranças</div>
+    <div class="c" id="g62" style="top:1159px">ocupem o espaço.</div>
+    <div class="c" id="g63" style="top:1159px">E se você</div>
+    <div class="c" id="g64" style="top:1159px">quer aproveitar</div>
+    <div class="c" id="g65" style="top:1159px">um verão</div>
+    <div class="c" id="g66" style="top:1159px">mais à vontade,</div>
+    <div class="c" id="g67" style="top:1159px">mais confortável,</div>
+    <div class="m" id="g68" style="top:1107px"><div class="ml">AGENDE A SUA</div><div class="ml">AVALIAÇÃO</div></div>
+    </div>
+    <div id="assin"><div id="assin-in"><div id="assin-an" data-layout-allow-overlap>
+      <span class="w dra">Dra</span><span class="w nome1">Nádia</span><span class="w nome2">Resende</span>
+    </div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 66.467 }, 0);
+    tl.set("#g1", {opacity:1}, 0.352);
+    tl.set("#g1", {opacity:0}, 1.26);
+    tl.set("#g2", {opacity:1}, 1.26);
+    tl.set("#g2", {opacity:0}, 2.06);
+    tl.set("#g3", {opacity:1}, 2.06);
+    tl.set("#g3", {opacity:0}, 2.9);
+    tl.fromTo("#g4", {y:-360, yPercent:-50}, {y:0, yPercent:-50, duration:0.47, ease:"power1.out"}, 2.9);
+    tl.fromTo("#g4", {opacity:0}, {opacity:1, duration:0.3, ease:"none"}, 2.9);
+    tl.set("#g4", {opacity:0}, 4.433);
+    tl.set("#g5", {opacity:1}, 4.48);
+    tl.set("#g5", {opacity:0}, 5.68);
+    tl.set("#g6", {opacity:1}, 5.68);
+    tl.set("#g6", {opacity:0}, 6.18);
+    tl.fromTo("#g7", {y:-170, yPercent:-50}, {y:0, yPercent:-50, duration:0.38, ease:"power1.out"}, 6.18);
+    tl.fromTo("#g7", {opacity:0}, {opacity:1, duration:0.3, ease:"none"}, 6.18);
+    tl.set("#g7", {opacity:0}, 6.98);
+    tl.set("#g8", {opacity:1}, 6.98);
+    tl.set("#g8", {opacity:0}, 7.7);
+    tl.set("#g9", {opacity:1}, 7.7);
+    tl.set("#g9", {opacity:0}, 8.76);
+    tl.set("#g10", {opacity:1}, 8.76);
+    tl.set("#g10", {opacity:0}, 10.42);
+    tl.set("#g11", {opacity:1}, 10.42);
+    tl.set("#g11", {opacity:0}, 11.5);
+    tl.set("#g12", {opacity:1}, 11.5);
+    tl.set("#g12", {opacity:0}, 12.608);
+    tl.set("#g13", {opacity:1}, 12.608);
+    tl.set("#g13", {opacity:0}, 13.567);
+    tl.set("#g14", {opacity:1}, 13.724);
+    tl.set("#g14", {opacity:0}, 14.86);
+    tl.fromTo("#g15", {y:-235, yPercent:-50}, {y:0, yPercent:-50, duration:0.12, ease:"power1.out"}, 14.86);
+    tl.fromTo("#g15", {opacity:0}, {opacity:1, duration:0.12, ease:"none"}, 14.86);
+    tl.set("#g15", {opacity:0}, 16.288);
+    tl.set("#g16", {opacity:1, yPercent:-50}, 16.288);
+    tl.set("#g16", {opacity:0}, 16.98);
+    tl.set("#g17", {opacity:1}, 16.98);
+    tl.set("#g17", {opacity:0}, 17.86);
+    tl.set("#g18", {opacity:1}, 17.86);
+    tl.set("#g18", {opacity:0}, 18.76);
+    tl.set("#g19", {opacity:1}, 18.76);
+    tl.set("#g19", {opacity:0}, 20.22);
+    tl.set("#g20", {opacity:1}, 20.22);
+    tl.set("#g20", {opacity:0}, 21.16);
+    tl.set("#g21", {opacity:1}, 21.16);
+    tl.set("#g21", {opacity:0}, 22.28);
+    tl.set("#g22", {opacity:1}, 22.28);
+    tl.set("#g22", {opacity:0}, 23);
+    tl.set("#g23", {opacity:1}, 23);
+    tl.set("#g23", {opacity:0}, 23.5);
+    tl.fromTo("#g24", {y:-170, yPercent:-50}, {y:0, yPercent:-50, duration:0.38, ease:"power1.out"}, 23.5);
+    tl.fromTo("#g24", {opacity:0}, {opacity:1, duration:0.3, ease:"none"}, 23.5);
+    tl.set("#g24", {opacity:0}, 24.36);
+    tl.set("#g25", {opacity:1}, 24.36);
+    tl.set("#g25", {opacity:0}, 25.08);
+    tl.set("#g26", {opacity:1}, 25.08);
+    tl.set("#g26", {opacity:0}, 25.74);
+    tl.set("#g27", {opacity:1}, 25.74);
+    tl.set("#g27", {opacity:0}, 27.14);
+    tl.set("#g28", {opacity:1}, 27.14);
+    tl.set("#g28", {opacity:0}, 28.08);
+    tl.set("#g29", {opacity:1}, 28.08);
+    tl.set("#g29", {opacity:0}, 29.04);
+    tl.set("#g30", {opacity:1}, 29.04);
+    tl.set("#g30", {opacity:0}, 29.5);
+    tl.set("#g31", {opacity:1}, 29.5);
+    tl.set("#g31", {opacity:0}, 30.14);
+    tl.set("#g32", {opacity:1}, 30.14);
+    tl.set("#g32", {opacity:0}, 30.8);
+    tl.fromTo("#g33", {y:-235, yPercent:-50}, {y:0, yPercent:-50, duration:0.12, ease:"power1.out"}, 30.8);
+    tl.fromTo("#g33", {opacity:0}, {opacity:1, duration:0.12, ease:"none"}, 30.8);
+    tl.set("#g33", {opacity:0}, 31.98);
+    tl.set("#g34", {opacity:1}, 31.98);
+    tl.set("#g34", {opacity:0}, 32.86);
+    tl.set("#g35", {opacity:1}, 32.86);
+    tl.set("#g35", {opacity:0}, 33.28);
+    tl.set("#g36", {opacity:1}, 33.28);
+    tl.set("#g36", {opacity:0}, 34.08);
+    tl.set("#g37", {opacity:1}, 34.08);
+    tl.set("#g37", {opacity:0}, 34.72);
+    tl.set("#g38", {opacity:1}, 34.72);
+    tl.set("#g38", {opacity:0}, 35.58);
+    tl.set("#g39", {opacity:1}, 35.58);
+    tl.set("#g39", {opacity:0}, 36.1);
+    tl.set("#g40", {opacity:1}, 36.1);
+    tl.set("#g40", {opacity:0}, 37.22);
+    tl.set("#g41", {opacity:1}, 37.22);
+    tl.set("#g41", {opacity:0}, 38.34);
+    tl.set("#g42", {opacity:1}, 38.34);
+    tl.set("#g42", {opacity:0}, 39.08);
+    tl.fromTo("#g43", {y:-170, yPercent:-50}, {y:0, yPercent:-50, duration:0.38, ease:"power1.out"}, 39.08);
+    tl.fromTo("#g43", {opacity:0}, {opacity:1, duration:0.3, ease:"none"}, 39.08);
+    tl.set("#g43", {opacity:0}, 39.92);
+    tl.set("#g44", {opacity:1}, 39.92);
+    tl.set("#g44", {opacity:0}, 40.5);
+    tl.fromTo("#g45", {y:200, yPercent:-50}, {y:0, yPercent:-50, duration:0.22, ease:"power1.out"}, 40.5);
+    tl.fromTo("#g45", {opacity:0}, {opacity:1, duration:0.13, ease:"none"}, 40.5);
+    tl.set("#g45", {opacity:0}, 41.56);
+    tl.set("#g46", {opacity:1}, 41.56);
+    tl.set("#g46", {opacity:0}, 42.54);
+    tl.set("#g47", {opacity:1}, 42.54);
+    tl.set("#g47", {opacity:0}, 43.32);
+    tl.set("#g48", {opacity:1}, 43.32);
+    tl.set("#g48", {opacity:0}, 44.44);
+    tl.set("#g49", {opacity:1}, 44.44);
+    tl.set("#g49", {opacity:0}, 44.92);
+    tl.set("#g50", {opacity:1}, 44.92);
+    tl.set("#g50", {opacity:0}, 46.4);
+    tl.set("#g51", {opacity:1}, 46.4);
+    tl.set("#g51", {opacity:0}, 47.36);
+    tl.set("#g52", {opacity:1}, 47.36);
+    tl.set("#g52", {opacity:0}, 48.46);
+    tl.set("#g53", {opacity:1}, 48.46);
+    tl.set("#g53", {opacity:0}, 49.66);
+    tl.set("#g54", {opacity:1}, 49.66);
+    tl.set("#g54", {opacity:0}, 50.76);
+    tl.fromTo("#g55", {y:-170, yPercent:-50}, {y:0, yPercent:-50, duration:0.38, ease:"power1.out"}, 50.76);
+    tl.fromTo("#g55", {opacity:0}, {opacity:1, duration:0.3, ease:"none"}, 50.76);
+    tl.set("#g55", {opacity:0}, 51.48);
+    tl.set("#g56", {opacity:1, yPercent:-50}, 51.48);
+    tl.set("#g56", {opacity:0}, 53.504);
+    tl.set("#g57", {opacity:1}, 53.504);
+    tl.set("#g57", {opacity:0}, 54.06);
+    tl.set("#g58", {opacity:1}, 54.06);
+    tl.set("#g58", {opacity:0}, 54.76);
+    tl.set("#g59", {opacity:1}, 54.76);
+    tl.set("#g59", {opacity:0}, 56.32);
+    tl.set("#g60", {opacity:1}, 56.32);
+    tl.set("#g60", {opacity:0}, 57.033);
+    tl.set("#g61", {opacity:1}, 57.16);
+    tl.set("#g61", {opacity:0}, 58.6);
+    tl.set("#g62", {opacity:1}, 58.6);
+    tl.set("#g62", {opacity:0}, 59.76);
+    tl.set("#g63", {opacity:1}, 59.76);
+    tl.set("#g63", {opacity:0}, 60.28);
+    tl.set("#g64", {opacity:1}, 60.28);
+    tl.set("#g64", {opacity:0}, 60.96);
+    tl.set("#g65", {opacity:1}, 60.96);
+    tl.set("#g65", {opacity:0}, 61.76);
+    tl.set("#g66", {opacity:1}, 61.76);
+    tl.set("#g66", {opacity:0}, 62.92);
+    tl.set("#g67", {opacity:1}, 62.92);
+    tl.set("#g67", {opacity:0}, 64.3);
+    tl.fromTo("#g68", {y:-170, yPercent:-50}, {y:0, yPercent:-50, duration:0.38, ease:"power1.out"}, 64.3);
+    tl.fromTo("#g68", {opacity:0}, {opacity:1, duration:0.3, ease:"none"}, 64.3);
+    tl.set("#g68", {opacity:0}, 65.33);
+    tl.fromTo("#txt", {y:360}, {y:360, duration:0.001}, 0);
+    tl.set("#txt", {y:0}, 4.428);
+    tl.set("#txt", {y:360}, 13.562);
+    tl.set("#txt", {y:0}, 17.862);
+    tl.set("#txt", {y:360}, 51.495);
+    tl.set("#txt", {y:0}, 57.028);
+    tl.set("#assin", {opacity:1}, 65.33);
+    tl.fromTo("#assin-an", {opacity:0}, {opacity:1, duration:0.45, ease:"none"}, 65.33);
+    tl.fromTo("#assin-an", {y:16, scale:1.05}, {y:0, scale:1, duration:0.45, ease:"power1.out"}, 65.33);
+    tl.fromTo("#assin-in", {"--w":"0%"}, {"--w":"135%", duration:0.4, ease:"power1.out"}, 65.33);
+    window.__timelines["legendas-verao"] = tl;
+  </script>
+</template>
