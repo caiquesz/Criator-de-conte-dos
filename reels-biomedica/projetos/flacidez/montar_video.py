@@ -11,13 +11,21 @@ Chegou com o tema ("Flacidez"), sem destaque, observação nem música. Ela **se
 5,47–8,87 e 8,87–14,63 s de lado (o espelho à esquerda); 14,63–63,77 s aberto, de frente (as cinco histórias e a
 explicação); 63,77–72,87 s de perto. Do 72,87 s em diante, a tela preta do CapCut (cortada). A cor é a do vídeo dela.
 
-- **Zoom in em corte seco, leve** (1,2x; 1,35x no P&B), com o rosto na altura em que já estava, alternando com o plano
-  aberto por frase (a referência de blazer marrom), como no "Boca Rosa". Nas cinco histórias ("Vejo quem...") o plano
-  alterna a cada uma: aberta, fechada, aberta, fechada, aberta.
-- **P&B** só no "E todas têm flacidez" (36,17–38,13 s): o fecho das histórias; a cor volta no "É porque a flacidez".
+- **Planos (2ª versão: "no outro take, antes de voltar para o ângulo, preciso que você enquadre ele melhor"; "dá para
+  aperfeiçoar ainda mais essa edição"):** cada trecho entre dois cortes tem o seu enquadramento, recortado do 4K com o
+  rosto no meio da largura. O 2º take de lado (8,87–14,63 s) vinha com ela à direita, o espelho grande à esquerda e
+  muito teto: agora 1,2x com ela no meio e o rosto a 37% da altura, e 1,35x no "mas aqui no consultório". O resto nos
+  níveis da 1ª versão (os da regra dela: aberto como veio, fechado 1,2x, 1,35x no P&B), sempre com o rosto na altura
+  em que ela estava.
+- **Os cortes secos dela escondidos:** dentro do take longo de frente ela emendou trechos (cortes em 20,03, 23,10,
+  27,93, 30,33, 32,33, 36,10, 42,93, 47,97 e 54,23 s; no de perto, 67,0 s). Cada um agora cai numa troca de plano
+  (aberto ↔ fechado), e as histórias alternam o plano a cada uma.
+- **P&B** em dois momentos: o 1º take de lado inteiro ("Não é cedo demais e talvez a idade nem seja um motivo",
+  5,47–8,87 s: pedido dele, 2ª versão) e o "E todas têm flacidez" (36,10–38,13 s).
 """
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 AQUI = Path(__file__).parent
@@ -29,24 +37,42 @@ MOTION_DUR = 5.5
 MOTION_INI = 72.55                   # ela termina "pele" em 72,55 s (o som já a −64 dB)
 TOTAL = round((MOTION_INI + MOTION_DUR) * FPS)      # 2342 quadros, 78,07 s
 TAKES = [0, 164, 266, 439, 1913, QUADROS]           # trocas de take do vídeo dela (medidas quadro a quadro)
-PB = (1085, 1144)                    # "E todas têm flacidez" (36,18 s) até o "É porque" (38,16 s)
+# os cortes secos dela dentro dos takes (diferença entre quadros > 4x a mediana em volta)
+CORTES = sorted(set(TAKES) | {601, 693, 838, 910, 970, 1083, 1288, 1439, 1627, 2010})
+# o rosto (YuNet, mediana de cada trecho entre cortes): centro (fração da largura, fração da altura)
+ROSTO = {0: (0.4656, 0.4662), 164: (0.4613, 0.3976), 266: (0.5496, 0.3956), 439: (0.4704, 0.4629),
+         601: (0.4626, 0.4659), 693: (0.4634, 0.4642), 838: (0.4615, 0.4627), 910: (0.4592, 0.4625),
+         970: (0.4604, 0.4639), 1083: (0.4587, 0.4759), 1288: (0.4671, 0.4762), 1439: (0.4534, 0.4765),
+         1627: (0.4669, 0.4711), 1913: (0.5573, 0.3504), 2010: (0.5424, 0.3527)}
+PBS = [(164, 266), (1083, 1144)]     # o 1º take de lado inteiro; "E todas têm flacidez" até o "É porque" (38,16 s)
+PB = PBS[1]
 FILTRO_PB = "hue=s=0,eq=contrast=1.06"
 W4, H4, W, H = 2160, 3840, 1080, 1920
-# o rosto (YuNet, mediana do take): centro (fração da largura, fração da altura)
-ROSTO = {1: (0.4652, 0.4664), 2: (0.4616, 0.3982), 3: (0.5497, 0.3960), 4: (0.4629, 0.4686), 5: (0.5497, 0.3518)}
-# zoom in em corte seco: (primeiro quadro, quadro depois do último, k, take). Recorte do 4K de 18k × 32k px (k 100:
-# 1,2x; 89: 1,35x); o rosto no meio da largura e na altura em que já estava: o quadro só chega um pouco mais perto
-ZOOMS = [
-    (116, 164, 100, 1),      # "eu preciso te contar uma coisa" (3,90 s) até o corte dela
-    (371, 439, 100, 3),      # "mas aqui no consultório eu vejo outra história" (12,38 s) até o corte dela
-    (602, 693, 100, 4),      # 2ª história: "Vejo quem teve filho..." (20,10 s)
-    (834, 976, 100, 4),      # 4ª história: "Vejo quem pegou sol em excesso..." (27,82 s)
-    (PB[0], PB[1], 89, 4),   # "E todas têm flacidez" (P&B): 1,35x
-    (1236, 1298, 100, 4),    # "e sim sobre o que a pele viveu" (41,25 s)
-    (1440, 1625, 100, 4),    # "Os bioestimuladores de colágeno... em casos selecionados" (48,04 s; a batida volta junto)
-    (1713, 1820, 100, 4),    # "Até porque nem toda flacidez tem a mesma causa" (57,12 s)
-    (2112, QUADROS, 100, 5),  # "E sim o que aconteceu com a sua pele" (70,42 s) até o cartão
+# os planos, um atrás do outro: (primeiro quadro, quadro depois do último, k, altura do rosto no quadro). Recorte do 4K
+# de 18k × 32k px (k 120: o quadro inteiro; 100: 1,2x; 89: 1,35x), o rosto no meio da largura; None: como veio
+AB, FE, A4 = 120, 100, 0.468         # o take longo de frente: aberto como veio, fechado 1,2x, o rosto a 46,8% da altura
+PLANOS = [
+    (0, 116, AB, None), (116, 164, FE, 0.466),       # gancho; "eu preciso te contar uma coisa" (3,90 s)
+    (164, 266, AB, None),                            # 1º take de lado, como veio (em P&B)
+    (266, 371, 100, 0.37), (371, 439, 89, 0.37),     # 2º take de lado, ela no meio; "mas aqui no consultório"
+    (439, 601, AB, None),                            # "Vejo quem emagreceu bastante..." (1ª história)
+    (601, 693, FE, A4),                              # "Vejo quem teve filho..." (2ª)
+    (693, 838, AB, None),                            # "Vejo quem treinou pesado..." (3ª)
+    (838, 910, FE, A4), (910, 970, AB, None),        # "Vejo quem pegou sol..." / "e não sabia que isso destrói..." (4ª)
+    (970, 1083, FE, A4),                             # "E vejo também quem simplesmente herdou..." (5ª)
+    (1083, 1144, 89, A4),                            # "E todas têm flacidez" (P&B)
+    (1144, 1236, AB, None), (1236, 1288, FE, A4),    # "É porque a flacidez..." / "e sim sobre o que a pele viveu"
+    (1288, 1439, AB, None), (1439, 1627, FE, A4),    # "E quando essa é a queixa..." / "Os bioestimuladores..."
+    (1627, 1713, AB, None), (1713, 1820, FE, A4),    # "Mas a indicação..." / "Até porque nem toda flacidez..."
+    (1820, 1913, AB, None),                          # "e nem toda flacidez depende da mesma abordagem"
+    (1913, 2010, AB, None), (2010, QUADROS, FE, 0.3527),   # de perto; "o primeiro passo..." até o fim
 ]
+
+
+def zoom(plano):
+    return 1.0 if plano[3] is None else W4 / (18 * plano[2])
+
+
 COR_TAGS = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"]
 CODIFICAR = ["-c:v", "libx264", "-crf", "12", "-preset", "medium", "-g", "30", "-pix_fmt", "yuv420p", *COR_TAGS]
 
@@ -56,12 +82,15 @@ def quadros(arq):
                                "stream=nb_read_frames", "-of", "csv=p=0", str(arq)], capture_output=True, text=True).stdout)
 
 
-def recorte(k, take):
-    """O recorte do 4K para o zoom k: largura 18k, altura 32k, rosto no meio da largura e na altura em que já estava."""
-    rx, ry = ROSTO[take]
+def recorte(a, k, alvo_y):
+    """O recorte do 4K do plano que começa em a: largura 18k, altura 32k, o rosto do trecho no meio da largura e em
+    alvo_y da altura."""
+    if alvo_y is None:
+        return ""
+    rx, ry = ROSTO[max(c for c in ROSTO if c <= a)]
     cw, ch = 18 * k, 32 * k
     x = min(max(rx * W4 - cw / 2, 0), W4 - cw)
-    y = min(max(ry * H4 - ry * ch, 0), H4 - ch)
+    y = min(max(ry * H4 - alvo_y * ch, 0), H4 - ch)
     return f"crop={cw}:{ch}:{round(x / 2) * 2}:{round(y / 2) * 2},"
 
 
@@ -72,19 +101,18 @@ def trecho(a, b, saida, corte=""):
 
 
 def main():
-    for a, b, _, take in ZOOMS:
-        assert TAKES[take - 1] <= a < b <= TAKES[take], f"zoom {a}–{b} fora do take {take}"
+    assert PLANOS[0][0] == 0 and PLANOS[-1][1] == QUADROS
+    assert all(p[1] == q[0] for p, q in zip(PLANOS, PLANOS[1:])), "os planos têm que ser seguidos"
+    for a, b, _, _ in PLANOS:
+        assert not any(a < c < b for c in CORTES), f"o plano {a}–{b} atravessa um corte dela"
+    assert all(any(c == p[0] for p in PLANOS) for c in CORTES[:-1]), "todo corte dela tem que trocar de plano"
     tmp = Path(tempfile.mkdtemp(prefix="fl-trechos-", dir=str(V)))
-    partes, q = [], 0
-    for a, b, k, take in ZOOMS + [(QUADROS, QUADROS, 0, None)]:
-        if a > q:
-            partes.append(tmp / f"{len(partes):02d}.mp4")
-            trecho(q, a, partes[-1])
-        if b > a:
-            partes.append(tmp / f"{len(partes):02d}.mp4")
-            trecho(a, b, partes[-1], recorte(k, take))
-            print(f"  zoom in: quadros {a}–{b - 1}, {W4 / (18 * k):.2f}x ({recorte(k, take)[:-1]})")
-        q = b
+    partes = [tmp / f"{i:02d}.mp4" for i in range(len(PLANOS))]
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(lambda ip: trecho(ip[1][0], ip[1][1], partes[ip[0]], recorte(ip[1][0], ip[1][2], ip[1][3])),
+                    enumerate(PLANOS)))
+    for a, b, k, alvo in PLANOS:
+        print(f"  quadros {a}–{b - 1}: {(W4 / (18 * k)) if alvo else 1:.2f}x {recorte(a, k, alvo)[:-1] or '(como veio)'}")
     lista = tmp / "lista.txt"
     lista.write_text("".join(f"file '{s.name}'\n" for s in partes))
     juntos = tmp / "juntos.mp4"
@@ -92,9 +120,9 @@ def main():
                    check=True)
     if quadros(juntos) != QUADROS:
         raise SystemExit(f"os trechos juntos deram {quadros(juntos)} quadros, esperava {QUADROS}")
-    a, b = PB
     # P&B; o último quadro dela repetido até o fim do cartão (debaixo dele)
-    vf = (f"[0:v]split[c][p];[p]{FILTRO_PB}[pb];[c][pb]overlay=enable='between(n,{a},{b - 1})',"
+    quando = "+".join(f"between(n,{a},{b - 1})" for a, b in PBS)
+    vf = (f"[0:v]split[c][p];[p]{FILTRO_PB}[pb];[c][pb]overlay=enable='{quando}',"
           f"setpts=N/{FPS}/TB,tpad=stop_mode=clone:stop={TOTAL - QUADROS},format=yuv420p[v]")
     saida = V / "base.mp4"
     voz()
@@ -109,7 +137,7 @@ def main():
     if nq != TOTAL:
         raise SystemExit(f"o vídeo saiu com {nq} quadros, esperava {TOTAL}")
     motion()
-    print(f"ok: {saida} ({nq} quadros; P&B nos quadros {a}–{b - 1}; {len(ZOOMS)} zooms; o último dela é o {QUADROS - 1})")
+    print(f"ok: {saida} ({nq} quadros; P&B nos quadros {PBS}; {len(PLANOS)} planos; o último dela é o {QUADROS - 1})")
 
 
 def voz():

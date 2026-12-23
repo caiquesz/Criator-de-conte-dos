@@ -492,6 +492,18 @@ página aguenta uma entrega por vez.
     mármore. O meio da linha passa pela blusa creme (fundo claro sem sombra, como no "Menos é mais");
   - **sem imagens de banco:** pensei em ilustrar cada história com um vídeo (Mixkit), mas a busca no site foi
     bloqueada nesta sessão; ficou só o vídeo dela.
+  **2ª versão ("no 'não é cedo demais' até 'a idade nem seja o motivo' quero em preto e branco"; "no outro take, antes
+  de voltar para o ângulo, enquadre ele melhor"; "dá para aperfeiçoar ainda mais"):**
+  - **P&B no 1º take de lado inteiro** (5,47–8,87 s, a frase cabe certinha nele), com o grave na entrada, além do
+    "E todas têm flacidez". `PBS` no `montar_video.py`;
+  - **o 2º take de lado reenquadrado:** vinha com ela à direita, o espelho grande ocupando a esquerda e muito teto. Agora
+    1,2x com ela no meio e o rosto a 37% da altura (fica parecido com o take anterior), e 1,35x no "mas aqui no
+    consultório";
+  - **os cortes secos dela escondidos:** dentro do take longo ela emendou trechos (diferença entre quadros > 4x a
+    mediana em volta: 20,03, 23,10, 27,93, 30,33, 32,33, 36,10, 42,93, 47,97, 54,23 s, e 67,0 s no de perto), e na 1ª
+    versão três deles caíam no meio de um plano fechado e apareciam como pulo. Agora o vídeo é uma lista de planos
+    (`PLANOS`), cada um com o seu recorte, e todo corte dela abre um plano novo (o script confere). Procure esses cortes
+    em todo vídeo dela antes de pôr os zooms; os sons das trocas saem da mesma lista (`montar_plano.py`).
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 

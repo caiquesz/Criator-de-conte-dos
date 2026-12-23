@@ -28,7 +28,7 @@ SCRIPTS = AQUI.parent.parent.parent / "reels-imobiliaria" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(AQUI))
 from sincronizar import inicio_corrigido, trechos_de_fala  # noqa: E402
-from montar_video import FPS, MOTION_DUR, MOTION_INI, PB, QUADROS, TAKES, TOTAL, ZOOMS  # noqa: E402
+from montar_video import FPS, MOTION_DUR, MOTION_INI, PBS, PLANOS, TAKES, TOTAL, zoom  # noqa: E402
 
 DUR = round(TOTAL / FPS, 4)
 ws = [w for s in json.loads((AQUI / "transcricao.json").read_text()) for w in s["palavras"]]
@@ -171,18 +171,21 @@ js_m = [f'tl.fromTo("#fim", {{opacity:0}}, {{opacity:1, duration:0.4, ease:"powe
 (AQUI / "compositions" / "motion-fim.html").write_text(composicao("motion-fim", css_m, corpo_m, js_m))
 
 # ── sons (um em cada evento, nunca dois a menos de 0,4 s; os tiques do número à parte) ──────────────────────────────
-PB_INI = PB[0] / FPS
-sons = [{"t": PB_INI + 0.01, "som": "impacto", "vol": 0.9},                              # o grave do P&B
-        # o zoom in (corte seco): o pico do whoosh-rapido (0,144 s) no corte; o do P&B fica só com o grave
-        *[{"t": round(z[0] / FPS - 0.144, 3), "som": "whoosh-rapido", "vol": 0.45} for z in ZOOMS if z[0] != PB[0]],
+# o grave em cada P&B; nas outras trocas de plano, o whoosh-rapido com o pico (0,144 s) no corte quando o plano fecha e
+# o whoosh quando abre ou troca de take
+INICIOS_PB = {a for a, _ in PBS}
+sons = [*[{"t": a / FPS + 0.01, "som": "impacto", "vol": 0.9} for a in sorted(INICIOS_PB)],
         {"t": w_(131), "som": "brilho", "vol": 0.6},                                    # "o que a pele viveu"
         # o som do cartão no mesmo instante do vídeo dele (2,0 × volume_efeitos 0,5, como nos outros)
         {"t": MOTION_INI + 0.08 - 1 / FPS, "som": "motion-final", "vol": 2.0}]
-# os cortes dela e as voltas ao plano aberto: um whoosh
-for q in sorted((set(TAKES[1:-1]) | {z[1] for z in ZOOMS if z[1] < QUADROS}) - {z[0] for z in ZOOMS}):
-    t = q / FPS
+for antes, plano in zip(PLANOS, PLANOS[1:]):
+    q = plano[0]
+    if q in INICIOS_PB:
+        continue
+    fecha = zoom(plano) > zoom(antes) and q not in TAKES
+    t = round(q / FPS - 0.144, 3) if fecha else q / FPS
     if all(abs(t - s_["t"]) > 0.4 for s_ in sons):
-        sons.append({"t": t, "som": "whoosh", "vol": 0.45})
+        sons.append({"t": t, "som": "whoosh-rapido" if fecha else "whoosh", "vol": 0.45})
 for t, som, vol in sorted(sons_texto):                                                 # as maiúsculas e o número
     if som == "tique" or all(abs(t - s_["t"]) > 0.4 for s_ in sons if s_["som"] != "tique"):
         sons.append({"t": t, "som": som, "vol": vol})
