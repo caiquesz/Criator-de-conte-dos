@@ -475,6 +475,24 @@ página aguenta uma entrega por vez.
     nesse andamento). **"A música está um pouco alta":** 15 dB abaixo da voz (11 era alto) e +6 nas pausas. Comece os
     próximos vídeos dela já em 15.
 
+- **"Flacidez" (23/12, `projetos/flacidez/`):** chegou com o tema e sem destaque, observação nem música; editado sem
+  perguntar no padrão de agora (`montar_video.py` e `montar_plano.py`, copiados do "Boca Rosa" sem a pausa nem os
+  clipes). Ela sentada na cadeira clara do consultório, 5 takes (aberto de frente, dois de lado, o longo de frente com
+  as cinco histórias e um de perto no fim); a tela preta do CapCut (72,87 s em diante) saiu.
+  - **a ideia do vídeo, tirada da fala:** as cinco histórias ("Vejo quem emagreceu... teve filho... treinou pesado...
+    pegou sol... herdou uma pele mais fina") alternam o plano a cada uma (aberto, 1,2x, aberto, 1,2x, aberto), cada uma
+    com a sua maiúscula, e o fecho "E TODAS TÊM FLACIDEZ" vem em P&B (1,35x), palavra por palavra. **A música conta
+    junto:** "Sona" (Valante, Epidemic Sound, deep house, 120 por minuto) tem um respiro sem grave de 16 s; começando o
+    arquivo em 15,95 s, a batida cheia entra com o vídeo, o respiro cai na 5ª história, no P&B e na reflexão, e a batida
+    volta em 48,0 s, junto do "Os bioestimuladores de colágeno" e do zoom dele (medido no mix: grave de 35 para 8 em
+    32,0 s e de volta a 37 em 48,0 s);
+  - cada maiúscula entra de um jeito: o 30 do "MENOS DE 30 ANOS" contando de 10 até ela dizer "30" (algarismos
+    tabulares, para a linha não andar), palavra por palavra, saindo do desfoque ou aparecendo no lugar;
+  - legenda a **1240 px**: o mais escuro do quadro (o cabelo) fica entre 1120 e 1280; abaixo, a saia branca e o
+    mármore. O meio da linha passa pela blusa creme (fundo claro sem sombra, como no "Menos é mais");
+  - **sem imagens de banco:** pensei em ilustrar cada história com um vídeo (Mixkit), mas a busca no site foi
+    bloqueada nesta sessão; ficou só o vídeo dela.
+
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,
