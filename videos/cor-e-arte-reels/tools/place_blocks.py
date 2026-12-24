@@ -172,7 +172,7 @@ for b in blocks:
         # visível do Reels (entre o topo e a legenda do post). Se encostar nos botões, sobe; se ainda assim não
         # couber, diminui o bloco inteiro na mesma proporção.
         # todos no mesmo centro: quem não cabe diminui (até ~80%) em vez de subir; só depois sobe
-        cy = (SAFE["top"] + SAFE["bottom"]) / 2
+        cy = plan.get("centerY", (SAFE["top"] + SAFE["bottom"]) / 2)  # 960 = meio da tela
         for k in range(12):
             x, y = int((W - bw) / 2), int(cy - bh / 2)
             if fits(x, y, bw, bh) and not on_face(x, y, bw, bh, t0, t1):

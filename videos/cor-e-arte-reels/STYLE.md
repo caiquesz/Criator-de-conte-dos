@@ -96,6 +96,20 @@ palavra-chave grande (pode levar uma palavra fina do lado, na mesma linha: "prat
 ambiente", "**1,5** por **2 m**"). Frase mais longa vira **dois blocos seguidos** ("um dos modelos mais /
 **procurados**" e depois "da / **Cor e Arte**"). O desenho de três andares do "cantinhos" não é mais usado.
 
+## Tudo no meio, poucos destaques (24/12)
+
+Pedido do cliente no Carrara: "centralize todas as falas no meio da tela, estão lateralizadas; muitas palavras
+destacadas; quero tudo no meio bonitinho". Daí em diante:
+
+- **Cada linha centralizada** (`"align": "center"` em toda linha), nada alinhado à esquerda ou à direita.
+- **Bloco no meio da tela de verdade**: `"centerY": 960` e `"centerLift": 0` (não sobe para fugir dos botões).
+  Como no meio da tela o bloco passa da altura dos botões do Reels, **nenhuma linha passa de ~650 px** de largura
+  (Poppins Regular 72 px ≈ 21 letras): linha mais longa quebra em duas, e frase que não cabe em duas linhas vira
+  dois blocos. Assim todos os blocos ficam do mesmo tamanho.
+- **Poucos destaques**: a palavra grande em Cormorant só no nome do produto, na medida/preço e na chamada final
+  (no Carrara: **Carrara**, **1,5** por **2 m**, **site**). O resto é texto Poppins em até duas linhas.
+- O clique acompanha só os destaques.
+
 ## Margens do Instagram (área segura)
 
 Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do Reels**. Todo texto fica dentro de:
