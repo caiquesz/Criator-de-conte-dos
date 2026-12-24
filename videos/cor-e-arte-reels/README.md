@@ -12,6 +12,7 @@ Cada vídeo tem o seu plano em `edits/<nome>.json`; os vídeos e renders ficam f
 | Última live do ano (7 de dezembro) | `edits/loja.json` (estilo da INID; voz tratada com `eq`; o vídeo já vem com transições de celular, que ficam livres) |
 | Capas de almofadas bordadas (R$35,00) | `edits/almofadas.json` (estilo atual, Dani Fernandes; só takes de produto; um bloco por vez, sem zoom) |
 | Tapete Carrara (1,5 × 2 m) | `edits/tapete-carrara.json` (estilo atual: tudo centralizado no meio da tela, duas linhas por bloco, um destaque a cada dois blocos, texto com movimento, sans Regular e sombra um pouco mais forte por causa da sala clara) |
+| Tapete Dunas (1,5 × 2 m, várias cores) | `edits/tapete-dunas.json` (mesmo estilo do Carrara v5: centralizado no meio, duas linhas, 10 destaques em 19 blocos, texto com movimento) |
 | Beira cama de malha (R$45,00) | `edits/beira-cama.json` (estilo atual, blocos centralizados a pedido do cliente; rosto dela aparece no alto em alguns takes: blocos desviam) |
 
 ## Fluxo
