@@ -98,6 +98,9 @@ def frames(t0, t1, n=6):
     return np.stack(out)
 
 
+TEXTURE = plan.get("texturePenalty", 0)
+
+
 def best_spot(stack, bw, bh, xs, ys):
     """Posição (x, y em px de 1080×1920) de menor brilho médio sob a caixa; devolve também o brilho."""
     best = None
@@ -107,7 +110,10 @@ def best_spot(stack, bw, bh, xs, ys):
             x1, y1 = int(min(W, x + bw) / 4), int(min(H, y + bh) / 4)
             if x1 <= x0 or y1 <= y0:
                 continue
-            v = float(stack[:, y0:y1, x0:x1].mean())
+            box = stack[:, y0:y1, x0:x1]
+            v = float(box.mean())
+            if TEXTURE:  # estampa miúda (tapete) apaga a letra fina mesmo sendo escura: pesa a textura também
+                v += TEXTURE * float(box.std(axis=(1, 2)).mean())
             if best is None or v < best[0]:
                 best = (v, x, y)
     return best

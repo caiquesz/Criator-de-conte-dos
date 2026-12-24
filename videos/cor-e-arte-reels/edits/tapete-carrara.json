@@ -1,0 +1,842 @@
+{
+  "video": {
+    "src": "assets/video/tapete-carrara.mp4",
+    "focus": "50% 50%"
+  },
+  "transcript": "assets/transcripts/tapete-carrara.json",
+  "fix": {
+    "w28": "Cor e Arte."
+  },
+  "captions": {
+    "mode": "run",
+    "size": 52,
+    "weight": 300,
+    "tracking": -0.06,
+    "wordSpacing": -0.03,
+    "lineChars": 28,
+    "pause": 0.25,
+    "y": 1330,
+    "autoY": false,
+    "shadow": "0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.18), 0 2px 20px rgba(0, 0, 0, 0.28)",
+    "yAt": [
+      {
+        "from": 0,
+        "to": 3.933,
+        "y": 1390
+      },
+      {
+        "from": 3.933,
+        "to": 5.467,
+        "y": 1370
+      },
+      {
+        "from": 5.467,
+        "to": 6.633,
+        "y": 1390
+      },
+      {
+        "from": 6.633,
+        "to": 8,
+        "y": 1390
+      },
+      {
+        "from": 8,
+        "to": 9.233,
+        "y": 1250
+      },
+      {
+        "from": 9.233,
+        "to": 24.1,
+        "y": 1390
+      },
+      {
+        "from": 24.1,
+        "to": 999,
+        "y": 1190
+      }
+    ],
+    "plain": true
+  },
+  "cuts": [
+    1.567,
+    2.967,
+    4.367,
+    7.233,
+    12.733,
+    14.233,
+    15.5,
+    17.633
+  ],
+  "blocks": [
+    {
+      "id": "d01",
+      "from": "w0",
+      "to": "w6",
+      "end": 1.83,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w0",
+              "t": "se",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w1",
+              "t": "você",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w2",
+              "t": "está",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w3",
+              "t": "procurando",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w4",
+              "t": "um",
+              "s": "m",
+              "size": 64
+            }
+          ],
+          "gap": -2
+        },
+        {
+          "tokens": [
+            {
+              "w": "w5",
+              "t": "tapete",
+              "s": "key",
+              "size": 280
+            }
+          ],
+          "gap": -72
+        },
+        {
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w6",
+              "t": "bonito",
+              "s": "m",
+              "size": 64
+            }
+          ],
+          "gap": -15
+        }
+      ],
+      "x": 257,
+      "y": 840,
+      "anchor": "left"
+    },
+    {
+      "id": "d02",
+      "from": "w7",
+      "to": "w11",
+      "end": 3.83,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w7",
+              "t": "que",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w8",
+              "t": "combine",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w9",
+              "t": "com",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w10",
+              "t": "praticamente",
+              "s": "m",
+              "size": 64
+            }
+          ],
+          "gap": 3
+        },
+        {
+          "tokens": [
+            {
+              "w": "w11",
+              "t": "tudo",
+              "s": "key",
+              "size": 280
+            }
+          ],
+          "gap": 1
+        }
+      ],
+      "x": 266,
+      "y": 920,
+      "anchor": "left"
+    },
+    {
+      "id": "d03",
+      "from": "w12",
+      "to": "w15",
+      "end": 4.97,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w12",
+              "t": "você",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w13",
+              "t": "acaba",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w14",
+              "t": "de",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w15",
+              "t": "encontrar",
+              "s": "key",
+              "size": 218
+            }
+          ],
+          "gap": -68
+        }
+      ],
+      "x": 94,
+      "y": 500,
+      "anchor": "left"
+    },
+    {
+      "id": "d04",
+      "from": "w16",
+      "to": "w21",
+      "end": 6.87,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w16",
+              "t": "esse",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w17",
+              "t": "é",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w18",
+              "t": "o",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w19",
+              "t": "nosso",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w20",
+              "t": "tapete",
+              "s": "m",
+              "size": 64
+            }
+          ],
+          "gap": -4
+        },
+        {
+          "tokens": [
+            {
+              "w": "w21",
+              "t": "Carrara",
+              "s": "key",
+              "size": 255
+            }
+          ],
+          "gap": -12
+        }
+      ],
+      "x": 94,
+      "y": 520,
+      "anchor": "left"
+    },
+    {
+      "id": "d05",
+      "from": "w22",
+      "to": "w28",
+      "end": 9.25,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w22",
+              "t": "um",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w23",
+              "t": "dos",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w24",
+              "t": "modelos",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w25",
+              "t": "mais",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w26",
+              "t": "procurados",
+              "s": "key",
+              "size": 193
+            }
+          ],
+          "gap": 3
+        },
+        {
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w27",
+              "t": "da",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w28",
+              "t": "Cor e Arte",
+              "s": "m",
+              "size": 64
+            }
+          ],
+          "gap": -10
+        }
+      ],
+      "x": 183,
+      "y": 660,
+      "anchor": "left"
+    },
+    {
+      "id": "d06",
+      "from": "w29",
+      "to": "w37",
+      "end": 11.77,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w29",
+              "t": "é",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w30",
+              "t": "aquele",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w31",
+              "t": "tipo",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w32",
+              "t": "de",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w33",
+              "t": "tapete",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w34",
+              "t": "que",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w35",
+              "t": "você",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w36",
+              "t": "consegue",
+              "s": "m",
+              "size": 64
+            }
+          ],
+          "gap": 4
+        },
+        {
+          "tokens": [
+            {
+              "w": "w37",
+              "t": "combinar",
+              "s": "key",
+              "size": 222
+            }
+          ],
+          "gap": 2
+        }
+      ],
+      "x": 94,
+      "y": 260,
+      "anchor": "left"
+    },
+    {
+      "id": "d07",
+      "from": "w38",
+      "to": "w40",
+      "end": 12.99,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w38",
+              "t": "com",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w39",
+              "t": "diferentes",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w40",
+              "t": "móveis",
+              "s": "key",
+              "size": 280
+            }
+          ],
+          "gap": 4
+        }
+      ],
+      "x": 94,
+      "y": 260,
+      "anchor": "left"
+    },
+    {
+      "id": "d08",
+      "from": "w41",
+      "to": "w44",
+      "end": 14.31,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w41",
+              "t": "e",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w42",
+              "t": "estilos",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w43",
+              "t": "de",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w44",
+              "t": "decoração",
+              "s": "key",
+              "size": 214
+            }
+          ],
+          "gap": 2
+        }
+      ],
+      "x": 275,
+      "y": 640,
+      "anchor": "left"
+    },
+    {
+      "id": "d09",
+      "from": "w45",
+      "to": "w48",
+      "end": 15.55,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w45",
+              "t": "sem",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w46",
+              "t": "pesar",
+              "s": "key",
+              "size": 280
+            }
+          ],
+          "gap": -71
+        },
+        {
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w47",
+              "t": "no",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w48",
+              "t": "ambiente",
+              "s": "m",
+              "size": 64
+            }
+          ],
+          "gap": -15
+        }
+      ],
+      "x": 497,
+      "y": 480,
+      "anchor": "left"
+    },
+    {
+      "id": "d10",
+      "from": "w49",
+      "to": "w58",
+      "end": 18.65,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w49",
+              "t": "ele",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w50",
+              "t": "está",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w51",
+              "t": "disponível",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w52",
+              "t": "no",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w53",
+              "t": "tamanho",
+              "s": "m",
+              "size": 64
+            }
+          ],
+          "gap": 3
+        },
+        {
+          "tokens": [
+            {
+              "w": "w54",
+              "t": "1,5",
+              "s": "key",
+              "size": 200
+            },
+            {
+              "w": "w56",
+              "t": "por",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w57",
+              "t": "2 m",
+              "s": "key",
+              "size": 200
+            }
+          ],
+          "gap": -13
+        }
+      ],
+      "x": 94,
+      "y": 1120,
+      "anchor": "left"
+    },
+    {
+      "id": "d11",
+      "from": "w59",
+      "to": "w61",
+      "end": 19.75,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w59",
+              "t": "acesse",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w60",
+              "t": "nosso",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w61",
+              "t": "site",
+              "s": "key",
+              "size": 280
+            }
+          ],
+          "gap": -34
+        }
+      ],
+      "x": 94,
+      "y": 1000,
+      "anchor": "left"
+    },
+    {
+      "id": "d12",
+      "from": "w62",
+      "to": "w64",
+      "end": 20.61,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w62",
+              "t": "confira",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w63",
+              "t": "as",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w64",
+              "t": "opções",
+              "s": "key",
+              "size": 280
+            }
+          ],
+          "gap": -72
+        }
+      ],
+      "x": 94,
+      "y": 940,
+      "anchor": "left"
+    },
+    {
+      "id": "d13",
+      "from": "w65",
+      "to": "w68",
+      "end": 21.9,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w65",
+              "t": "e",
+              "s": "m",
+              "size": 64
+            }
+          ]
+        },
+        {
+          "tokens": [
+            {
+              "w": "w66",
+              "t": "escolha",
+              "s": "key",
+              "size": 280
+            }
+          ],
+          "gap": -105
+        },
+        {
+          "align": "right",
+          "tokens": [
+            {
+              "w": "w67",
+              "t": "o",
+              "s": "m",
+              "size": 64
+            },
+            {
+              "w": "w68",
+              "t": "seu",
+              "s": "m",
+              "size": 64
+            }
+          ],
+          "gap": -26
+        }
+      ],
+      "x": 206,
+      "y": 960,
+      "anchor": "left"
+    }
+  ],
+  "blockShadow": "0 1px 3px rgba(0, 0, 0, 0.4), 0 0 10px rgba(0, 0, 0, 0.3), 0 2px 26px rgba(0, 0, 0, 0.42)",
+  "blockClick": "key",
+  "clickVol": 0.9,
+  "zooms": [],
+  "transitions": [],
+  "fadeOut": 0.4,
+  "texturePenalty": 0.8
+}

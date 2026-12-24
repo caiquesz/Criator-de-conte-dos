@@ -73,6 +73,13 @@ encaixe direitinho, cada coisa no seu espaço, com menos espaçamento.
 - Ordem: `build.mjs` → `fit_lines.mjs --fix` → `build.mjs` → `place_blocks.py` → `build.mjs` → `fit_lines.mjs`
   (conferir; se o bloco diminuiu para caber, repetir) → `safe_check.mjs`.
 
+### Cena clara e estampada (tapete Carrara, 24/12)
+
+Sala toda branca e tapete de estampa miúda preto/branco: o centro mede ~168 e o lugar mais escuro ~149, e a estampa
+apaga a letra fina mesmo onde é escura. Nesse caso: `texturePenalty: 0.8` (o `place_blocks.py` soma a textura ao
+brilho e prefere fundo mais liso) e sombra um pouco mais forte, ainda macia e sem contorno:
+`0 1px 3px rgba(0,0,0,.4), 0 0 10px rgba(0,0,0,.3), 0 2px 26px rgba(0,0,0,.42)`.
+
 ## Margens do Instagram (área segura)
 
 Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do Reels**. Todo texto fica dentro de:
