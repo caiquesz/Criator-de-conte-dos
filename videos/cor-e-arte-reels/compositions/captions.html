@@ -1,0 +1,41 @@
+<template>
+  <style>
+      @font-face { font-family: "Poppins"; font-weight: 300; src: url("assets/fonts/Poppins-300.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 400; src: url("assets/fonts/Poppins-400.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 500; src: url("assets/fonts/Poppins-500.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 600; src: url("assets/fonts/Poppins-600.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/Poppins-700.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 800; src: url("assets/fonts/Poppins-800.woff2") format("woff2"); }
+      @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 900; src: url("assets/fonts/PlayfairDisplay-VF.woff2") format("woff2"); }
+      @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; src: url("assets/fonts/PlayfairDisplay-Italic-VF.woff2") format("woff2"); }
+      @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; src: url("assets/fonts/CormorantGaramond-Italic-VF.woff2") format("woff2"); }
+      #root { position: absolute; inset: 0; }
+      .cap { position: absolute; left: 0; right: 0; padding: 0 108px; text-align: center; }
+      .cap-t { display: inline-block; font-family: "Poppins", sans-serif; font-weight: 300; font-size: 52px; line-height: 1.04;
+               letter-spacing: -0.06em; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.18), 0 2px 20px rgba(0, 0, 0, 0.28); }
+      .cap-t .em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 1.3em; line-height: 0.8;
+                   letter-spacing: -0.03em; }
+      .ty .cap-t { line-height: 1; white-space: nowrap; font-weight: 300; }
+      .ty .c { opacity: 0; }
+      .run .cap-t { line-height: 1.02; white-space: nowrap; word-spacing: -0.03em; }
+      .run .c { opacity: 0; }
+      .kb { display: inline-block; text-align: left; white-space: nowrap; color: #fff; font-family: "Poppins", sans-serif; }
+      .kb.right { text-align: right; }
+      .kb .lead { font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.03em; margin-bottom: -2px; padding: 0 0.1em; }
+      .kb .key { font-weight: 600; font-size: 80px; line-height: 0.95; letter-spacing: -0.05em; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+
+  </div>
+  <script>
+    (function () {
+      // legendas: fade curto na entrada (ref A) e corte seco na saída
+      const tl = gsap.timeline({ paused: true });
+      const cues = [];
+      for (const [id, t] of cues) tl.set("#" + id, { opacity: 1 }, t);
+      const fades = [];
+      for (const [id, t] of fades) tl.fromTo("#" + id + " .cap-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none", immediateRender: false }, t);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

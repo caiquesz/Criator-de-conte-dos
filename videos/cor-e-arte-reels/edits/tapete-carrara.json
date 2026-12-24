@@ -1,0 +1,939 @@
+{
+  "video": {
+    "src": "assets/video/tapete-carrara.mp4",
+    "focus": "50% 50%"
+  },
+  "transcript": "assets/transcripts/tapete-carrara.json",
+  "fix": {
+    "w28": "Cor e Arte."
+  },
+  "captions": {
+    "mode": "run",
+    "size": 52,
+    "weight": 300,
+    "tracking": -0.06,
+    "wordSpacing": -0.03,
+    "lineChars": 28,
+    "pause": 0.25,
+    "y": 1330,
+    "autoY": false,
+    "shadow": "0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.18), 0 2px 20px rgba(0, 0, 0, 0.28)",
+    "yAt": [
+      {
+        "from": 0,
+        "to": 3.933,
+        "y": 1390
+      },
+      {
+        "from": 3.933,
+        "to": 5.467,
+        "y": 1370
+      },
+      {
+        "from": 5.467,
+        "to": 6.633,
+        "y": 1390
+      },
+      {
+        "from": 6.633,
+        "to": 8,
+        "y": 1390
+      },
+      {
+        "from": 8,
+        "to": 9.233,
+        "y": 1250
+      },
+      {
+        "from": 9.233,
+        "to": 24.1,
+        "y": 1390
+      },
+      {
+        "from": 24.1,
+        "to": 999,
+        "y": 1190
+      }
+    ],
+    "plain": true
+  },
+  "cuts": [
+    1.567,
+    2.967,
+    4.367,
+    7.233,
+    12.733,
+    14.233,
+    15.5,
+    17.633
+  ],
+  "blocks": [
+    {
+      "id": "h01",
+      "from": "w0",
+      "to": "w3",
+      "end": 0.99,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w0",
+              "t": "se",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w1",
+              "t": "você",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w2",
+              "t": "está",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w3",
+              "t": "procurando",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": -3
+        }
+      ],
+      "x": 330,
+      "y": 895,
+      "anchor": "left"
+    },
+    {
+      "id": "h02",
+      "from": "w4",
+      "to": "w6",
+      "end": 1.83,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w4",
+              "t": "um",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w5",
+              "t": "tapete",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w6",
+              "t": "bonito",
+              "s": "key",
+              "size": 230
+            }
+          ],
+          "gap": -27
+        }
+      ],
+      "x": 294,
+      "y": 846,
+      "anchor": "left"
+    },
+    {
+      "id": "h03",
+      "from": "w7",
+      "to": "w10",
+      "end": 2.95,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w7",
+              "t": "que",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w8",
+              "t": "combine",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w9",
+              "t": "com",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w10",
+              "t": "praticamente",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": -1
+        }
+      ],
+      "x": 231,
+      "y": 894,
+      "anchor": "left"
+    },
+    {
+      "id": "h04",
+      "from": "w11",
+      "to": "w11",
+      "end": 3.83,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w11",
+              "t": "tudo",
+              "s": "key",
+              "size": 230
+            }
+          ]
+        }
+      ],
+      "x": 362,
+      "y": 865,
+      "anchor": "left"
+    },
+    {
+      "id": "h05",
+      "from": "w12",
+      "to": "w15",
+      "end": 4.97,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w12",
+              "t": "você",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w13",
+              "t": "acaba",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w14",
+              "t": "de",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w15",
+              "t": "encontrar",
+              "s": "key",
+              "size": 198
+            }
+          ],
+          "gap": -51
+        }
+      ],
+      "x": 216,
+      "y": 871,
+      "anchor": "left"
+    },
+    {
+      "id": "h06",
+      "from": "w16",
+      "to": "w20",
+      "end": 6.29,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w16",
+              "t": "esse",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w17",
+              "t": "é",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w18",
+              "t": "o",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w19",
+              "t": "nosso",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w20",
+              "t": "tapete",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": -5
+        }
+      ],
+      "x": 293,
+      "y": 896,
+      "anchor": "left"
+    },
+    {
+      "id": "h07",
+      "from": "w21",
+      "to": "w21",
+      "end": 6.87,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w21",
+              "t": "Carrara",
+              "s": "key",
+              "size": 230
+            }
+          ]
+        }
+      ],
+      "x": 219,
+      "y": 865,
+      "anchor": "left"
+    },
+    {
+      "id": "h08",
+      "from": "w22",
+      "to": "w25",
+      "end": 7.83,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w22",
+              "t": "um",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w23",
+              "t": "dos",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w24",
+              "t": "modelos",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w25",
+              "t": "mais",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": -1
+        }
+      ],
+      "x": 257,
+      "y": 894,
+      "anchor": "left"
+    },
+    {
+      "id": "h09",
+      "from": "w26",
+      "to": "w28",
+      "end": 9.25,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w26",
+              "t": "procurados",
+              "s": "key",
+              "size": 175
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w27",
+              "t": "da",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w28",
+              "t": "Cor e Arte",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": -9
+        }
+      ],
+      "x": 216,
+      "y": 859,
+      "anchor": "left"
+    },
+    {
+      "id": "h10",
+      "from": "w29",
+      "to": "w33",
+      "end": 10.57,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w29",
+              "t": "é",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w30",
+              "t": "aquele",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w31",
+              "t": "tipo",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w32",
+              "t": "de",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w33",
+              "t": "tapete",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": 3
+        }
+      ],
+      "x": 322,
+      "y": 892,
+      "anchor": "left"
+    },
+    {
+      "id": "h11",
+      "from": "w34",
+      "to": "w37",
+      "end": 11.77,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w34",
+              "t": "que",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w35",
+              "t": "você",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w36",
+              "t": "consegue",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w37",
+              "t": "combinar",
+              "s": "key",
+              "size": 202
+            }
+          ],
+          "gap": -2
+        }
+      ],
+      "x": 212,
+      "y": 845,
+      "anchor": "left"
+    },
+    {
+      "id": "h12",
+      "from": "w38",
+      "to": "w40",
+      "end": 12.99,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w38",
+              "t": "com",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w39",
+              "t": "diferentes",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w40",
+              "t": "móveis",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": 1
+        }
+      ],
+      "x": 292,
+      "y": 893,
+      "anchor": "left"
+    },
+    {
+      "id": "h13",
+      "from": "w41",
+      "to": "w44",
+      "end": 14.31,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w41",
+              "t": "e",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w42",
+              "t": "estilos",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w43",
+              "t": "de",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w44",
+              "t": "decoração",
+              "s": "key",
+              "size": 195
+            }
+          ],
+          "gap": -60
+        }
+      ],
+      "x": 216,
+      "y": 876,
+      "anchor": "left"
+    },
+    {
+      "id": "h14",
+      "from": "w45",
+      "to": "w48",
+      "end": 15.55,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w45",
+              "t": "sem",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w46",
+              "t": "pesar",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w47",
+              "t": "no",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w48",
+              "t": "ambiente",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": 3
+        }
+      ],
+      "x": 326,
+      "y": 892,
+      "anchor": "left"
+    },
+    {
+      "id": "h15",
+      "from": "w49",
+      "to": "w53",
+      "end": 17.03,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w49",
+              "t": "ele",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w50",
+              "t": "está",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w51",
+              "t": "disponível",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w52",
+              "t": "no",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w53",
+              "t": "tamanho",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": 3
+        }
+      ],
+      "x": 237,
+      "y": 892,
+      "anchor": "left"
+    },
+    {
+      "id": "h16",
+      "from": "w54",
+      "to": "w58",
+      "end": 18.65,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w54",
+              "t": "1,5",
+              "s": "key",
+              "size": 200
+            },
+            {
+              "w": "w56",
+              "t": "por",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w57",
+              "t": "2 m",
+              "s": "key",
+              "size": 200
+            }
+          ]
+        }
+      ],
+      "x": 257,
+      "y": 878,
+      "anchor": "left"
+    },
+    {
+      "id": "h17",
+      "from": "w59",
+      "to": "w61",
+      "end": 19.75,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w59",
+              "t": "acesse",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w60",
+              "t": "nosso",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w61",
+              "t": "site",
+              "s": "key",
+              "size": 230
+            }
+          ],
+          "gap": -28
+        }
+      ],
+      "x": 315,
+      "y": 846,
+      "anchor": "left"
+    },
+    {
+      "id": "h18",
+      "from": "w62",
+      "to": "w68",
+      "end": 21.9,
+      "zone": [
+        220,
+        1440
+      ],
+      "lines": [
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w62",
+              "t": "confira",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w63",
+              "t": "as",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w64",
+              "t": "opções",
+              "s": "m",
+              "size": 72
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "tokens": [
+            {
+              "w": "w65",
+              "t": "e",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w66",
+              "t": "escolha",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w67",
+              "t": "o",
+              "s": "m",
+              "size": 72
+            },
+            {
+              "w": "w68",
+              "t": "seu",
+              "s": "m",
+              "size": 72
+            }
+          ],
+          "gap": 3
+        }
+      ],
+      "x": 245,
+      "y": 892,
+      "anchor": "left"
+    }
+  ],
+  "blockShadow": "0 1px 3px rgba(0, 0, 0, 0.4), 0 0 10px rgba(0, 0, 0, 0.3), 0 2px 26px rgba(0, 0, 0, 0.42)",
+  "blockClick": "key",
+  "clickVol": 0.9,
+  "zooms": [],
+  "transitions": [],
+  "fadeOut": 0.4,
+  "texturePenalty": 0.8,
+  "center": true,
+  "keyWidth": 0.6,
+  "keyMax": 230,
+  "blockSansWeight": 400,
+  "centerY": 960,
+  "centerLift": 0,
+  "blockEnter": "rise",
+  "blockExit": "blur"
+}

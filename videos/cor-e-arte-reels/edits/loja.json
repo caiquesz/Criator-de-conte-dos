@@ -1,0 +1,336 @@
+{
+  "video": {
+    "src": "assets/video/loja.mp4",
+    "focus": "50% 40%"
+  },
+  "transcript": "assets/transcripts/loja.json",
+  "fix": {
+    "w7": "Cor e Arte",
+    "w44": "Resende",
+    "w45": "Costa,",
+    "w46": "",
+    "w50": "têxtil.",
+    "w135": "Cor e Arte."
+  },
+  "captions": {
+    "place": "above",
+    "size": 44,
+    "weight": 600,
+    "tracking": -0.06,
+    "maxWords": 4,
+    "maxChars": 26,
+    "fadeIn": 0.1,
+    "aboveGap": 60,
+    "centerY": 960,
+    "minY": 230,
+    "shadow": "0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.18), 0 2px 20px rgba(0, 0, 0, 0.28)"
+  },
+  "breakBefore": [
+    "w21",
+    "w41",
+    "w51",
+    "w72",
+    "w83",
+    "w95",
+    "w118"
+  ],
+  "cuts": [
+    6.767,
+    8.1,
+    13.1,
+    13.933,
+    17.6,
+    18.667,
+    21.367,
+    23.1,
+    24.267,
+    26.1,
+    27.5,
+    28.2,
+    28.5,
+    36.933,
+    37.433,
+    45.767,
+    46.6
+  ],
+  "titles": [
+    {
+      "id": "gancho",
+      "from": "w0",
+      "to": "w9",
+      "enter": "type-sync",
+      "y": 860,
+      "padX": 70,
+      "align": "flex-start",
+      "end": 3.45,
+      "exit": "cut",
+      "sfx": "none",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w0",
+              "t": "Dia",
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w1",
+              "t": "7",
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w2",
+              "t": "de",
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w3",
+              "t": "dezembro",
+              "s": "serif-up",
+              "size": 100
+            }
+          ]
+        },
+        {
+          "gap": -6,
+          "tokens": [
+            {
+              "w": "w4",
+              "t": "é",
+              "s": "serif",
+              "size": 84
+            },
+            {
+              "w": "w5",
+              "t": "dia",
+              "s": "serif",
+              "size": 84
+            },
+            {
+              "w": "w6",
+              "t": "de",
+              "s": "serif",
+              "size": 84
+            }
+          ]
+        },
+        {
+          "gap": 0,
+          "tokens": [
+            {
+              "w": "w7",
+              "t": "Cor e Arte",
+              "s": "serif-up",
+              "size": 56
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ao-vivo",
+      "from": "w8",
+      "to": "w9",
+      "enter": "cut",
+      "y": 1075,
+      "padX": 80,
+      "align": "flex-start",
+      "end": 3.45,
+      "exit": "cut",
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w8",
+              "t": "ao vivo",
+              "s": "serif-up",
+              "size": 60,
+              "dx": 650
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topico-1",
+      "from": "w56",
+      "to": "w56",
+      "captions": "after-speech",
+      "enter": "cut",
+      "exit": "cut",
+      "y": 820,
+      "padX": 80,
+      "align": "center",
+      "end": 20.5,
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w56",
+              "t": "1. Tapetes",
+              "s": "serif",
+              "size": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topico-2",
+      "from": "w57",
+      "to": "w58",
+      "captions": "after-speech",
+      "enter": "cut",
+      "exit": "cut",
+      "y": 820,
+      "padX": 80,
+      "align": "center",
+      "end": 21.48,
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w57",
+              "t": "2. Cama posta",
+              "s": "serif",
+              "size": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topico-3",
+      "from": "w59",
+      "to": "w60",
+      "captions": "after-speech",
+      "enter": "cut",
+      "exit": "cut",
+      "y": 820,
+      "padX": 80,
+      "align": "center",
+      "end": 22.52,
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w59",
+              "t": "3. Mesa posta",
+              "s": "serif",
+              "size": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topico-4",
+      "from": "w61",
+      "to": "w61",
+      "captions": "after-speech",
+      "enter": "cut",
+      "exit": "cut",
+      "y": 820,
+      "padX": 80,
+      "align": "center",
+      "end": 24.267,
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w61",
+              "t": "4. Almofadas",
+              "s": "serif",
+              "size": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "from": "w122",
+      "to": "w125",
+      "enter": "type-sync",
+      "y": 340,
+      "padX": 70,
+      "align": "flex-start",
+      "end": 49.96,
+      "exit": "cut",
+      "sfx": "none",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w122",
+              "t": "Dia",
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w123",
+              "t": "7",
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w124",
+              "t": "de",
+              "s": "serif-up",
+              "size": 100
+            },
+            {
+              "w": "w125",
+              "t": "dezembro",
+              "s": "serif-up",
+              "size": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hora",
+      "from": "w126",
+      "to": "w128",
+      "enter": "cut",
+      "y": 448,
+      "padX": 70,
+      "align": "flex-start",
+      "end": 49.96,
+      "exit": "cut",
+      "sfx": "first",
+      "lines": [
+        {
+          "tokens": [
+            {
+              "w": "w126",
+              "t": "às 18h",
+              "s": "serif",
+              "size": 84
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "transitions": [],
+  "cutout": {
+    "src": "assets/cutout/loja-gancho.webm",
+    "dur": 3.6,
+    "windows": [
+      [
+        0,
+        3.45
+      ]
+    ]
+  }
+}

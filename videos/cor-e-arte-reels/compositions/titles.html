@@ -1,0 +1,203 @@
+<template>
+  <style>
+      @font-face { font-family: "Poppins"; font-weight: 300; src: url("assets/fonts/Poppins-300.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 400; src: url("assets/fonts/Poppins-400.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 500; src: url("assets/fonts/Poppins-500.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 600; src: url("assets/fonts/Poppins-600.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/Poppins-700.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 800; src: url("assets/fonts/Poppins-800.woff2") format("woff2"); }
+      @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 900; src: url("assets/fonts/PlayfairDisplay-VF.woff2") format("woff2"); }
+      @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; src: url("assets/fonts/PlayfairDisplay-Italic-VF.woff2") format("woff2"); }
+      @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; src: url("assets/fonts/CormorantGaramond-Italic-VF.woff2") format("woff2"); }
+      #root { position: absolute; inset: 0; overflow: visible; }
+      .title { position: absolute; inset: 0; z-index: 2; }
+      .card { position: absolute; z-index: 1; object-fit: cover; }
+      .title-in { position: absolute; left: 0; right: 0; }
+      .tl-line { display: flex; align-items: baseline; white-space: nowrap; }
+      .tk { display: inline-block; position: relative; color: #fff; opacity: 0; will-change: transform, filter, opacity;
+            text-shadow: 0 4px 28px rgba(0, 0, 0, 0.22); }
+      .tk + .tk { margin-left: 0.24em; }
+      .ch { opacity: 0; }
+      .sans { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: -0.055em; line-height: 0.86; }
+      .sans.sm { font-weight: 600; letter-spacing: -0.03em; }
+      .serif { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; letter-spacing: -0.045em; line-height: 0.82;
+               font-variant-numeric: lining-nums;
+               color: rgba(255, 255, 255, var(--tk-o, 0.94)); }
+      .serif.up { font-style: normal; letter-spacing: -0.055em; }
+      .badge { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: 0.01em; line-height: 1; color: #fff;
+               display: inline-flex; align-items: center; gap: 0.36em; padding: 0.34em 0.7em 0.3em; border-radius: 999px;
+               background: #e3264a; text-shadow: none; }
+      .badge::before { content: ""; width: 0.46em; height: 0.46em; border-radius: 50%; background: #fff; }
+      .chars .ch { display: inline-block; will-change: transform, filter, opacity; }
+      .block { position: absolute; inset: 0; z-index: 3; }
+      .bk-in { position: absolute; white-space: nowrap; }
+      .bk-line { display: block; line-height: 0; font-size: 0; }
+      .bk + .bk-sans { margin-left: 0.2em; }
+      .bk + .bk-key { margin-left: 0.08em; }
+      .bk + .bk-join { margin-left: 0; }
+      .bk { display: inline-block; color: #fff; opacity: 0; transform-origin: 50% 70%; will-change: transform, filter, opacity; text-shadow: var(--bk-shadow, 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 10px rgba(0, 0, 0, 0.3), 0 2px 26px rgba(0, 0, 0, 0.42)); }
+      .bk-key { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; word-spacing: -0.12em; line-height: 0.82;
+                font-variant-numeric: lining-nums; }
+      .bk-sans { font-family: "Poppins", sans-serif; font-weight: 400; letter-spacing: -0.06em; word-spacing: -0.04em; line-height: 0.92; }
+      /* número gigante da ref ("30%"): Poppins ExtraBold, branco que se apaga para baixo */
+      .num { font-family: "Poppins", sans-serif; font-weight: 800; letter-spacing: -0.075em; line-height: 0.8; text-shadow: none;
+             filter: drop-shadow(0 8px 36px rgba(0, 0, 0, 0.16)); }
+      .num .ch { padding: 0.12em 0.02em; margin: -0.12em -0.02em; color: transparent;
+                 background: linear-gradient(180deg, #fff 0%, #fff 34%, rgba(255, 255, 255, 0.2) 100%);
+                 -webkit-background-clip: text; background-clip: text; }
+  </style>
+  <div id="root" data-composition-id="titles" data-width="1080" data-height="1920">
+
+      <div id="k01" class="clip block" data-start="0.03" data-duration="1.42" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:411px;top:896px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k01-0-0" style="font-size:72px">se</span> <span class="bk bk-sans" id="k01-0-1" style="font-size:72px">você</span></div><div class="bk-line" style="text-align:center;margin-top:-5px"><span class="bk bk-sans" id="k01-1-0" style="font-size:72px">gosta</span></div></div></div>
+      <div id="k02" class="clip block" data-start="1.45" data-duration="1.28" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:216px;top:831px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k02-0-0" style="font-size:72px">de</span> <span class="bk bk-sans" id="k02-0-1" style="font-size:72px">uma</span> <span class="bk bk-sans" id="k02-0-2" style="font-size:72px">decoração</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-key" id="k02-1-0" style="font-size:230px">bonita</span></div></div></div>
+      <div id="k03" class="clip block" data-start="2.73" data-duration="1.24" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:311px;top:894px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k03-0-0" style="font-size:72px">com</span> <span class="bk bk-sans" id="k03-0-1" style="font-size:72px">detalhes</span></div><div class="bk-line" style="text-align:center;margin-top:-1px"><span class="bk bk-sans" id="k03-1-0" style="font-size:72px">que</span> <span class="bk bk-sans" id="k03-1-1" style="font-size:72px">fazem</span></div></div></div>
+      <div id="k04" class="clip block" data-start="3.97" data-duration="0.82" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:216px;top:873px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k04-0-0" style="font-size:72px">a</span></div><div class="bk-line" style="text-align:center;margin-top:-67px"><span class="bk bk-key" id="k04-1-0" style="font-size:211px">diferença</span></div></div></div>
+      <div id="k05" class="clip block" data-start="4.79" data-duration="0.96" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:329px;top:885px;--bk-shadow:0 1px 3px rgba(0,0,0,0.55), 0 0 14px rgba(0,0,0,0.45), 0 2px 32px rgba(0,0,0,0.55)"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k05-0-0" style="font-size:72px">você</span> <span class="bk bk-sans" id="k05-0-1" style="font-size:72px">precisa</span></div><div class="bk-line" style="text-align:center;margin-top:16px"><span class="bk bk-sans" id="k05-1-0" style="font-size:72px">conhecer</span></div></div></div>
+      <div id="k06" class="clip block" data-start="5.75" data-duration="0.74" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:346px;top:926px;--bk-shadow:0 1px 3px rgba(0,0,0,0.55), 0 0 14px rgba(0,0,0,0.45), 0 2px 32px rgba(0,0,0,0.55)"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k06-0-0" style="font-size:72px">esse</span> <span class="bk bk-sans" id="k06-0-1" style="font-size:72px">tapete</span></div></div></div>
+      <div id="k07" class="clip block" data-start="6.49" data-duration="0.9" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:400px;top:897px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k07-0-0" style="font-size:72px">esse</span> <span class="bk bk-sans" id="k07-0-1" style="font-size:72px">é</span> <span class="bk bk-sans" id="k07-0-2" style="font-size:72px">o</span></div><div class="bk-line" style="text-align:center;margin-top:-7px"><span class="bk bk-sans" id="k07-1-0" style="font-size:72px">modelo</span></div></div></div>
+      <div id="k08" class="clip block" data-start="7.39" data-duration="0.6" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:318px;top:865px"><div class="bk-line" style="text-align:center"><span class="bk bk-key" id="k08-0-0" style="font-size:230px">Cairo</span></div></div></div>
+      <div id="k09" class="clip block" data-start="7.99" data-duration="0.92" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:217px;top:857px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k09-0-0" style="font-size:72px">um</span> <span class="bk bk-sans" id="k09-0-1" style="font-size:72px">dos</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-key" id="k09-1-0" style="font-size:165px">queridinhos</span></div></div></div>
+      <div id="k10" class="clip block" data-start="8.91" data-duration="0.78" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:391px;top:892px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k10-0-0" style="font-size:72px">aqui</span> <span class="bk bk-sans" id="k10-0-1" style="font-size:72px">da</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-sans" id="k10-1-0" style="font-size:72px">Cor e Arte</span></div></div></div>
+      <div id="k11" class="clip block" data-start="9.69" data-duration="1.18" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:269px;top:892px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k11-0-0" style="font-size:72px">e</span> <span class="bk bk-sans" id="k11-0-1" style="font-size:72px">o</span> <span class="bk bk-sans" id="k11-0-2" style="font-size:72px">que</span> <span class="bk bk-sans" id="k11-0-3" style="font-size:72px">mais</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-sans" id="k11-1-0" style="font-size:72px">chama</span> <span class="bk bk-sans" id="k11-1-1" style="font-size:72px">atenção</span></div></div></div>
+      <div id="k12" class="clip block" data-start="10.87" data-duration="1.7" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:327px;top:894px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k12-0-0" style="font-size:72px">nele</span> <span class="bk bk-sans" id="k12-0-1" style="font-size:72px">sem</span> <span class="bk bk-sans" id="k12-0-2" style="font-size:72px">ser</span></div><div class="bk-line" style="text-align:center;margin-top:-1px"><span class="bk bk-sans" id="k12-1-0" style="font-size:72px">a</span> <span class="bk bk-sans" id="k12-1-1" style="font-size:72px">qualidade</span></div></div></div>
+      <div id="k13" class="clip block" data-start="12.57" data-duration="0.9" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:221px;top:831px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k13-0-0" style="font-size:72px">é</span> <span class="bk bk-sans" id="k13-0-1" style="font-size:72px">esse</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-key" id="k13-1-0" style="font-size:230px">bordado</span></div></div></div>
+      <div id="k14" class="clip block" data-start="13.47" data-duration="1.1" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:307px;top:892px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k14-0-0" style="font-size:72px">que</span> <span class="bk bk-sans" id="k14-0-1" style="font-size:72px">traz</span> <span class="bk bk-sans" id="k14-0-2" style="font-size:72px">um</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-sans" id="k14-1-0" style="font-size:72px">desenho</span> <span class="bk bk-sans" id="k14-1-1" style="font-size:72px">lindo</span></div></div></div>
+      <div id="k15" class="clip block" data-start="14.57" data-duration="0.72" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:420px;top:901px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k15-0-0" style="font-size:72px">e</span> <span class="bk bk-sans" id="k15-0-1" style="font-size:72px">deixa</span></div><div class="bk-line" style="text-align:center;margin-top:-15px"><span class="bk bk-sans" id="k15-1-0" style="font-size:72px">a</span> <span class="bk bk-sans" id="k15-1-1" style="font-size:72px">peça</span></div></div></div>
+      <div id="k16" class="clip block" data-start="15.29" data-duration="1.26" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:250px;top:846px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k16-0-0" style="font-size:72px">ainda</span> <span class="bk bk-sans" id="k16-0-1" style="font-size:72px">mais</span></div><div class="bk-line" style="text-align:center;margin-top:-28px"><span class="bk bk-key" id="k16-1-0" style="font-size:230px">especial</span></div></div></div>
+      <div id="k17" class="clip block" data-start="16.55" data-duration="1.44" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:204px;top:892px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k17-0-0" style="font-size:72px">é</span> <span class="bk bk-sans" id="k17-0-1" style="font-size:72px">uma</span> <span class="bk bk-sans" id="k17-0-2" style="font-size:72px">ótima</span> <span class="bk bk-sans" id="k17-0-3" style="font-size:72px">opção</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-sans" id="k17-1-0" style="font-size:72px">para</span> <span class="bk bk-sans" id="k17-1-1" style="font-size:72px">quem</span></div></div></div>
+      <div id="k18" class="clip block" data-start="17.99" data-duration="0.84" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:216px;top:861px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k18-0-0" style="font-size:72px">quer</span> <span class="bk bk-sans" id="k18-0-1" style="font-size:72px">dar</span> <span class="bk bk-sans" id="k18-0-2" style="font-size:72px">um</span></div><div class="bk-line" style="text-align:center;margin-top:-52px"><span class="bk bk-key" id="k18-1-0" style="font-size:223px">destaque</span></div></div></div>
+      <div id="k19" class="clip block" data-start="18.83" data-duration="1.08" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:358px;top:894px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k19-0-0" style="font-size:72px">a</span> <span class="bk bk-sans" id="k19-0-1" style="font-size:72px">mais</span> <span class="bk bk-sans" id="k19-0-2" style="font-size:72px">na</span></div><div class="bk-line" style="text-align:center;margin-top:-2px"><span class="bk bk-sans" id="k19-1-0" style="font-size:72px">decoração</span></div></div></div>
+      <div id="k20" class="clip block" data-start="19.91" data-duration="0.84" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:375px;top:894px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k20-0-0" style="font-size:72px">e</span> <span class="bk bk-sans" id="k20-0-1" style="font-size:72px">sem</span></div><div class="bk-line" style="text-align:center;margin-top:-1px"><span class="bk bk-sans" id="k20-1-0" style="font-size:72px">abrir</span> <span class="bk bk-sans" id="k20-1-1" style="font-size:72px">mão</span></div></div></div>
+      <div id="k21" class="clip block" data-start="20.75" data-duration="0.86" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:216px;top:838px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k21-0-0" style="font-size:72px">da</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-key" id="k21-1-0" style="font-size:211px">elegância</span></div></div></div>
+      <div id="k22" class="clip block" data-start="21.61" data-duration="2.04" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:257px;top:850px;--bk-shadow:0 1px 3px rgba(0,0,0,0.55), 0 0 14px rgba(0,0,0,0.45), 0 2px 32px rgba(0,0,0,0.55)"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k22-0-0" style="font-size:72px">ele</span> <span class="bk bk-sans" id="k22-0-1" style="font-size:72px">mede</span></div><div class="bk-line" style="text-align:center;margin-top:-12px"><span class="bk bk-key" id="k22-1-0" style="font-size:200px">1,5</span> <span class="bk bk-sans" id="k22-1-1" style="font-size:72px">por</span> <span class="bk bk-key" id="k22-1-2" style="font-size:200px">2 m</span></div></div></div>
+      <div id="k23" class="clip block" data-start="23.65" data-duration="1.16" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:376px;top:892px;--bk-shadow:0 1px 3px rgba(0,0,0,0.55), 0 0 14px rgba(0,0,0,0.45), 0 2px 32px rgba(0,0,0,0.55)"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k23-0-0" style="font-size:72px">e</span> <span class="bk bk-sans" id="k23-0-1" style="font-size:72px">já</span> <span class="bk bk-sans" id="k23-0-2" style="font-size:72px">está</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-sans" id="k23-1-0" style="font-size:72px">disponível</span></div></div></div>
+      <div id="k24" class="clip block" data-start="24.81" data-duration="0.96" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:389px;top:846px;--bk-shadow:0 1px 3px rgba(0,0,0,0.55), 0 0 14px rgba(0,0,0,0.45), 0 2px 32px rgba(0,0,0,0.55)"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k24-0-0" style="font-size:72px">no</span> <span class="bk bk-sans" id="k24-0-1" style="font-size:72px">nosso</span></div><div class="bk-line" style="text-align:center;margin-top:-28px"><span class="bk bk-key" id="k24-1-0" style="font-size:230px">site</span></div></div></div>
+      <div id="k25" class="clip block" data-start="25.77" data-duration="1" data-track-index="4"><div class="bk-in" data-layout-allow-overlap style="left:408px;top:891px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k25-0-0" style="font-size:72px">gostou?</span></div><div class="bk-line" style="text-align:center;margin-top:4px"><span class="bk bk-sans" id="k25-1-0" style="font-size:72px">corre</span> <span class="bk bk-sans" id="k25-1-1" style="font-size:72px">lá</span></div></div></div>
+      <div id="k26" class="clip block" data-start="26.77" data-duration="0.98" data-track-index="5"><div class="bk-in" data-layout-allow-overlap style="left:240px;top:831px"><div class="bk-line" style="text-align:center"><span class="bk bk-sans" id="k26-0-0" style="font-size:72px">para</span></div><div class="bk-line" style="text-align:center;margin-top:3px"><span class="bk bk-key" id="k26-1-0" style="font-size:230px">conferir</span></div></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#k01-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 0.03);
+      tl.fromTo("#k01-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 0.47);
+      tl.fromTo("#k01-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 0.87);
+      tl.to("#k01 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 1.28);
+      tl.fromTo("#k02-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 1.45);
+      tl.fromTo("#k02-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 1.57);
+      tl.fromTo("#k02-0-2", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 1.71);
+      tl.fromTo("#k02-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 2.25);
+      tl.to("#k02 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 2.56);
+      tl.fromTo("#k03-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 2.73);
+      tl.fromTo("#k03-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 2.95);
+      tl.fromTo("#k03-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 3.43);
+      tl.fromTo("#k03-1-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 3.59);
+      tl.to("#k03 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 3.8);
+      tl.fromTo("#k04-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 3.97);
+      tl.fromTo("#k04-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 4.13);
+      tl.to("#k04 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 4.62);
+      tl.fromTo("#k05-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 4.79);
+      tl.fromTo("#k05-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 4.95);
+      tl.fromTo("#k05-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 5.39);
+      tl.to("#k05 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 5.58);
+      tl.fromTo("#k06-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 5.75);
+      tl.fromTo("#k06-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 5.99);
+      tl.to("#k06 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 6.32);
+      tl.fromTo("#k07-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 6.49);
+      tl.fromTo("#k07-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 6.81);
+      tl.fromTo("#k07-0-2", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 6.93);
+      tl.fromTo("#k07-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 7.01);
+      tl.to("#k07 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 7.22);
+      tl.fromTo("#k08-0-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 7.39);
+      tl.to("#k08 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 7.82);
+      tl.fromTo("#k09-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 7.99);
+      tl.fromTo("#k09-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 8.13);
+      tl.fromTo("#k09-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 8.27);
+      tl.to("#k09 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 8.74);
+      tl.fromTo("#k10-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 8.91);
+      tl.fromTo("#k10-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 9.09);
+      tl.fromTo("#k10-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 9.21);
+      tl.to("#k10 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 9.52);
+      tl.fromTo("#k11-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 9.69);
+      tl.fromTo("#k11-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 9.81);
+      tl.fromTo("#k11-0-2", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 9.87);
+      tl.fromTo("#k11-0-3", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 9.97);
+      tl.fromTo("#k11-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 10.23);
+      tl.fromTo("#k11-1-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 10.51);
+      tl.to("#k11 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 10.7);
+      tl.fromTo("#k12-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 10.87);
+      tl.fromTo("#k12-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 11.37);
+      tl.fromTo("#k12-0-2", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 11.55);
+      tl.fromTo("#k12-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 11.75);
+      tl.fromTo("#k12-1-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 11.87);
+      tl.to("#k12 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 12.4);
+      tl.fromTo("#k13-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 12.57);
+      tl.fromTo("#k13-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 12.67);
+      tl.fromTo("#k13-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 12.91);
+      tl.to("#k13 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 13.3);
+      tl.fromTo("#k14-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 13.47);
+      tl.fromTo("#k14-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 13.55);
+      tl.fromTo("#k14-0-2", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 13.75);
+      tl.fromTo("#k14-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 13.89);
+      tl.fromTo("#k14-1-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 14.29);
+      tl.to("#k14 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 14.4);
+      tl.fromTo("#k15-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 14.57);
+      tl.fromTo("#k15-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 14.69);
+      tl.fromTo("#k15-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 14.93);
+      tl.fromTo("#k15-1-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 15.03);
+      tl.to("#k15 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 15.12);
+      tl.fromTo("#k16-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 15.29);
+      tl.fromTo("#k16-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 15.57);
+      tl.fromTo("#k16-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 15.87);
+      tl.to("#k16 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 16.38);
+      tl.fromTo("#k17-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 16.55);
+      tl.fromTo("#k17-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 16.65);
+      tl.fromTo("#k17-0-2", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 16.81);
+      tl.fromTo("#k17-0-3", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 17.25);
+      tl.fromTo("#k17-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 17.65);
+      tl.fromTo("#k17-1-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 17.83);
+      tl.to("#k17 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 17.82);
+      tl.fromTo("#k18-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 17.99);
+      tl.fromTo("#k18-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 18.19);
+      tl.fromTo("#k18-0-2", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 18.35);
+      tl.fromTo("#k18-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 18.49);
+      tl.to("#k18 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 18.66);
+      tl.fromTo("#k19-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 18.83);
+      tl.fromTo("#k19-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 18.95);
+      tl.fromTo("#k19-0-2", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 19.13);
+      tl.fromTo("#k19-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 19.23);
+      tl.to("#k19 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 19.74);
+      tl.fromTo("#k20-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 19.91);
+      tl.fromTo("#k20-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 20.13);
+      tl.fromTo("#k20-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 20.33);
+      tl.fromTo("#k20-1-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 20.57);
+      tl.to("#k20 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 20.58);
+      tl.fromTo("#k21-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 20.75);
+      tl.fromTo("#k21-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 20.91);
+      tl.to("#k21 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 21.44);
+      tl.fromTo("#k22-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 21.61);
+      tl.fromTo("#k22-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 21.81);
+      tl.fromTo("#k22-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 22.27);
+      tl.fromTo("#k22-1-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 22.75);
+      tl.fromTo("#k22-1-2", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 22.99);
+      tl.to("#k22 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 23.48);
+      tl.fromTo("#k23-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 23.65);
+      tl.fromTo("#k23-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 23.91);
+      tl.fromTo("#k23-0-2", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 24.09);
+      tl.fromTo("#k23-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 24.33);
+      tl.to("#k23 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 24.64);
+      tl.fromTo("#k24-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 24.81);
+      tl.fromTo("#k24-0-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 24.97);
+      tl.fromTo("#k24-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 25.21);
+      tl.to("#k24 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 25.6);
+      tl.fromTo("#k25-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 25.77);
+      tl.fromTo("#k25-1-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 26.31);
+      tl.fromTo("#k25-1-1", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 26.65);
+      tl.to("#k25 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 26.6);
+      tl.fromTo("#k26-0-0", { opacity: 0, y: 25, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 26.77);
+      tl.fromTo("#k26-1-0", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }, 26.91);
+      tl.to("#k26 .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 27.58);
+      window.__timelines["titles"] = tl;
+    })();
+  </script>
+</template>
