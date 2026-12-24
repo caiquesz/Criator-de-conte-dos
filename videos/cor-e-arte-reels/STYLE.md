@@ -115,6 +115,13 @@ destacadas; quero tudo no meio bonitinho". Daí em diante:
   o bloco sai subindo 14 px e desfocando em 0,16 s. Sem zoom.
 - O clique acompanha os destaques.
 
+### Estampa geométrica miúda (Cairo)
+
+Texto branco centralizado sobre tapete dobrado de estampa preta/vermelha em fundo branco some. Sem escurecer o vídeo:
+só nesses blocos, sombra um pouco mais forte (campo `shadow` do bloco:
+`0 1px 3px rgba(0,0,0,0.55), 0 0 14px rgba(0,0,0,0.45), 0 2px 32px rgba(0,0,0,0.55)`). O resto do vídeo fica com a
+sombra discreta de sempre.
+
 ## Margens do Instagram (área segura)
 
 Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do Reels**. Todo texto fica dentro de:

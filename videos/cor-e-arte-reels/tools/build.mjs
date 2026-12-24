@@ -261,7 +261,7 @@ blocks.forEach((b, n) => {
   const anchor = b.anchor || "left";
   const pos = anchor === "right" ? `right:${W - b.x}px` : anchor === "center" ? `left:${b.x}px;transform:translateX(-50%)` : `left:${b.x}px`;
   blockMarkup.push(
-    `      <div id="${b.id}" class="clip block" data-start="${b.start}" data-duration="${r3(b.end - b.start)}" data-track-index="${4 + (n % 2)}"><div class="bk-in" data-layout-allow-overlap style="${pos};top:${b.y}px">${lines}</div></div>`,
+    `      <div id="${b.id}" class="clip block" data-start="${b.start}" data-duration="${r3(b.end - b.start)}" data-track-index="${4 + (n % 2)}"><div class="bk-in" data-layout-allow-overlap style="${pos};top:${b.y}px${b.shadow ? `;--bk-shadow:${b.shadow}` : ""}">${lines}</div></div>`,
   );
   // clique na entrada da palavra-chave (edit.blockClick: "key" põe em todo bloco; senão só onde tiver "click")
   // um clique por palavra-chave (as partes coladas de um preço, "join", não contam de novo)
@@ -829,7 +829,7 @@ const titlesHtml = `<template>
       .bk + .bk-sans { margin-left: 0.2em; }
       .bk + .bk-key { margin-left: 0.08em; }
       .bk + .bk-join { margin-left: 0; }
-      .bk { display: inline-block; color: #fff; opacity: 0; transform-origin: 50% 70%; will-change: transform, filter, opacity; text-shadow: ${edit.blockShadow || "none"}; }
+      .bk { display: inline-block; color: #fff; opacity: 0; transform-origin: 50% 70%; will-change: transform, filter, opacity; text-shadow: var(--bk-shadow, ${edit.blockShadow || "none"}); }
       .bk-key { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; word-spacing: -0.12em; line-height: 0.82;
                 font-variant-numeric: lining-nums; }
       .bk-sans { font-family: "Poppins", sans-serif; font-weight: ${edit.blockSansWeight ?? 300}; letter-spacing: -0.06em; word-spacing: -0.04em; line-height: 0.92; }
