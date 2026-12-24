@@ -39,7 +39,7 @@ def font_file(name, axes=None):
 
 
 SERIF = font_file("CormorantGaramond-Italic-VF.woff2")
-SANS = font_file("Poppins-300.woff2")
+SANS = font_file(f"Poppins-{plan.get('blockSansWeight', 300)}.woff2")
 _cache = {}
 
 
@@ -76,7 +76,7 @@ def measure(b):
             kind = "key" if tk.get("s") == "key" else "sans"
             if kind == "key" and "size" not in tk:
                 at100 = text_w(token_text(tk), "key", 100)
-                tk["size"] = int(min(280, 0.66 * W / at100 * 100))
+                tk["size"] = int(min(plan.get("keyMax", 280), plan.get("keyWidth", 0.66) * W / at100 * 100))
             size = tk.get("size", SIZE[tk.get("s", "m")])
             parts.append(text_w(token_text(tk), kind, size))
             lh = max(lh, size * (0.82 if kind == "key" else 0.92))
@@ -176,6 +176,11 @@ for b in blocks:
         for k in range(12):
             x, y = int((W - bw) / 2), int(cy - bh / 2)
             if fits(x, y, bw, bh) and not on_face(x, y, bw, bh, t0, t1):
+                break
+            # encosta só no canto dos botões: subir até ~100 px não se nota e mantém o tamanho
+            up = int(SAFE["btn_y"] - BUF - bh)
+            if y - up <= plan.get("centerLift", 100) and fits(x, up, bw, bh) and not on_face(x, up, bw, bh, t0, t1):
+                y = up
                 break
             if k >= 4:
                 up = int(SAFE["btn_y"] - BUF - bh)  # base do bloco acima dos botões

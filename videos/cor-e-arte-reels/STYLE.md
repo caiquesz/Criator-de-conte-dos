@@ -80,6 +80,15 @@ apaga a letra fina mesmo onde é escura. Nesse caso: `texturePenalty: 0.8` (o `p
 brilho e prefere fundo mais liso) e sombra um pouco mais forte, ainda macia e sem contorno:
 `0 1px 3px rgba(0,0,0,.4), 0 0 10px rgba(0,0,0,.3), 0 2px 26px rgba(0,0,0,.42)`.
 
+- A **primeira versão** do Carrara (cada bloco num canto diferente, no ponto mais escuro de cada cena, palavra-chave
+  a ~66% da largura, Poppins Light) foi recusada: **"muito simples, confuso"**. O texto pulando de lugar confunde em
+  vídeo só de produto, e a palavra-chave pequena deixa o texto fraco. Daí em diante, em vídeo só de produto:
+  - **todos os blocos no mesmo lugar, centralizados** (`center: true`), como no beira cama;
+  - **palavra-chave grande**, ~78% da largura (`keyWidth: 0.78`, até `keyMax: 300` px), como na referência;
+  - em cena clara, a sans do bloco em **Poppins Regular (400)** a 72 px (`blockSansWeight: 400`), um degrau acima da
+    Light, para não sumir no branco;
+  - bloco centralizado que encostaria nos botões sobe até ~100 px (não se nota) antes de diminuir.
+
 ## Margens do Instagram (área segura)
 
 Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do Reels**. Todo texto fica dentro de:

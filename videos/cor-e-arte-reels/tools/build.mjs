@@ -48,6 +48,7 @@ const clampEnd = (t) => Math.min(t, D);
 // ---------- fontes (cada arquivo precisa declarar as suas) ----------
 const FONT_FACES = `
       @font-face { font-family: "Poppins"; font-weight: 300; src: url("assets/fonts/Poppins-300.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 400; src: url("assets/fonts/Poppins-400.woff2") format("woff2"); }
       @font-face { font-family: "Poppins"; font-weight: 500; src: url("assets/fonts/Poppins-500.woff2") format("woff2"); }
       @font-face { font-family: "Poppins"; font-weight: 600; src: url("assets/fonts/Poppins-600.woff2") format("woff2"); }
       @font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/Poppins-700.woff2") format("woff2"); }
@@ -812,7 +813,7 @@ const titlesHtml = `<template>
       .bk { display: inline-block; color: #fff; opacity: 0; text-shadow: ${edit.blockShadow || "none"}; }
       .bk-key { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; word-spacing: -0.12em; line-height: 0.82;
                 font-variant-numeric: lining-nums; }
-      .bk-sans { font-family: "Poppins", sans-serif; font-weight: 300; letter-spacing: -0.06em; word-spacing: -0.04em; line-height: 0.92; }
+      .bk-sans { font-family: "Poppins", sans-serif; font-weight: ${edit.blockSansWeight ?? 300}; letter-spacing: -0.06em; word-spacing: -0.04em; line-height: 0.92; }
       /* número gigante da ref ("30%"): Poppins ExtraBold, branco que se apaga para baixo */
       .num { font-family: "Poppins", sans-serif; font-weight: 800; letter-spacing: -0.075em; line-height: 0.8; text-shadow: none;
              filter: drop-shadow(0 8px 36px rgba(0, 0, 0, 0.16)); }
