@@ -89,6 +89,13 @@ brilho e prefere fundo mais liso) e sombra um pouco mais forte, ainda macia e se
     Light, para não sumir no branco;
   - bloco centralizado que encostaria nos botões sobe até ~100 px (não se nota) antes de diminuir.
 
+## No máximo duas linhas por bloco (24/12)
+
+Regra do cliente, vale para todo vídeo: **cada bloco tem no máximo 2 linhas** — em cima as palavras finas, embaixo a
+palavra-chave grande (pode levar uma palavra fina do lado, na mesma linha: "praticamente **tudo**", "**pesar** no
+ambiente", "**1,5** por **2 m**"). Frase mais longa vira **dois blocos seguidos** ("um dos modelos mais /
+**procurados**" e depois "da / **Cor e Arte**"). O desenho de três andares do "cantinhos" não é mais usado.
+
 ## Margens do Instagram (área segura)
 
 Pedido do cliente: **nenhuma letra pode ficar cortada ou embaixo da interface do Reels**. Todo texto fica dentro de:
