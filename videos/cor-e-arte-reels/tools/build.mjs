@@ -268,10 +268,29 @@ blocks.forEach((b, n) => {
   if (edit.blockClick === "key" && !b.toks.some((t) => t.click))
     for (const t of b.toks.filter((t) => t.s === "key" && !t.join)) cue("click", t.appear + 0.06, edit.clickVol);
   for (const tk of b.toks) {
-    blockScript.push(
-      `      tl.fromTo("#${tk.kid}", { opacity: 0 }, { opacity: 1, duration: ${edit.blockFade ?? 0.18}, ease: "none", immediateRender: false }, ${tk.appear});`,
-    );
+    const size = tk.size ?? BLOCK_SIZE[tk.s || "m"];
+    if (edit.blockEnter === "rise") {
+      // entrada com movimento (pedido "vídeo muito parado"): a fina sobe um pouco e sai do desfoque; a grande
+      // cresce de leve até o lugar. Sem mexer no vídeo (nada de zoom).
+      const from = tk.s === "key"
+        ? `{ opacity: 0, scale: 1.14, filter: "blur(14px)" }`
+        : `{ opacity: 0, y: ${Math.round(size * 0.35)}, filter: "blur(8px)" }`;
+      const to = tk.s === "key"
+        ? `{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out", immediateRender: false }`
+        : `{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }`;
+      blockScript.push(`      tl.fromTo("#${tk.kid}", ${from}, ${to}, ${tk.appear});`);
+    } else {
+      blockScript.push(
+        `      tl.fromTo("#${tk.kid}", { opacity: 0 }, { opacity: 1, duration: ${edit.blockFade ?? 0.18}, ease: "none", immediateRender: false }, ${tk.appear});`,
+      );
+    }
     if (tk.click) cue("click", tk.appear + 0.06, edit.clickVol);
+  }
+  if (edit.blockExit === "blur" && b.end - b.start > 0.5) {
+    // saída rápida: some subindo um pouco e desfocando (0,16 s) em vez de cortar seco
+    blockScript.push(
+      `      tl.to("#${b.id} .bk-in", { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, ${r3(b.end - 0.17)});`,
+    );
   }
 });
 
@@ -810,7 +829,7 @@ const titlesHtml = `<template>
       .bk + .bk-sans { margin-left: 0.2em; }
       .bk + .bk-key { margin-left: 0.08em; }
       .bk + .bk-join { margin-left: 0; }
-      .bk { display: inline-block; color: #fff; opacity: 0; text-shadow: ${edit.blockShadow || "none"}; }
+      .bk { display: inline-block; color: #fff; opacity: 0; transform-origin: 50% 70%; will-change: transform, filter, opacity; text-shadow: ${edit.blockShadow || "none"}; }
       .bk-key { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; word-spacing: -0.12em; line-height: 0.82;
                 font-variant-numeric: lining-nums; }
       .bk-sans { font-family: "Poppins", sans-serif; font-weight: ${edit.blockSansWeight ?? 300}; letter-spacing: -0.06em; word-spacing: -0.04em; line-height: 0.92; }

@@ -106,9 +106,14 @@ destacadas; quero tudo no meio bonitinho". Daí em diante:
   Como no meio da tela o bloco passa da altura dos botões do Reels, **nenhuma linha passa de ~650 px** de largura
   (Poppins Regular 72 px ≈ 21 letras): linha mais longa quebra em duas, e frase que não cabe em duas linhas vira
   dois blocos. Assim todos os blocos ficam do mesmo tamanho.
-- **Poucos destaques**: a palavra grande em Cormorant só no nome do produto, na medida/preço e na chamada final
-  (no Carrara: **Carrara**, **1,5** por **2 m**, **site**). O resto é texto Poppins em até duas linhas.
-- O clique acompanha só os destaques.
+- **Destaque na medida certa**: com destaque em todo bloco o cliente achou "muitas palavras destacadas"; com só 3
+  (nome, medida, site) achou "muito sem destaque, muito parado". O ponto: **um destaque a cada dois blocos, mais
+  ou menos** (Carrara: 10 palavras em 18 blocos — bonito, tudo, encontrar, Carrara, procurados, combinar,
+  decoração, 1,5 por 2 m, site), sempre na palavra que vende.
+- **Movimento no texto, não no vídeo** (`blockEnter: "rise"`, `blockExit: "blur"`): a palavra fina sobe ~⅓ do
+  tamanho saindo do desfoque (0,34 s); a palavra grande cresce de 1,14× até o lugar saindo do desfoque (0,42 s);
+  o bloco sai subindo 14 px e desfocando em 0,16 s. Sem zoom.
+- O clique acompanha os destaques.
 
 ## Margens do Instagram (área segura)
 
