@@ -1,0 +1,54 @@
+[  0.00 –   2.24] Essa paciente tem 21 anos.
+    Essa@0.00  paciente@0.60  tem@1.22  21@1.44  anos.@1.86
+[  2.36 –   4.42] Ela chegou até o consultório e me disse
+    Ela@2.36  chegou@2.44  até@2.78  o@2.98  consultório@3.26  e@3.66  me@4.00  disse@4.16
+[  4.42 –   6.06] Nadia, eu sei que eu sou nova,
+    Nadia,@4.42  eu@5.06  sei@5.22  que@5.40  eu@5.54  sou@5.60  nova,@5.74
+[  6.36 –   8.24] mas as celulites me incomodam muito.
+    mas@6.36  as@6.60  celulites@6.78  me@7.08  incomodam@7.30  muito.@7.76
+[  8.36 –   9.44] E eu já entendi na hora.
+    E@8.36  eu@8.52  já@8.64  entendi@8.80  na@9.02  hora.@9.26
+[  9.60 –  11.52] A queixa dela é uma das mais comuns
+    A@9.60  queixa@9.72  dela@10.02  é@10.34  uma@10.48  das@10.64  mais@10.82  comuns@11.18
+[ 11.52 –  13.02] que chegam aqui no consultório.
+    que@11.52  chegam@11.80  aqui@12.00  no@12.16  consultório.@12.36
+[ 13.38 –  15.72] Celulite e pele sem firmeza na região
+    Celulite@13.38  e@13.86  pele@14.18  sem@14.42  firmeza@14.66  na@15.14  região@15.30
+[ 15.72 –  17.30] do glúteo e da coxa.
+    do@15.72  glúteo@16.26  e@16.80  da@16.90  coxa.@17.08
+[ 17.48 –  19.54] Essa foto é o antes do procedimento.
+    Essa@17.48  foto@17.62  é@18.10  o@18.44  antes@18.56  do@18.80  procedimento.@19.06
+[ 19.60 –  21.70] O que a gente fez é simples de explicar.
+    O@19.60  que@19.74  a@19.86  gente@19.98  fez@20.12  é@20.54  simples@20.84  de@21.20  explicar.@21.44
+[ 21.96 –  23.94] Subcisão para soltar os septos
+    Subcisão@21.96  para@22.44  soltar@22.72  os@23.32  septos@23.60
+[ 23.94 –  25.14] que tracionavam a pele
+    que@23.94  tracionavam@24.16  a@24.72  pele@24.92
+[ 25.14 –  26.72] e bioestimulador de colágeno
+    e@25.14  bioestimulador@25.46  de@26.08  colágeno@26.26
+[ 26.72 –  28.06] para devolver a firmeza.
+    para@26.72  devolver@26.96  a@27.48  firmeza.@27.64
+[ 28.06 –  29.38] Durante o tratamento,
+    Durante@28.06  o@28.62  tratamento,@28.76
+[ 29.52 –  31.06] ela também passou por um processo
+    ela@29.52  também@29.60  passou@30.00  por@30.24  um@30.44  processo@30.68
+[ 31.06 –  31.90] de emagrecimento,
+    de@31.06  emagrecimento,@31.24
+[ 32.24 –  34.00] o que somou muito no resultado.
+    o@32.24  que@32.30  somou@32.50  muito@33.04  no@33.42  resultado.@33.60
+[ 34.32 –  35.04] Olha esse depois.
+    Olha@34.32  esse@34.46  depois.@34.62
+[ 35.46 –  36.88] A diferença é gritante
+    A@35.46  diferença@35.66  é@35.98  gritante@36.28
+[ 36.88 –  38.84] e ela tem apenas 21 anos.
+    e@36.88  ela@37.22  tem@37.38  apenas@37.52  21@38.00  anos.@38.42
+[ 39.22 –  41.16] Então, se você acha que é nova demais
+    Então,@39.22  se@39.62  você@39.78  acha@40.06  que@40.34  é@40.50  nova@40.64  demais@40.84
+[ 41.16 –  42.28] para isso, não é.
+    para@41.16  isso,@41.42  não@41.84  é.@41.96
+[ 42.40 –  43.86] Me conta a sua queixa no Direct
+    Me@42.40  conta@42.62  a@42.78  sua@42.88  queixa@43.04  no@43.26  Direct@43.48
+[ 43.86 –  45.38] e a próxima avaliação
+    e@43.86  a@44.32  próxima@44.46  avaliação@44.68
+[ 45.38 –  46.32] pode ser a sua.
+    pode@45.38  ser@45.82  a@46.06  sua.@46.22

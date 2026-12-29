@@ -509,6 +509,31 @@ página aguenta uma entrega por vez.
     (`PLANOS`), cada um com o seu recorte, e todo corte dela abre um plano novo (o script confere). Procure esses cortes
     em todo vídeo dela antes de pôr os zooms; os sons das trocas saem da mesma lista (`montar_plano.py`).
 
+- **"Caso celulite" (29/12, `projetos/caso-celulite/`, envio "Caso de paciente"):** a paciente de 21 anos (celulite e
+  pele sem firmeza; subcisão e bioestimulador). O vídeo dela veio pela página, sem destaque, observação nem música; as
+  três fotos (o antes, a marcação a lápis branco e o depois) e o vídeo do procedimento (as mãos de luva com a seringa
+  junto da marcação, sem rosto) vieram **pelo chat** ("essas são as fotos para você adicionar"). Ficam em
+  `fotos-originais/` e `assets/broll-orig/`, fora do git. Ordem: `montar_video.py`, `preparar_midia.py`,
+  `montar_plano.py`. Editado sem perguntar no padrão do "Flacidez" v2 (`PLANOS`, legenda a 1240, P&B, motion final):
+  - **cada imagem na fala dela e no corte dela:** o antes numa faixa de cantos arredondados no alto (700×560, acima da
+    cabeça; o cabelo começa a ~685 px) no "Essa foto é o antes do procedimento" (o trecho dela inteiro); a marcação em
+    tela cheia chegando devagar no "Subcisão para soltar os septos que tracionavam a pele"; o vídeo do procedimento em
+    tela cheia, com tranco de zoom, no "e bioestimulador de colágeno para devolver a firmeza" (o trecho dela inteiro); o
+    depois na faixa no "Olha esse depois"; e o par no "A diferença é gritante" (o antes no corte dela, o depois e o fio
+    no "diferença"), **na mesma escala de corpo** (a largura do quadril igual nos dois lados: o depois veio mais perto).
+    `preparar_midia.py` confere a folga do glúteo nos quatro lados de cada recorte; as fotos convertidas de P3 para sRGB;
+  - **P&B na fala da paciente** ("Nádia, eu sei que eu sou nova, mas as celulites me incomodam muito"), como uma
+    lembrança, a 1,35x;
+  - **a música conta junto:** "Coastal" (Heyson, Epidemic Sound, deep house, 120 por minuto). Começando o arquivo em
+    94,2 s, a batida cheia vai só no gancho, o respiro (bumbo e baixo) começa no "Ela chegou até o consultório", a pausa
+    de 1,5 s cai no "o que somou muito no resultado" e a batida cheia volta (o bumbo de 128,5 s do arquivo) no "Olha
+    esse depois", com a foto e o brilho;
+  - **o motion final saiu da entrega do Flacidez v2:** o render do projeto motion-final e a foto dele se perderam no
+    reinício do ambiente (a logo voltou nos anexos). Baixei só as partes da página com o fim do arquivo (e o começo, onde
+    está o índice do mp4) e cortei os quadros em que o cartão já cobre a tela inteira (0,417 s em diante); os sons dele
+    entram como efeitos nos mesmos instantes (whoosh, sparkle, lápis, click-soft). Se a foto dele voltar, refaça com
+    `motion-final/preparar.py` e renderize.
+
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 
 - **Ela trabalha com glúteo**, não com rosto: harmonização corporal (glúteo, gordura localizada,
