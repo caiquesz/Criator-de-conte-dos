@@ -34,17 +34,12 @@
   {
    "t": 0.03,
    "som": "brilho",
-   "vol": 0.5
+   "vol": 0.6
   },
   {
    "t": 1.44,
    "som": "click-agudo",
    "vol": 0.7
-  },
-  {
-   "t": 2.01,
-   "som": "whoosh",
-   "vol": 0.6
   },
   {
    "t": 4.41,

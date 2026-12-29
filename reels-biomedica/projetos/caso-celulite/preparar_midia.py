@@ -11,7 +11,7 @@ Entradas (fora do git: fotos de paciente ficam só aqui e na página de envio):
   - MOTION_FONTE: a entrega do "Flacidez" v2 (o cartão de fim dela está nos últimos 5,5 s, a partir de 72,55 s).
 Saídas:
   - assets/fotos/*.jpg: em sRGB, cada recorte no tamanho (2x) do lugar em que entra, o glúteo inteiro com folga dos
-    quatro lados; o par e as metades do gancho na mesma escala de corpo (a largura do quadril igual nos dois lados);
+    quatro lados; o par na mesma escala de corpo (a largura do quadril igual nos dois lados);
   - assets/broll/proc-*.mp4: três trechos do vídeo (PROCS), em 1080x1920 a 30 quadros/s;
   - assets/video/motion-final.mp4: o cartão já inteiro (do 0,417 s dele em diante; antes disso ele está entrando por
     cima do vídeo do Flacidez), sem som; os sons dele entram como efeitos no plano;
@@ -43,16 +43,10 @@ CORPO = {"antes": ((216, 1412), (560, 1450)), "marcacao": ((239, 1527), (1178, 2
 UNICA = (700, 560)                   # retrato largo: o antes (foto em pé) cabe com folga embaixo e dos lados
 PAR_L, PAR_A = 498, 540
 CHEIA = (1080, 1920)
-# o gancho (2ª versão): o antes em cima, o depois embaixo, o fio entre os dois. A divisão fica abaixo do meio para a
-# legenda (Y_TEXTO 1240) cair nas costas do depois, acima da calcinha e da logo dela
-PILHA_A, PILHA_D = (1080, 1096), (1080, 820)
 # a escala do corpo no par: o depois no menor zoom que cobre o lado; o antes com o quadril da mesma largura na tela
 S_PAR_D = max(PAR_L / 1856, PAR_A / 1831)
 QUADRIL = {k: v[0][1] - v[0][0] for k, v in CORPO.items()}
 S_PAR_A = S_PAR_D * QUADRIL["depois"] / QUADRIL["antes"]
-# no gancho, o antes no menor zoom que cobre a metade (a foto em pé é a mais justa na largura) e o depois na mesma escala
-S_PILHA_A = max(PILHA_A[0] / 1512, PILHA_A[1] / 2016)
-S_PILHA_D = S_PILHA_A * QUADRIL["antes"] / QUADRIL["depois"]
 # (saída, foto, lugar, escala foto→tela ou None para o menor zoom que cobre o lugar, deslocamento do centro (fração))
 RECORTES = [
     ("unica-antes", "antes", UNICA, None, (0, 0)),
@@ -60,8 +54,6 @@ RECORTES = [
     ("par-antes", "antes", (PAR_L, PAR_A), S_PAR_A, (0, 0)),
     ("par-depois", "depois", (PAR_L, PAR_A), S_PAR_D, (0, 0)),
     ("cheia-marcacao", "marcacao", CHEIA, None, (0, 0)),
-    ("pilha-antes", "antes", PILHA_A, S_PILHA_A, (0, 0)),
-    ("pilha-depois", "depois", PILHA_D, S_PILHA_D, (0, -0.06)),     # encostado no alto da foto (as costas)
 ]
 # os trechos do vídeo do procedimento (s do arquivo): a mão com a seringa chegando perto da marcação em cada um
 PROCS = {"proc-consultorio": (15.0, 16.9), "proc-subcisao": (8.5, 11.85), "proc-bio": (4.0, 7.0)}

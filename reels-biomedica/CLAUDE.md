@@ -535,20 +535,19 @@ página aguenta uma entrega por vez.
     `motion-final/preparar.py` e renderize.
   **2ª versão ("gostei bastante, só que no começo, até lá pelos 20 segundos, faltou algo pra chamar a atenção, alguma
   imagem do paciente"; "pra prender a pessoa do começo até o final"):**
-  - **o gancho é o resultado, já no 1º quadro:** no "Essa paciente tem 21 anos", o antes em cima e o depois embaixo em
-    tela cheia, na mesma escala de corpo, com o fio branco correndo de lado a lado e as fotos assentando de um tranco
-    de zoom (1,08→1); abre como uma porta (o antes sobe, o depois desce, whoosh) e revela ela no "Ela chegou". A
-    divisão fica abaixo do meio (antes 1096 px, depois 820 px) para a legenda a 1240 cair nas costas do depois: no
-    meio a meio ela caía em cima da logo dourada da calcinha. No caso de paciente, a 1ª imagem da paciente não pode
-    esperar 17 s;
+  - **o gancho é o resultado, já no 1º quadro**, e a 1ª imagem da paciente não pode esperar 17 s. Na 2ª eu pus o antes
+    em cima e o depois embaixo **em tela cheia**, sem ela, abrindo como uma porta no "Ela chegou": **recusado na 3ª**
+    ("nos 3 primeiros segundos, a foto ocupando a tela inteira e não mostrando a Nádia; achei que ficou muito
+    exposto"). **O vídeo abre sempre com ela na tela.** Agora o gancho é o par no alto, acima da cabeça dela (o mesmo
+    do "A diferença é gritante"), os dois lados juntos já no 1º quadro (só o antes, sozinho na metade esquerda, ficava
+    torto), assentando de 0,95 para 1 com o fio crescendo e o brilho, e esmaecendo antes do "Ela chegou";
   - **as imagens dela mais cedo, cada uma na fala:** o procedimento no "que chegam aqui no consultório", a marcação no
     "Celulite e pele sem firmeza na região do glúteo e da coxa" (corte seco), o antes no "Essa foto é", e no "Subcisão"
     outro trecho do procedimento, cortando para o de perto no "e bioestimulador". Três trechos do vídeo do procedimento
     (`PROCS` no `preparar_midia.py`), cada um com tranco de zoom;
   - "o que somou muito no resultado" fecha a 1,35x na pausa da música e abre no "Olha esse depois", com a batida;
-  - **CSS:** a regra `.cheia img` (tela inteira, `object-fit: cover`) pegava as fotos do gancho e as ampliava 2x (só a
-    calcinha aparecia). Regra própria mais forte (`#gancho .metade img`); confira no snapshot, não só na folha do
-    `--conferir`.
+  - **CSS de camada própria por cima da tela cheia:** uma regra genérica (`.cheia img`, `object-fit: cover`) pegava as
+    fotos de outro bloco e as ampliava 2x. Confira cada recorte no snapshot, não só na folha do `--conferir`.
 
 - **O nome é Dra. Nádia Resende, com S** (o Whisper escreve "Rezende"/"Rezegues": corrija sempre).
 

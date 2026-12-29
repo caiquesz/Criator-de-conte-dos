@@ -12,8 +12,8 @@ seco (medidos quadro a quadro: diferença entre quadros > 4x a mediana em volta)
 `novo_projeto.sh` passa para 30). A cor é a do vídeo dela.
 
 - **2ª versão ("no começo, até lá pelos 20 segundos, faltou algo pra chamar a atenção, alguma imagem do paciente"; "pra
-  prender a pessoa do começo até o final"):** o gancho é o antes e o depois da paciente em tela cheia (montar_plano.py)
-  e as imagens dela entram já no começo; os planos de baixo das imagens ficam abertos, e o "o que somou muito no
+  prender a pessoa do começo até o final"):** as imagens da paciente entram já no começo (montar_plano.py; na 3ª, o
+  gancho é o par no alto, com ela embaixo: a foto em tela cheia sem ela ficou "muito exposto"); os planos de baixo das imagens ficam abertos, e o "o que somou muito no
   resultado" fecha a 1,35x na pausa da música, abrindo no "Olha esse depois".
 - **Planos** (o padrão do "Flacidez" v2): cada trecho entre dois cortes tem o seu enquadramento, recortado do 4K com o
   rosto no meio da largura e na mesma altura do plano aberto (aberto como veio, fechado 1,2x, 1,35x só no P&B); todo
@@ -49,7 +49,7 @@ W4, H4, W, H = 2160, 3840, 1080, 1920
 # de 18k × 32k px (k 120: o quadro inteiro; 100: 1,2x; 89: 1,35x), o rosto no meio da largura; None: como veio
 AB, FE, FORTE = 120, 100, 89
 PLANOS = [
-    (0, 132, AB, None),               # "Essa paciente tem 21 anos." (debaixo do gancho) / "Ela chegou até o consultório e me disse"
+    (0, 132, AB, None),               # "Essa paciente tem 21 anos." (o par no alto) / "Ela chegou até o consultório e me disse"
     (132, 249, FORTE, "rosto"),       # a fala da paciente, em P&B
     (249, 286, AB, None),             # "E eu já entendi na hora."
     (286, 345, FE, "rosto"),          # "A queixa dela é uma das mais comuns"

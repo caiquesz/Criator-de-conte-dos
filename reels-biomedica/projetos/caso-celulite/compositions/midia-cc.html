@@ -7,44 +7,34 @@
              border-radius: 26px; opacity: 0; transform-origin: 50% 50%; }
     .unica img { width: 700px; height: 560px; display: block; }
     .cheia { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
-    #gancho { opacity: 1; overflow: visible; }
-    .metade { position: absolute; left: 0; width: 1080px; overflow: hidden; }
-    #g-a { top: 0; height: 1096px; }
-    #g-d { top: 1100px; height: 820px; }
-    #gancho .metade img { position: static; width: 1080px; height: 100%; display: block; object-fit: fill;
-                          transform-origin: 50% 50%; }   /* mais forte que o ".cheia img" (tela inteira) */
-    #fio-g { position: absolute; left: 0; top: 1096px; width: 1080px; height: 4px; background: #FFFFFF;
-             transform: scaleX(0); transform-origin: 50% 50%; }
     .cheia img, .cheia video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover;
                                transform-origin: 50% 62%; }
     .par { position: absolute; left: 40px; top: 80px; width: 1000px; height: 540px; opacity: 0;
            transform-origin: 50% 50%; }
     .par .lado { position: absolute; top: 0; width: 498px; height: 540px; overflow: hidden; }
-    #par-e { left: 0; }
-    #par-d { left: 502px; }
+    .par .e { left: 0; }
+    .par .d { left: 502px; }
+    #par0 { opacity: 1; }
     .par .lado img { width: 498px; height: 540px; display: block; }
-    #fio { position: absolute; left: 498px; top: 0; width: 4px; height: 540px; background: #FFFFFF;
+    .par .fio { position: absolute; left: 498px; top: 0; width: 4px; height: 540px; background: #FFFFFF;
            transform: scaleY(0); transform-origin: 50% 0; }
   </style>
   <div id="root" data-composition-id="midia-cc" data-width="1080" data-height="1920">
-    <div class="cheia" id="gancho"><div class="metade" id="g-a"><img id="i-g-a" src="assets/fotos/pilha-antes.jpg" alt="" /></div><div class="metade" id="g-d"><img id="i-g-d" src="assets/fotos/pilha-depois.jpg" alt="" /></div><i id="fio-g"></i></div>
+    <div class="par" id="par0"><div class="lado e" id="par0-e"><img id="i-par0-e" src="assets/fotos/par-antes.jpg" alt="" /></div><i class="fio" id="fio0"></i><div class="lado d" id="par0-d"><img id="i-par0-d" src="assets/fotos/par-depois.jpg" alt="" /></div></div>
     <div class="cheia" id="c-proc-consultorio"><video id="v-proc-consultorio" class="clip" src="assets/broll/proc-consultorio.mp4" data-start="11.3" data-duration="2.05" data-media-start="0" muted playsinline></video></div>
     <div class="cheia" id="c-proc-subcisao"><video id="v-proc-subcisao" class="clip" src="assets/broll/proc-subcisao.mp4" data-start="21.667" data-duration="3.467" data-media-start="0" muted playsinline></video></div>
     <div class="cheia" id="c-proc-bio"><video id="v-proc-bio" class="clip" src="assets/broll/proc-bio.mp4" data-start="24.933" data-duration="3.133" data-media-start="0" muted playsinline></video></div>
     <div class="cheia" id="c-marc"><img id="i-marc" src="assets/fotos/cheia-marcacao.jpg" alt="" /></div>
     <div class="unica" id="u-antes"><img id="i-u-antes" src="assets/fotos/unica-antes.jpg" alt="" /></div>
     <div class="unica" id="u-dep"><img id="i-u-dep" src="assets/fotos/unica-depois.jpg" alt="" /></div>
-    <div class="par" id="par"><div class="lado" id="par-e"><img id="i-par-e" src="assets/fotos/par-antes.jpg" alt="" /></div><i id="fio"></i><div class="lado" id="par-d"><img id="i-par-d" src="assets/fotos/par-depois.jpg" alt="" /></div></div>
+    <div class="par" id="par"><div class="lado e" id="par-e"><img id="i-par-e" src="assets/fotos/par-antes.jpg" alt="" /></div><i class="fio" id="fio"></i><div class="lado d" id="par-d"><img id="i-par-d" src="assets/fotos/par-depois.jpg" alt="" /></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 51.567 }, 0);
-    tl.fromTo(["#i-g-a", "#i-g-d"], {scale:1.08}, {scale:1, duration:2.01, ease:"power2.out"}, 0);
-    tl.fromTo("#fio-g", {scaleX:0}, {scaleX:1, duration:0.5, ease:"power2.out"}, 0);
-    tl.to("#g-a", {yPercent:-101, duration:0.32, ease:"power2.in"}, 2.01);
-    tl.to("#g-d", {yPercent:101, duration:0.32, ease:"power2.in"}, 2.01);
-    tl.to("#fio-g", {opacity:0, duration:0.12, ease:"none"}, 2.01);
-    tl.set("#gancho", {opacity:0}, 2.33);
+    tl.fromTo("#par0", {scale:0.95}, {scale:1, duration:0.6, ease:"power2.out"}, 0);
+    tl.fromTo("#fio0", {scaleY:0}, {scaleY:1, duration:0.5, ease:"power2.out"}, 0);
+    tl.to("#par0", {opacity:0, duration:0.22, ease:"none"}, 2.11);
     tl.set("#c-proc-consultorio", {opacity:1}, 11.5);
     tl.fromTo("#v-proc-consultorio", {scale:1.1}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 11.5);
     tl.set("#c-proc-consultorio", {opacity:0}, 13.35);
