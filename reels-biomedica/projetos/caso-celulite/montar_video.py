@@ -11,6 +11,10 @@ marcação e o depois) e o vídeo do procedimento vieram pelo chat ("essas são 
 seco (medidos quadro a quadro: diferença entre quadros > 4x a mediana em volta). Exportado a 16,67 quadros/s (o
 `novo_projeto.sh` passa para 30). A cor é a do vídeo dela.
 
+- **2ª versão ("no começo, até lá pelos 20 segundos, faltou algo pra chamar a atenção, alguma imagem do paciente"; "pra
+  prender a pessoa do começo até o final"):** o gancho é o antes e o depois da paciente em tela cheia (montar_plano.py)
+  e as imagens dela entram já no começo; os planos de baixo das imagens ficam abertos, e o "o que somou muito no
+  resultado" fecha a 1,35x na pausa da música, abrindo no "Olha esse depois".
 - **Planos** (o padrão do "Flacidez" v2): cada trecho entre dois cortes tem o seu enquadramento, recortado do 4K com o
   rosto no meio da largura e na mesma altura do plano aberto (aberto como veio, fechado 1,2x, 1,35x só no P&B); todo
   corte dela abre um plano novo. Onde entra uma foto no alto, o plano é o aberto (a cabeça dela fica abaixo da faixa).
@@ -43,20 +47,20 @@ FILTRO_PB = "hue=s=0,eq=contrast=1.06"
 W4, H4, W, H = 2160, 3840, 1080, 1920
 # os planos, um atrás do outro: (primeiro quadro, quadro depois do último, k, altura do rosto no quadro). Recorte do 4K
 # de 18k × 32k px (k 120: o quadro inteiro; 100: 1,2x; 89: 1,35x), o rosto no meio da largura; None: como veio
-AB, FE, PBK = 120, 100, 89
+AB, FE, FORTE = 120, 100, 89
 PLANOS = [
-    (0, 69, AB, None),                # "Essa paciente tem 21 anos."
-    (69, 132, FE, "rosto"),           # "Ela chegou até o consultório e me disse"
-    (132, 249, PBK, "rosto"),         # a fala da paciente, em P&B
+    (0, 132, AB, None),               # "Essa paciente tem 21 anos." (debaixo do gancho) / "Ela chegou até o consultório e me disse"
+    (132, 249, FORTE, "rosto"),       # a fala da paciente, em P&B
     (249, 286, AB, None),             # "E eu já entendi na hora."
-    (286, 398, AB, None),             # "A queixa dela é uma das mais comuns que chegam aqui no consultório."
-    (398, 522, FE, "rosto"),          # "Celulite e pele sem firmeza na região do glúteo e da coxa."
+    (286, 345, FE, "rosto"),          # "A queixa dela é uma das mais comuns"
+    (345, 522, AB, None),             # (debaixo do procedimento e da marcação)
     (522, 587, AB, None),             # "Essa foto é o antes do procedimento." (a foto do antes no alto)
     (587, 656, FE, "rosto"),          # "O que a gente fez é simples de explicar."
-    (656, 754, AB, None),             # "Subcisão para soltar os septos..." (debaixo da foto da marcação)
-    (754, 842, AB, None),             # "e bioestimulador de colágeno..." (debaixo do vídeo do procedimento)
+    (656, 754, AB, None),             # (debaixo do procedimento: "Subcisão para soltar os septos...")
+    (754, 842, AB, None),             # (debaixo do procedimento de perto: "e bioestimulador de colágeno...")
     (842, 963, FE, "rosto"),          # "Durante o tratamento, ela também passou por um processo de emagrecimento,"
-    (963, 1057, AB, None),            # "o que somou muito no resultado. Olha esse depois." (o depois no alto)
+    (963, 1029, FORTE, "rosto"),      # "o que somou muito no resultado." (a pausa da música; fecha mais)
+    (1029, 1057, AB, None),           # "Olha esse depois." (abre com o depois no alto e a batida voltando)
     (1057, 1172, AB, None),           # "A diferença é gritante e ela tem apenas 21 anos." (o par no alto)
     (1172, 1249, FE, "rosto"),        # "Então, se você acha que é nova demais para isso,"
     (1249, 1314, AB, None),           # "não é. Me conta a sua queixa no Direct"

@@ -19,6 +19,13 @@ Escreve compositions/legendas-cc.html, midia-cc.html e motion-fim.html, o plano.
   batida cheia acompanha o gancho ("Essa paciente tem 21 anos"), o respiro começa no "Ela chegou até o consultório", a
   pausa cai no "o que somou muito no resultado" e a batida volta no instante do "Olha esse depois", com a foto.
 - Um som em cada evento (volume_efeitos 0,5), 15 dB abaixo da voz; o motion final no fim.
+- **2ª versão** ("no começo, até lá pelos 20 segundos, faltou algo pra chamar a atenção, alguma imagem do paciente";
+  "pra prender a pessoa do começo até o final"): **o gancho é o resultado** — no "Essa paciente tem 21 anos", o antes
+  na metade de cima e o depois na de baixo, em tela cheia, com o fio branco atravessando e as duas fotos assentando
+  de um tranco de zoom; abre como uma porta (o antes sobe, o depois desce) e revela ela no "Ela chegou". E as imagens
+  da paciente vêm mais cedo: o procedimento no "que chegam aqui no consultório", a marcação no "Celulite e pele sem
+  firmeza na região do glúteo e da coxa", e no "Subcisão" o procedimento de novo (outro trecho), cortando para o de
+  perto no "e bioestimulador".
 """
 import json
 import re
@@ -32,7 +39,7 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(AQUI))
 from sincronizar import inicio_corrigido, trechos_de_fala  # noqa: E402
 from montar_video import FPS, MOTION_DUR, MOTION_INI, PBS, PLANOS, TAKES, TOTAL, zoom  # noqa: E402
-from preparar_midia import PAR_A, PAR_L, PRE, UNICA  # noqa: E402
+from preparar_midia import PAR_A, PAR_L, PILHA_A, PILHA_D, PRE, PROCS, UNICA  # noqa: E402
 
 DUR = round(TOTAL / FPS, 4)
 ws = [w for s in json.loads((AQUI / "transcricao.json").read_text()) for w in s["palavras"]]
@@ -156,12 +163,28 @@ UNI_L, UNI_A = UNICA
 UNI_X, UNI_Y = (1080 - UNI_L) // 2, 70          # no alto, acima da cabeça dela (o cabelo começa a ~685 px)
 PAR_X, PAR_Y, FIO = 40, 80, 4
 Q = {a: a / FPS for a in TAKES}
+GANCHO_FIM = w_(5) - 0.03                        # o resultado em tela cheia até o "Ela chegou até o consultório"
+ABRE = 0.32                                      # a porta abrindo: termina no fim do gancho
+# os trechos do procedimento em tela cheia: (arquivo, início, fim), cada um na fala que ele ilustra
+P_TRECHOS = [
+    ("proc-consultorio", 345 / FPS, w_(45) - 0.03),  # "que chegam aqui no consultório."
+    ("proc-subcisao", 656 / FPS, Q[754]),            # "Subcisão para soltar os septos que tracionavam a pele"
+    ("proc-bio", Q[754], Q[842]),                    # "e bioestimulador de colágeno para devolver a firmeza"
+]
+MARC_INI, MARC_FIM = w_(45) - 0.03, Q[522]       # "Celulite e pele sem firmeza na região do glúteo e da coxa."
 ANTES_INI, ANTES_FIM = Q[522], Q[587] - 0.02     # o trecho dela do "Essa foto é o antes do procedimento"
-MARC_INI, MARC_FIM = 656 / FPS, Q[754]           # da pausa antes do "Subcisão" até o corte dela do "e bioestimulador"
-PROC_INI, PROC_FIM = Q[754], Q[842]              # o trecho dela do "e bioestimulador de colágeno para devolver a firmeza"
+# as telas cheias (o vídeo dela fica escondido): nenhuma troca de plano soa dentro delas
+CHEIAS = [(0, GANCHO_FIM), (345 / FPS, MARC_FIM), (656 / FPS, Q[842])]
 DEP_INI, DEP_FIM = w_(107) - 0.03, Q[1057] - 0.03   # "Olha esse depois", até o corte dela
 PAR_E, PAR_D, PAR_FIM = Q[1057], w_(111), Q[1172] - 0.02   # o antes no corte dela; o depois e o fio no "diferença"
 assert any(p[0] <= 522 and 587 <= p[1] and p[3] is None for p in PLANOS)
+for nome, ini, fim in P_TRECHOS:
+    t0, t1 = PROCS[nome]
+    assert fim - ini <= t1 - t0 + 0.2 + 1e-6, f"{nome}: o trecho do vídeo é curto para a fala ({fim - ini:.2f} s)"
+assert P_TRECHOS[0][2] == MARC_INI and P_TRECHOS[1][2] == P_TRECHOS[2][1]
+PI_L, PI_A = PILHA_A
+PI_D = PILHA_D[1]
+FIO_G = 1920 - PI_A - PI_D
 
 
 def img(nome, id_):
@@ -169,27 +192,38 @@ def img(nome, id_):
 
 
 html_m = [
-    f'<div class="unica" id="u-antes">{img("unica-antes", "i-u-antes")}</div>',
+    f'<div class="cheia" id="gancho"><div class="metade" id="g-a">{img("pilha-antes", "i-g-a")}</div>'
+    f'<div class="metade" id="g-d">{img("pilha-depois", "i-g-d")}</div><i id="fio-g"></i></div>',
+    *[f'<div class="cheia" id="c-{nome}"><video id="v-{nome}" class="clip" src="assets/broll/{nome}.mp4" '
+      f'data-start="{n(ini - PRE / FPS)}" data-duration="{n(fim - ini + PRE / FPS)}" data-media-start="0" '
+      f'muted playsinline></video></div>' for nome, ini, fim in P_TRECHOS],
     f'<div class="cheia" id="c-marc">{img("cheia-marcacao", "i-marc")}</div>',
-    f'<div class="cheia" id="c-proc"><video id="v-proc" class="clip" src="assets/broll/procedimento.mp4" '
-    f'data-start="{n(PROC_INI - PRE / FPS)}" data-duration="{n(PROC_FIM - PROC_INI + PRE / FPS)}" data-media-start="0" '
-    f'muted playsinline></video></div>',
+    f'<div class="unica" id="u-antes">{img("unica-antes", "i-u-antes")}</div>',
     f'<div class="unica" id="u-dep">{img("unica-depois", "i-u-dep")}</div>',
     f'<div class="par" id="par"><div class="lado" id="par-e">{img("par-antes", "i-par-e")}</div><i id="fio"></i>'
     f'<div class="lado" id="par-d">{img("par-depois", "i-par-d")}</div></div>',
 ]
 js_m = [
+    # o gancho: o resultado já no 1º quadro, as duas fotos assentando de um tranco de zoom e o fio correndo de lado a
+    # lado; no fim, abre como uma porta (o antes sobe, o depois desce) e ela aparece no "Ela chegou"
+    f'tl.fromTo(["#i-g-a", "#i-g-d"], {{scale:1.08}}, {{scale:1, duration:{n(GANCHO_FIM - ABRE)}, ease:"power2.out"}}, 0);',
+    f'tl.fromTo("#fio-g", {{scaleX:0}}, {{scaleX:1, duration:0.5, ease:"power2.out"}}, 0);',
+    f'tl.to("#g-a", {{yPercent:-101, duration:{ABRE}, ease:"power2.in"}}, {n(GANCHO_FIM - ABRE)});',
+    f'tl.to("#g-d", {{yPercent:101, duration:{ABRE}, ease:"power2.in"}}, {n(GANCHO_FIM - ABRE)});',
+    f'tl.to("#fio-g", {{opacity:0, duration:0.12, ease:"none"}}, {n(GANCHO_FIM - ABRE)});',
+    f'tl.set("#gancho", {{opacity:0}}, {n(GANCHO_FIM)});',
+    # o procedimento em tela cheia: cada trecho chega com um tranco de zoom e sai seco
+    *[x for nome, ini, fim in P_TRECHOS for x in (
+        f'tl.set("#c-{nome}", {{opacity:1}}, {n(ini)});',
+        f'tl.fromTo("#v-{nome}", {{scale:1.1}}, {{scale:1, duration:0.45, ease:"expo.out", immediateRender:false}}, {n(ini)});',
+        f'tl.set("#c-{nome}", {{opacity:0}}, {n(fim)});')],
+    # a marcação em tela cheia, em corte seco depois do procedimento, chegando devagar até o corte dela
+    f'tl.set("#c-marc", {{opacity:1}}, {n(MARC_INI)});',
+    f'tl.fromTo("#i-marc", {{scale:1}}, {{scale:1.06, duration:{n(MARC_FIM - MARC_INI)}, ease:"none", immediateRender:false}}, {n(MARC_INI)});',
+    f'tl.set("#c-marc", {{opacity:0}}, {n(MARC_FIM)});',
     # o antes: a faixa sai do desfoque, crescendo de leve, e esmaece antes do corte dela
     f'tl.fromTo("#u-antes", {{opacity:0, scale:1.05, filter:"blur(16px)"}}, {{opacity:1, scale:1, filter:"blur(0px)", duration:0.5, ease:"power2.out", immediateRender:false}}, {n(ANTES_INI)});',
     f'tl.to("#u-antes", {{opacity:0, duration:0.25, ease:"none"}}, {n(ANTES_FIM - 0.25)});',
-    # a marcação em tela cheia: entra do desfoque e chega devagar até o corte seco para o procedimento
-    f'tl.fromTo("#c-marc", {{opacity:0, filter:"blur(12px)"}}, {{opacity:1, filter:"blur(0px)", duration:0.3, ease:"sine.inOut", immediateRender:false}}, {n(MARC_INI)});',
-    f'tl.fromTo("#i-marc", {{scale:1}}, {{scale:1.06, duration:{n(MARC_FIM - MARC_INI)}, ease:"none", immediateRender:false}}, {n(MARC_INI)});',
-    f'tl.set("#c-marc", {{opacity:0}}, {n(MARC_FIM)});',
-    # o procedimento em tela cheia, chegando com um tranco de zoom; sai seco no corte dela
-    f'tl.set("#c-proc", {{opacity:1}}, {n(PROC_INI)});',
-    f'tl.fromTo("#v-proc", {{scale:1.1}}, {{scale:1, duration:0.45, ease:"expo.out", immediateRender:false}}, {n(PROC_INI)});',
-    f'tl.set("#c-proc", {{opacity:0}}, {n(PROC_FIM)});',
     # o depois na faixa, como o antes
     f'tl.fromTo("#u-dep", {{opacity:0, scale:1.05, filter:"blur(16px)"}}, {{opacity:1, scale:1, filter:"blur(0px)", duration:0.4, ease:"power2.out", immediateRender:false}}, {n(DEP_INI)});',
     f'tl.set("#u-dep", {{opacity:0}}, {n(DEP_FIM)});',
@@ -204,6 +238,14 @@ css_m = f"""    .unica {{ position: absolute; left: {UNI_X}px; top: {UNI_Y}px; w
              border-radius: 26px; opacity: 0; transform-origin: 50% 50%; }}
     .unica img {{ width: {UNI_L}px; height: {UNI_A}px; display: block; }}
     .cheia {{ position: absolute; inset: 0; overflow: hidden; opacity: 0; }}
+    #gancho {{ opacity: 1; overflow: visible; }}
+    .metade {{ position: absolute; left: 0; width: {PI_L}px; overflow: hidden; }}
+    #g-a {{ top: 0; height: {PI_A}px; }}
+    #g-d {{ top: {PI_A + FIO_G}px; height: {PI_D}px; }}
+    #gancho .metade img {{ position: static; width: {PI_L}px; height: 100%; display: block; object-fit: fill;
+                          transform-origin: 50% 50%; }}   /* mais forte que o ".cheia img" (tela inteira) */
+    #fio-g {{ position: absolute; left: 0; top: {PI_A}px; width: 1080px; height: {FIO_G}px; background: #FFFFFF;
+             transform: scaleX(0); transform-origin: 50% 50%; }}
     .cheia img, .cheia video {{ position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover;
                                transform-origin: 50% 62%; }}
     .par {{ position: absolute; left: {PAR_X}px; top: {PAR_Y}px; width: {2 * PAR_L + FIO}px; height: {PAR_A}px; opacity: 0;
@@ -229,8 +271,12 @@ js_f = [f'tl.fromTo("#fim", {{opacity:0}}, {{opacity:1, duration:0.4, ease:"powe
 # no corte quando o plano fecha e o whoosh quando abre ou troca de take. O cartão de fim com os sons dele (os do
 # projeto motion-final, nos mesmos instantes: o cartão aqui começa no 0,417 s dele)
 INICIOS_PB = {a for a, _ in PBS}
-MIDIA = {522: ("whoosh", 0.6), 656: ("whoosh", 0.6), 754: ("whoosh-rapido", 0.6), 1057: ("whoosh", 0.6)}
+MIDIA = {345: ("whoosh", 0.6), 522: ("whoosh", 0.6), 656: ("whoosh", 0.6), 754: ("whoosh-rapido", 0.6),
+         1057: ("whoosh", 0.6)}
 sons = [*[{"t": a / FPS + 0.01, "som": "impacto", "vol": 0.9} for a in sorted(INICIOS_PB)],
+        {"t": 0.03, "som": "brilho", "vol": 0.5},                            # o gancho: o resultado
+        {"t": round(GANCHO_FIM - ABRE, 3), "som": "whoosh", "vol": 0.6},       # a porta abrindo
+        {"t": round(MARC_INI - 0.144, 3), "som": "whoosh-rapido", "vol": 0.6},  # a marcação, em corte seco
         {"t": DEP_INI, "som": "brilho", "vol": 0.6},                         # o depois
         {"t": PAR_D, "som": "click", "vol": 0.6},                            # o 2º lado do par, com o fio
         *[{"t": q / FPS - (0.144 if som == "whoosh-rapido" else 0), "som": som, "vol": vol} for q, (som, vol) in MIDIA.items()],
@@ -240,7 +286,7 @@ sons = [*[{"t": a / FPS + 0.01, "som": "impacto", "vol": 0.9} for a in sorted(IN
         {"t": MOTION_INI + 1.883, "som": "click-soft", "vol": 0.6}]
 for antes, plano in zip(PLANOS, PLANOS[1:]):
     q = plano[0]
-    if q in INICIOS_PB or q in MIDIA or MARC_INI * FPS - 1 < q < PROC_FIM * FPS:
+    if q in INICIOS_PB or q in MIDIA or any(a * FPS - 1 < q < b * FPS for a, b in CHEIAS):
         continue
     fecha = zoom(plano) > zoom(antes) and q not in TAKES
     t = round(q / FPS - 0.144, 3) if fecha else q / FPS
@@ -278,5 +324,6 @@ plano = {
 subprocess.run(["python3", str(SCRIPTS / "gerar.py"), str(AQUI)], check=True)
 print(f"ok: {len(L)} legendas de uma linha, {sum(1 for l in L if l[0] != 'f')} em maiúsculas, {len(sons)} sons extras; "
       f"trilha a partir de {INICIO_TRILHA} s (a batida volta em {DEP_INI:.2f} s); antes {ANTES_INI:.2f}–{ANTES_FIM:.2f}, "
-      f"marcação {MARC_INI:.2f}–{MARC_FIM:.2f}, procedimento {PROC_INI:.2f}–{PROC_FIM:.2f}, depois {DEP_INI:.2f}–{DEP_FIM:.2f}, "
+      f"gancho 0–{GANCHO_FIM:.2f}, marcação {MARC_INI:.2f}–{MARC_FIM:.2f}, procedimento "
+      f"{', '.join(f'{i:.2f}–{f:.2f}' for _, i, f in P_TRECHOS)}, depois {DEP_INI:.2f}–{DEP_FIM:.2f}, "
       f"par {PAR_E:.2f}–{PAR_FIM:.2f}")

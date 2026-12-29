@@ -7,6 +7,14 @@
              border-radius: 26px; opacity: 0; transform-origin: 50% 50%; }
     .unica img { width: 700px; height: 560px; display: block; }
     .cheia { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+    #gancho { opacity: 1; overflow: visible; }
+    .metade { position: absolute; left: 0; width: 1080px; overflow: hidden; }
+    #g-a { top: 0; height: 1096px; }
+    #g-d { top: 1100px; height: 820px; }
+    #gancho .metade img { position: static; width: 1080px; height: 100%; display: block; object-fit: fill;
+                          transform-origin: 50% 50%; }   /* mais forte que o ".cheia img" (tela inteira) */
+    #fio-g { position: absolute; left: 0; top: 1096px; width: 1080px; height: 4px; background: #FFFFFF;
+             transform: scaleX(0); transform-origin: 50% 50%; }
     .cheia img, .cheia video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover;
                                transform-origin: 50% 62%; }
     .par { position: absolute; left: 40px; top: 80px; width: 1000px; height: 540px; opacity: 0;
@@ -19,23 +27,38 @@
            transform: scaleY(0); transform-origin: 50% 0; }
   </style>
   <div id="root" data-composition-id="midia-cc" data-width="1080" data-height="1920">
-    <div class="unica" id="u-antes"><img id="i-u-antes" src="assets/fotos/unica-antes.jpg" alt="" /></div>
+    <div class="cheia" id="gancho"><div class="metade" id="g-a"><img id="i-g-a" src="assets/fotos/pilha-antes.jpg" alt="" /></div><div class="metade" id="g-d"><img id="i-g-d" src="assets/fotos/pilha-depois.jpg" alt="" /></div><i id="fio-g"></i></div>
+    <div class="cheia" id="c-proc-consultorio"><video id="v-proc-consultorio" class="clip" src="assets/broll/proc-consultorio.mp4" data-start="11.3" data-duration="2.05" data-media-start="0" muted playsinline></video></div>
+    <div class="cheia" id="c-proc-subcisao"><video id="v-proc-subcisao" class="clip" src="assets/broll/proc-subcisao.mp4" data-start="21.667" data-duration="3.467" data-media-start="0" muted playsinline></video></div>
+    <div class="cheia" id="c-proc-bio"><video id="v-proc-bio" class="clip" src="assets/broll/proc-bio.mp4" data-start="24.933" data-duration="3.133" data-media-start="0" muted playsinline></video></div>
     <div class="cheia" id="c-marc"><img id="i-marc" src="assets/fotos/cheia-marcacao.jpg" alt="" /></div>
-    <div class="cheia" id="c-proc"><video id="v-proc" class="clip" src="assets/broll/procedimento.mp4" data-start="24.933" data-duration="3.133" data-media-start="0" muted playsinline></video></div>
+    <div class="unica" id="u-antes"><img id="i-u-antes" src="assets/fotos/unica-antes.jpg" alt="" /></div>
     <div class="unica" id="u-dep"><img id="i-u-dep" src="assets/fotos/unica-depois.jpg" alt="" /></div>
     <div class="par" id="par"><div class="lado" id="par-e"><img id="i-par-e" src="assets/fotos/par-antes.jpg" alt="" /></div><i id="fio"></i><div class="lado" id="par-d"><img id="i-par-d" src="assets/fotos/par-depois.jpg" alt="" /></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 51.567 }, 0);
+    tl.fromTo(["#i-g-a", "#i-g-d"], {scale:1.08}, {scale:1, duration:2.01, ease:"power2.out"}, 0);
+    tl.fromTo("#fio-g", {scaleX:0}, {scaleX:1, duration:0.5, ease:"power2.out"}, 0);
+    tl.to("#g-a", {yPercent:-101, duration:0.32, ease:"power2.in"}, 2.01);
+    tl.to("#g-d", {yPercent:101, duration:0.32, ease:"power2.in"}, 2.01);
+    tl.to("#fio-g", {opacity:0, duration:0.12, ease:"none"}, 2.01);
+    tl.set("#gancho", {opacity:0}, 2.33);
+    tl.set("#c-proc-consultorio", {opacity:1}, 11.5);
+    tl.fromTo("#v-proc-consultorio", {scale:1.1}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 11.5);
+    tl.set("#c-proc-consultorio", {opacity:0}, 13.35);
+    tl.set("#c-proc-subcisao", {opacity:1}, 21.867);
+    tl.fromTo("#v-proc-subcisao", {scale:1.1}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 21.867);
+    tl.set("#c-proc-subcisao", {opacity:0}, 25.133);
+    tl.set("#c-proc-bio", {opacity:1}, 25.133);
+    tl.fromTo("#v-proc-bio", {scale:1.1}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 25.133);
+    tl.set("#c-proc-bio", {opacity:0}, 28.067);
+    tl.set("#c-marc", {opacity:1}, 13.35);
+    tl.fromTo("#i-marc", {scale:1}, {scale:1.06, duration:4.05, ease:"none", immediateRender:false}, 13.35);
+    tl.set("#c-marc", {opacity:0}, 17.4);
     tl.fromTo("#u-antes", {opacity:0, scale:1.05, filter:"blur(16px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.5, ease:"power2.out", immediateRender:false}, 17.4);
     tl.to("#u-antes", {opacity:0, duration:0.25, ease:"none"}, 19.297);
-    tl.fromTo("#c-marc", {opacity:0, filter:"blur(12px)"}, {opacity:1, filter:"blur(0px)", duration:0.3, ease:"sine.inOut", immediateRender:false}, 21.867);
-    tl.fromTo("#i-marc", {scale:1}, {scale:1.06, duration:3.267, ease:"none", immediateRender:false}, 21.867);
-    tl.set("#c-marc", {opacity:0}, 25.133);
-    tl.set("#c-proc", {opacity:1}, 25.133);
-    tl.fromTo("#v-proc", {scale:1.1}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 25.133);
-    tl.set("#c-proc", {opacity:0}, 28.067);
     tl.fromTo("#u-dep", {opacity:0, scale:1.05, filter:"blur(16px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.4, ease:"power2.out", immediateRender:false}, 34.29);
     tl.set("#u-dep", {opacity:0}, 35.203);
     tl.fromTo("#par", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.35, ease:"power2.out", immediateRender:false}, 35.233);

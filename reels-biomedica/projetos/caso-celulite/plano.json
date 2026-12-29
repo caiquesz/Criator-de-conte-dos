@@ -32,14 +32,19 @@
  ],
  "sfx_extra": [
   {
+   "t": 0.03,
+   "som": "brilho",
+   "vol": 0.5
+  },
+  {
    "t": 1.44,
    "som": "click-agudo",
    "vol": 0.7
   },
   {
-   "t": 2.156,
-   "som": "whoosh-rapido",
-   "vol": 0.45
+   "t": 2.01,
+   "som": "whoosh",
+   "vol": 0.6
   },
   {
    "t": 4.41,
@@ -72,9 +77,14 @@
    "vol": 0.7
   },
   {
-   "t": 13.123,
+   "t": 11.5,
+   "som": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "t": 13.206,
    "som": "whoosh-rapido",
-   "vol": 0.45
+   "vol": 0.6
   },
   {
    "t": 17.4,
@@ -107,8 +117,8 @@
    "vol": 0.45
   },
   {
-   "t": 32.1,
-   "som": "whoosh",
+   "t": 31.956,
+   "som": "whoosh-rapido",
    "vol": 0.45
   },
   {
