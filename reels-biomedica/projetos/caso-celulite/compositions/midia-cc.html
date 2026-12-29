@@ -1,0 +1,61 @@
+<template>
+  <style>
+    @font-face { font-family: "Roboto Ref"; font-weight: 100; src: url("assets/fonts/Roboto-100.woff2") format("woff2"); }
+    @font-face { font-family: "Roboto Ref"; font-weight: 300; src: url("assets/fonts/Roboto-300.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .unica { position: absolute; left: 190px; top: 70px; width: 700px; height: 560px; overflow: hidden;
+             border-radius: 26px; opacity: 0; transform-origin: 50% 50%; }
+    .unica img { width: 700px; height: 560px; display: block; }
+    .cheia { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+    .cheia img, .cheia video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover;
+                               transform-origin: 50% 62%; }
+    .par { position: absolute; left: 40px; top: 80px; width: 1000px; height: 540px; opacity: 0;
+           transform-origin: 50% 50%; }
+    .par .lado { position: absolute; top: 0; width: 498px; height: 540px; overflow: hidden; }
+    .par .e { left: 0; }
+    .par .d { left: 502px; }
+    #par0 { opacity: 1; }
+    .par .lado img { width: 498px; height: 540px; display: block; }
+    .par .fio { position: absolute; left: 498px; top: 0; width: 4px; height: 540px; background: #FFFFFF;
+           transform: scaleY(0); transform-origin: 50% 0; }
+  </style>
+  <div id="root" data-composition-id="midia-cc" data-width="1080" data-height="1920">
+    <div class="par" id="par0"><div class="lado e" id="par0-e"><img id="i-par0-e" src="assets/fotos/par-antes.jpg" alt="" /></div><i class="fio" id="fio0"></i><div class="lado d" id="par0-d"><img id="i-par0-d" src="assets/fotos/par-depois.jpg" alt="" /></div></div>
+    <div class="cheia" id="c-proc-consultorio"><video id="v-proc-consultorio" class="clip" src="assets/broll/proc-consultorio.mp4" data-start="11.3" data-duration="2.05" data-media-start="0" muted playsinline></video></div>
+    <div class="cheia" id="c-proc-subcisao"><video id="v-proc-subcisao" class="clip" src="assets/broll/proc-subcisao.mp4" data-start="21.667" data-duration="3.467" data-media-start="0" muted playsinline></video></div>
+    <div class="cheia" id="c-proc-bio"><video id="v-proc-bio" class="clip" src="assets/broll/proc-bio.mp4" data-start="24.933" data-duration="3.133" data-media-start="0" muted playsinline></video></div>
+    <div class="cheia" id="c-marc"><img id="i-marc" src="assets/fotos/cheia-marcacao.jpg" alt="" /></div>
+    <div class="unica" id="u-antes"><img id="i-u-antes" src="assets/fotos/unica-antes.jpg" alt="" /></div>
+    <div class="unica" id="u-dep"><img id="i-u-dep" src="assets/fotos/unica-depois.jpg" alt="" /></div>
+    <div class="par" id="par"><div class="lado e" id="par-e"><img id="i-par-e" src="assets/fotos/par-antes.jpg" alt="" /></div><i class="fio" id="fio"></i><div class="lado d" id="par-d"><img id="i-par-d" src="assets/fotos/par-depois.jpg" alt="" /></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 51.567 }, 0);
+    tl.fromTo("#par0", {scale:0.95}, {scale:1, duration:0.6, ease:"power2.out"}, 0);
+    tl.fromTo("#fio0", {scaleY:0}, {scaleY:1, duration:0.5, ease:"power2.out"}, 0);
+    tl.to("#par0", {opacity:0, duration:0.22, ease:"none"}, 2.11);
+    tl.set("#c-proc-consultorio", {opacity:1}, 11.5);
+    tl.fromTo("#v-proc-consultorio", {scale:1.1}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 11.5);
+    tl.set("#c-proc-consultorio", {opacity:0}, 13.35);
+    tl.set("#c-proc-subcisao", {opacity:1}, 21.867);
+    tl.fromTo("#v-proc-subcisao", {scale:1.1}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 21.867);
+    tl.set("#c-proc-subcisao", {opacity:0}, 25.133);
+    tl.set("#c-proc-bio", {opacity:1}, 25.133);
+    tl.fromTo("#v-proc-bio", {scale:1.1}, {scale:1, duration:0.45, ease:"expo.out", immediateRender:false}, 25.133);
+    tl.set("#c-proc-bio", {opacity:0}, 28.067);
+    tl.set("#c-marc", {opacity:1}, 13.35);
+    tl.fromTo("#i-marc", {scale:1}, {scale:1.06, duration:4.05, ease:"none", immediateRender:false}, 13.35);
+    tl.set("#c-marc", {opacity:0}, 17.4);
+    tl.fromTo("#u-antes", {opacity:0, scale:1.05, filter:"blur(16px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.5, ease:"power2.out", immediateRender:false}, 17.4);
+    tl.to("#u-antes", {opacity:0, duration:0.25, ease:"none"}, 19.297);
+    tl.fromTo("#u-dep", {opacity:0, scale:1.05, filter:"blur(16px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.4, ease:"power2.out", immediateRender:false}, 34.29);
+    tl.set("#u-dep", {opacity:0}, 35.203);
+    tl.fromTo("#par", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.35, ease:"power2.out", immediateRender:false}, 35.233);
+    tl.set("#par-d", {opacity:0}, 35.233);
+    tl.fromTo("#par-d", {opacity:0, filter:"blur(14px)"}, {opacity:1, filter:"blur(0px)", duration:0.4, ease:"power2.out", immediateRender:false}, 35.66);
+    tl.fromTo("#fio", {scaleY:0}, {scaleY:1, duration:0.4, ease:"power2.out", immediateRender:false}, 35.66);
+    tl.to("#par", {opacity:0, duration:0.22, ease:"none"}, 38.827);
+    window.__timelines["midia-cc"] = tl;
+  </script>
+</template>

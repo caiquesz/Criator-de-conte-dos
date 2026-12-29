@@ -1,0 +1,189 @@
+{
+ "video": "assets/video/base.mp4",
+ "video_original": "assets/video/voz.wav",
+ "video_tem_audio": true,
+ "duracao": 51.5667,
+ "cores": {
+  "texto": "#FFFFFF",
+  "destaque": "#FFFFFF",
+  "destaque_escuro": "#FFFFFF",
+  "brilho": false,
+  "vazamento": "#FF7A2E"
+ },
+ "legendas": [],
+ "fotos": [],
+ "transicoes": [],
+ "extras": [
+  {
+   "id": "midia-cc",
+   "src": "compositions/midia-cc.html",
+   "z": 6
+  },
+  {
+   "id": "legendas-cc",
+   "src": "compositions/legendas-cc.html",
+   "z": 7
+  },
+  {
+   "id": "motion-fim",
+   "src": "compositions/motion-fim.html",
+   "z": 9
+  }
+ ],
+ "sfx_extra": [
+  {
+   "t": 0.03,
+   "som": "brilho",
+   "vol": 0.6
+  },
+  {
+   "t": 1.44,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 4.41,
+   "som": "impacto",
+   "vol": 0.9
+  },
+  {
+   "t": 7.08,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 7.76,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 8.3,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 9.533333333333333,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 10.82,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 11.5,
+   "som": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "t": 13.206,
+   "som": "whoosh-rapido",
+   "vol": 0.6
+  },
+  {
+   "t": 17.4,
+   "som": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "t": 18.44,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 19.566666666666666,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 21.866666666666667,
+   "som": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "t": 24.989333333333335,
+   "som": "whoosh-rapido",
+   "vol": 0.6
+  },
+  {
+   "t": 28.066666666666666,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 31.956,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 34.29,
+   "som": "brilho",
+   "vol": 0.6
+  },
+  {
+   "t": 35.233333333333334,
+   "som": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "t": 35.66,
+   "som": "click",
+   "vol": 0.6
+  },
+  {
+   "t": 38.0,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 39.06666666666667,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 41.63333333333333,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 43.656,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 45.664,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 46.46666666666667,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 46.99966666666667,
+   "som": "sparkle",
+   "vol": 0.6
+  },
+  {
+   "t": 47.39966666666667,
+   "som": "lapis",
+   "vol": 0.5
+  },
+  {
+   "t": 48.34966666666667,
+   "som": "click-soft",
+   "vol": 0.6
+  }
+ ],
+ "volume_efeitos": 0.5,
+ "trilha": {
+  "src": "assets/musica/ES_Coastal-Heyson.mp3",
+  "inicio_trilha": 94.21,
+  "fade_in": 0.05,
+  "fade_out": 2.0,
+  "abaixo_da_voz_db": 15,
+  "sobe_nas_pausas_db": 6
+ }
+}

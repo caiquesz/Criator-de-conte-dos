@@ -1,0 +1,243 @@
+<template>
+  <style>
+    @font-face { font-family: "Roboto Ref"; font-weight: 100; src: url("assets/fonts/Roboto-100.woff2") format("woff2"); }
+    @font-face { font-family: "Roboto Ref"; font-weight: 300; src: url("assets/fonts/Roboto-300.woff2") format("woff2"); }
+    @font-face { font-family: "Helvetica Ref"; font-weight: 700; src: url("assets/fonts/FreeSansBold.ttf"); }
+    @font-face { font-family: "Assinatura"; src: url("assets/fonts/Satisfy-400.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .c { position: absolute; left: 60px; width: 960px; transform: translateY(-50%); text-align: center; opacity: 0;
+         font-family: "Roboto Ref"; font-weight: 300; font-size: 59px; line-height: 1.1; letter-spacing: -0.055em;
+         color: #FFFFFF; text-shadow: none; white-space: nowrap; }
+    .m { position: absolute; left: 20px; width: 1040px; transform: translateY(-50%); text-align: center; opacity: 0;
+         font-family: "Roboto Ref"; font-weight: 100; font-size: 98px; line-height: 0.84; letter-spacing: -0.052em;
+         color: #FFFFFF; text-shadow: none; }
+    .ml { white-space: nowrap; }
+    .num { color: #EED6A4; text-shadow: none; }
+    .lt { display: inline-block; }
+    .cta { top: 1159px; font-weight: 300; font-size: 92px; line-height: 0.95; letter-spacing: -0.04em; }
+    #txt { position: absolute; inset: 0; }
+    #assin { position: absolute; inset: 0; opacity: 0; }
+    #assin-in { position: absolute; left: 220px; top: 1089px; width: 760px; height: 380px;
+                transform: rotate(-9deg); transform-origin: 0 0; --w: 0%;
+                -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--w) - 35%), transparent var(--w));
+                mask-image: linear-gradient(90deg, #000 calc(var(--w) - 35%), transparent var(--w)); }
+    #assin-an { position: absolute; inset: 0; transform-origin: 50% 50%; opacity: 0; }
+    .w { position: absolute; font-family: "Assinatura"; color: #FFFFFF; line-height: 1; text-shadow: none;
+          white-space: nowrap; transform: skewX(-10deg); transform-origin: 0 100%; }
+    .dra { left: 30px; top: 95px; font-size: 80px; color: #FFFFFF; }
+    .nome1 { left: 196px; top: 31px; font-size: 140px; color: #FFFFFF; }
+    .nome2 { left: 74px; top: 161px; font-size: 140px; color: #FFFFFF; }
+  </style>
+  <div id="root" data-composition-id="legendas-preench" data-width="1080" data-height="1920">
+    <div id="txt">
+    <div class="c" id="g1" style="top:1159px">Quando o assunto é</div>
+    <div class="m" id="g2" style="top:1159px; line-height:0.92"><div class="ml">PREENCHIMENTO</div><div class="ml">GLÚTEO</div></div>
+    <div class="c" id="g3" style="top:1159px">a dúvida mais comum</div>
+    <div class="m" id="g4" style="top:1159px; line-height:0.92"><div class="ml">É <span class="num" id="n11" style="font-size:1.0em">0</span> ML</div><div class="ml">É POUCO?</div></div>
+    <div class="m" id="g5" style="top:1159px; line-height:0.92"><div class="ml">E <span class="num" id="n16" style="font-size:1.3em">0</span> ML</div><div class="ml">É MUITO?</div></div>
+    <div class="c" id="g6" style="top:1159px">Vamos entender</div>
+    <div class="c" id="g7" style="top:1159px">o porquê.</div>
+    <div class="c" id="g8" style="top:1159px">Primeiro,</div>
+    <div class="c" id="g9" style="top:1159px">é importante entender</div>
+    <div class="c" id="g10" style="top:1159px">que o glúteo</div>
+    <div class="c" id="g11" style="top:1159px">é uma</div>
+    <div class="m" id="g12" style="top:1159px"><div class="ml">ÁREA</div><div class="ml">EXTENSA</div></div>
+    <div class="c" id="g13" style="top:1159px">Por isso,</div>
+    <div class="c" id="g14" style="top:1159px">nós não podemos</div>
+    <div class="c" id="g15" style="top:1159px">comparar a quantidade</div>
+    <div class="c" id="g16" style="top:1159px">com o preenchimento</div>
+    <div class="c" id="g17" style="top:1159px">em uma região menor.</div>
+    <div class="c" id="g18" style="top:1159px">E além disso,</div>
+    <div class="c" id="g19" style="top:1159px">a quantidade indicada</div>
+    <div class="c" id="g20" style="top:1159px">sempre depende de</div>
+    <div class="m" id="g21" style="top:1159px"><div class="ml">VÁRIOS</div><div class="ml">FATORES</div></div>
+    <div class="c" id="g22" style="top:1159px">Como?</div>
+    <div class="c" id="g23" style="top:1159px">O volume que a paciente</div>
+    <div class="c" id="g24" style="top:1159px">já tem,</div>
+    <div class="c" id="g25" style="top:1159px">as regiões</div>
+    <div class="c" id="g26" style="top:1159px">que deseja tratar,</div>
+    <div class="c" id="g27" style="top:1159px">a proporção corporal</div>
+    <div class="c" id="g28" style="top:1159px">e o resultado</div>
+    <div class="c" id="g29" style="top:1159px">que deseja construir.</div>
+    <div class="c" id="g30" style="top:1159px">Então,</div>
+    <div class="c" id="g31" style="top:1159px">quando você pensar que</div>
+    <div class="m" id="g32" style="top:1159px; line-height:0.92"><div class="ml">100 ML</div><div class="ml">É MUITO</div></div>
+    <div class="c" id="g33" style="top:1159px">lembre-se de que</div>
+    <div class="c" id="g34" style="top:1159px">esse número sozinho</div>
+    <div class="m" id="g35" style="top:1159px; line-height:0.92"><div class="ml">NÃO CONTA</div><div class="ml">A HISTÓRIA TODA</div></div>
+    <div class="c" id="g36" style="top:1159px">Para que você tenha</div>
+    <div class="c" id="g37" style="top:1159px">uma referência,</div>
+    <div class="c" id="g38" style="top:1159px">uma prótese de silicone</div>
+    <div class="c" id="g39" style="top:1159px">tem em média</div>
+    <div class="m" id="g40" style="top:1159px"><div class="ml"><span class="num" id="n117" style="font-size:1.0em">0</span> <span id="a118" style="display:none">A <span class="num" id="n118" style="font-size:1.0em">240</span></span> ML</div></div>
+    <div class="c" id="g41" style="top:1159px">em uma única mama.</div>
+    <div class="c" id="g42" style="top:1159px">E o que está</div>
+    <div class="c" id="g43" style="top:1159px">nessa bandeja é</div>
+    <div class="m" id="g44" style="top:1159px"><div class="ml">UM TERÇO</div></div>
+    <div class="c" id="g45" style="top:1159px">dessa quantidade</div>
+    <div class="c" id="g46" style="top:1159px">para o glúteo todo.</div>
+    <div class="c" id="g47" style="top:1159px">Por isso,</div>
+    <div class="c" id="g48" style="top:1159px">não existe uma</div>
+    <div class="m" id="g49" style="top:1159px"><div class="ml">QUANTIDADE</div><div class="ml">IDEAL</div></div>
+    <div class="c" id="g50" style="top:1159px">para todas as pacientes.</div>
+    <div class="c" id="g51" style="top:1159px">O importante</div>
+    <div class="c" id="g52" style="top:1159px">não é usar</div>
+    <div class="c" id="g53" style="top:1159px">mais ou menos produto,</div>
+    <div class="c" id="g54" style="top:1159px">é indicar o necessário com</div>
+    <div class="m" id="g55" style="top:1159px"><div class="ml">RESPONSABILIDADE</div><div class="ml">E SEGURANÇA</div></div>
+    <div class="c" id="g56" style="top:1159px">E tudo isso começa com</div>
+    <div class="m" id="g57" style="top:1159px; line-height:0.92"><div class="ml">UMA BOA</div><div class="ml">AVALIAÇÃO</div></div>
+    <div class="m cta" id="cta"><div class="ml">AGENDE SUA</div><div class="ml">AVALIAÇÃO</div></div>
+    </div>
+    <div id="assin"><div id="assin-in"><div id="assin-an" data-layout-allow-overlap>
+      <span class="w dra">Dra</span><span class="w nome1">Nádia</span><span class="w nome2">Resende</span>
+    </div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 78.733 }, 0);
+    tl.set("#g1", {opacity:1}, 0.608);
+    tl.set("#g1", {opacity:0}, 1.97);
+    tl.set("#g2", {yPercent:-50}, 1.97);
+    tl.fromTo("#g2", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 1.97);
+    tl.set("#g2", {opacity:0}, 3.73);
+    tl.set("#g3", {opacity:1}, 3.73);
+    tl.set("#g3", {opacity:0}, 5.408);
+    tl.set("#g4", {yPercent:-50}, 5.408);
+    tl.fromTo("#g4", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 5.408);
+    tl.set("#g4", {opacity:0}, 8.192);
+    tl.set("#g5", {opacity:1, yPercent:-50}, 8.192);
+    tl.set("#g5", {opacity:0}, 10.33);
+    tl.set("#g6", {opacity:1}, 10.33);
+    tl.set("#g6", {opacity:0}, 11.11);
+    tl.set("#g7", {opacity:1}, 11.11);
+    tl.set("#g7", {opacity:0}, 11.85);
+    tl.set("#g8", {opacity:1}, 11.85);
+    tl.set("#g8", {opacity:0}, 12.45);
+    tl.set("#g9", {opacity:1}, 12.45);
+    tl.set("#g9", {opacity:0}, 13.85);
+    tl.set("#g10", {opacity:1}, 13.85);
+    tl.set("#g10", {opacity:0}, 14.89);
+    tl.set("#g11", {opacity:1}, 14.89);
+    tl.set("#g11", {opacity:0}, 15.35);
+    tl.set("#g12", {yPercent:-50}, 15.35);
+    tl.fromTo("#g12", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 15.35);
+    tl.set("#g12", {opacity:0}, 16.11);
+    tl.set("#g13", {opacity:1}, 16.11);
+    tl.set("#g13", {opacity:0}, 17.21);
+    tl.set("#g14", {opacity:1}, 17.21);
+    tl.set("#g14", {opacity:0}, 18.09);
+    tl.set("#g15", {opacity:1}, 18.09);
+    tl.set("#g15", {opacity:0}, 19.71);
+    tl.set("#g16", {opacity:1}, 19.71);
+    tl.set("#g16", {opacity:0}, 20.73);
+    tl.set("#g17", {opacity:1}, 20.73);
+    tl.set("#g17", {opacity:0}, 22.35);
+    tl.set("#g18", {opacity:1}, 22.35);
+    tl.set("#g18", {opacity:0}, 23.71);
+    tl.set("#g19", {opacity:1}, 23.71);
+    tl.set("#g19", {opacity:0}, 25.664);
+    tl.set("#g20", {opacity:1}, 25.664);
+    tl.set("#g20", {opacity:0}, 26.87);
+    tl.set("#g21", {yPercent:-50}, 26.87);
+    tl.fromTo("#g21", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 26.87);
+    tl.set("#g21", {opacity:0}, 28.448);
+    tl.set("#g22", {opacity:1}, 28.448);
+    tl.set("#g22", {opacity:0}, 29.21);
+    tl.set("#g23", {opacity:1}, 29.21);
+    tl.set("#g23", {opacity:0}, 30.25);
+    tl.set("#g24", {opacity:1}, 30.25);
+    tl.set("#g24", {opacity:0}, 31.45);
+    tl.set("#g25", {opacity:1}, 31.45);
+    tl.set("#g25", {opacity:0}, 31.99);
+    tl.set("#g26", {opacity:1}, 31.99);
+    tl.set("#g26", {opacity:0}, 33.47);
+    tl.set("#g27", {opacity:1}, 33.47);
+    tl.set("#g27", {opacity:0}, 34.81);
+    tl.set("#g28", {opacity:1}, 34.81);
+    tl.set("#g28", {opacity:0}, 35.81);
+    tl.set("#g29", {opacity:1}, 35.81);
+    tl.set("#g29", {opacity:0}, 37.49);
+    tl.set("#g30", {opacity:1}, 37.49);
+    tl.set("#g30", {opacity:0}, 37.93);
+    tl.set("#g31", {opacity:1}, 37.93);
+    tl.set("#g31", {opacity:0}, 39.27);
+    tl.set("#g32", {yPercent:-50}, 39.27);
+    tl.fromTo("#g32", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 39.27);
+    tl.set("#g32", {opacity:0}, 41.23);
+    tl.set("#g33", {opacity:1}, 41.23);
+    tl.set("#g33", {opacity:0}, 42.03);
+    tl.set("#g34", {opacity:1}, 42.03);
+    tl.set("#g34", {opacity:0}, 43.47);
+    tl.set("#g35", {yPercent:-50}, 43.47);
+    tl.fromTo("#g35", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 43.47);
+    tl.set("#g35", {opacity:0}, 45.152);
+    tl.set("#g36", {opacity:1}, 45.152);
+    tl.set("#g36", {opacity:0}, 46.07);
+    tl.set("#g37", {opacity:1}, 46.07);
+    tl.set("#g37", {opacity:0}, 47.63);
+    tl.set("#g38", {opacity:1}, 47.63);
+    tl.set("#g38", {opacity:0}, 48.93);
+    tl.set("#g39", {opacity:1}, 48.93);
+    tl.set("#g39", {opacity:0}, 49.91);
+    tl.set("#g40", {yPercent:-50}, 49.91);
+    tl.fromTo("#g40", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 49.91);
+    tl.set("#g40", {opacity:0}, 52.23);
+    tl.set("#g41", {opacity:1}, 52.23);
+    tl.set("#g41", {opacity:0}, 53.51);
+    tl.set("#g42", {opacity:1}, 53.51);
+    tl.set("#g42", {opacity:0}, 54.45);
+    tl.set("#g43", {opacity:1}, 54.45);
+    tl.set("#g43", {opacity:0}, 55.97);
+    tl.set("#g44", {yPercent:-50}, 55.97);
+    tl.fromTo("#g44", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 55.97);
+    tl.set("#g44", {opacity:0}, 56.69);
+    tl.set("#g45", {opacity:1}, 56.69);
+    tl.set("#g45", {opacity:0}, 58.048);
+    tl.set("#g46", {opacity:1}, 58.048);
+    tl.set("#g46", {opacity:0}, 59.13);
+    tl.set("#g47", {opacity:1}, 59.13);
+    tl.set("#g47", {opacity:0}, 60.13);
+    tl.set("#g48", {opacity:1}, 60.13);
+    tl.set("#g48", {opacity:0}, 61.03);
+    tl.set("#g49", {yPercent:-50}, 61.03);
+    tl.fromTo("#g49", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 61.03);
+    tl.set("#g49", {opacity:0}, 62.31);
+    tl.set("#g50", {opacity:1}, 62.31);
+    tl.set("#g50", {opacity:0}, 63.93);
+    tl.set("#g51", {opacity:1}, 63.93);
+    tl.set("#g51", {opacity:0}, 64.75);
+    tl.set("#g52", {opacity:1}, 64.75);
+    tl.set("#g52", {opacity:0}, 65.93);
+    tl.set("#g53", {opacity:1}, 65.93);
+    tl.set("#g53", {opacity:0}, 67.69);
+    tl.set("#g54", {opacity:1}, 67.69);
+    tl.set("#g54", {opacity:0}, 69.95);
+    tl.set("#g55", {yPercent:-50}, 69.95);
+    tl.fromTo("#g55", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 69.95);
+    tl.set("#g55", {opacity:0}, 72.15);
+    tl.set("#g56", {opacity:1}, 72.15);
+    tl.set("#g56", {opacity:0}, 73.85);
+    tl.set("#g57", {yPercent:-50}, 73.85);
+    tl.fromTo("#g57", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 73.85);
+    tl.set("#g57", {opacity:0}, 74.94);
+    tl.set("#n11", {innerText:0}, 0);
+    tl.fromTo("#n11", {innerText:0}, {innerText:50, snap:{innerText:1}, duration:0.45, ease:"power2.out", immediateRender:false}, 5.952);
+    tl.set("#n16", {innerText:0}, 0);
+    tl.fromTo("#n16", {innerText:0}, {innerText:100, snap:{innerText:1}, duration:0.55, ease:"power2.out", immediateRender:false}, 8.35);
+    tl.set("#n117", {innerText:0}, 0);
+    tl.fromTo("#n117", {innerText:0}, {innerText:240, snap:{innerText:1}, duration:0.5, ease:"power2.out", immediateRender:false}, 49.91);
+    tl.set("#n118", {innerText:240}, 0);
+    tl.fromTo("#n118", {innerText:240}, {innerText:300, snap:{innerText:1}, duration:0.4, ease:"power2.out", immediateRender:false}, 51.05);
+    tl.set("#a118", {display:"none"}, 0);
+    tl.set("#a118", {display:"inline"}, 51.05);
+    tl.set("#cta", {yPercent:-50}, 74.94);
+    tl.fromTo("#cta", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 74.94);
+    tl.set("#cta", {opacity:0}, 76.64);
+    tl.set("#assin", {opacity:1}, 76.64);
+    tl.fromTo("#assin-an", {opacity:0}, {opacity:1, duration:0.45, ease:"none"}, 76.64);
+    tl.fromTo("#assin-an", {y:16, scale:1.05}, {y:0, scale:1, duration:0.45, ease:"power1.out"}, 76.64);
+    tl.fromTo("#assin-in", {"--w":"0%"}, {"--w":"135%", duration:0.4, ease:"power1.out"}, 76.64);
+    window.__timelines["legendas-preench"] = tl;
+  </script>
+</template>

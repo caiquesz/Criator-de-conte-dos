@@ -1,0 +1,98 @@
+{
+ "video": "assets/video/base.mp4",
+ "video_original": "assets/video/voz.wav",
+ "video_tem_audio": true,
+ "duracao": 17.5667,
+ "cores": {
+  "texto": "#FFFFFF",
+  "destaque": "#FFFFFF",
+  "destaque_escuro": "#FFFFFF",
+  "brilho": false,
+  "vazamento": "#FF7A2E"
+ },
+ "legendas": [],
+ "fotos": [],
+ "transicoes": [],
+ "extras": [
+  {
+   "id": "claude",
+   "src": "compositions/claude.html",
+   "z": 7
+  }
+ ],
+ "js_raiz": [
+  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 4.993);",
+  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 5.133);",
+  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 6.613);",
+  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 6.733);",
+  "tl.fromTo(\".cam\", {x:0, scale:1, filter:\"blur(0px)\"}, {x:-90, scale:1.18, filter:\"blur(16px)\", duration:0.12, ease:\"power2.in\", immediateRender:false}, 8.613);",
+  "tl.fromTo(\".cam\", {x:90, scale:1.18, filter:\"blur(16px)\"}, {x:0, scale:1, filter:\"blur(0px)\", duration:0.3, ease:\"power3.out\", immediateRender:false}, 8.733);",
+  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 11.493);",
+  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 11.633);",
+  "tl.fromTo(\".cam\", {scale:1, filter:\"blur(0px)\"}, {scale:1.15, filter:\"blur(10px)\", duration:0.14, ease:\"power2.in\", immediateRender:false}, 13.093);",
+  "tl.fromTo(\".cam\", {scale:1.15, filter:\"blur(10px)\"}, {scale:1, filter:\"blur(0px)\", duration:0.34, ease:\"expo.out\", immediateRender:false}, 13.233);"
+ ],
+ "sfx_extra": [
+  {
+   "t": 3.47,
+   "som": "pop",
+   "vol": 0.45
+  },
+  {
+   "t": 5.073,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 6.673,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 7.633,
+   "som": "click-tecla",
+   "vol": 0.5
+  },
+  {
+   "t": 7.902,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 8.673,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 9.667,
+   "som": "impacto",
+   "vol": 0.6
+  },
+  {
+   "t": 10.4,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 11.573,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 12.93,
+   "som": "pop",
+   "vol": 0.45
+  },
+  {
+   "t": 13.173,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 16.95,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  }
+ ],
+ "volume_efeitos": 0.5
+}

@@ -1,0 +1,84 @@
+{
+  "paleta": [
+    {
+      "hex": "#D5C6BA",
+      "peso": 0.203,
+      "matiz": 26,
+      "sat": 0.24,
+      "luz": 0.78
+    },
+    {
+      "hex": "#C9B6AA",
+      "peso": 0.196,
+      "matiz": 24,
+      "sat": 0.23,
+      "luz": 0.73
+    },
+    {
+      "hex": "#B7A69B",
+      "peso": 0.174,
+      "matiz": 23,
+      "sat": 0.16,
+      "luz": 0.66
+    },
+    {
+      "hex": "#A19186",
+      "peso": 0.121,
+      "matiz": 23,
+      "sat": 0.13,
+      "luz": 0.58
+    },
+    {
+      "hex": "#8E7062",
+      "peso": 0.075,
+      "matiz": 19,
+      "sat": 0.18,
+      "luz": 0.47
+    },
+    {
+      "hex": "#E1D3CD",
+      "peso": 0.057,
+      "matiz": 19,
+      "sat": 0.25,
+      "luz": 0.84
+    },
+    {
+      "hex": "#D28A6F",
+      "peso": 0.056,
+      "matiz": 16,
+      "sat": 0.52,
+      "luz": 0.63
+    },
+    {
+      "hex": "#0F0809",
+      "peso": 0.055,
+      "matiz": 351,
+      "sat": 0.3,
+      "luz": 0.05
+    },
+    {
+      "hex": "#533B35",
+      "peso": 0.036,
+      "matiz": 13,
+      "sat": 0.22,
+      "luz": 0.27
+    },
+    {
+      "hex": "#EFEEF3",
+      "peso": 0.027,
+      "matiz": 258,
+      "sat": 0.16,
+      "luz": 0.94
+    }
+  ],
+  "destaques_sugeridos": [
+    {
+      "hex": "#D4896D",
+      "origem": "#D28A6F",
+      "matiz": 16,
+      "presenca": 0.918
+    }
+  ],
+  "destaque": "#D4896D",
+  "texto": "#FFFFFF"
+}

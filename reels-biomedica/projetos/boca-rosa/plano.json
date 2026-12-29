@@ -1,0 +1,225 @@
+{
+ "video": "assets/video/base.mp4",
+ "video_original": "assets/video/voz.wav",
+ "video_tem_audio": true,
+ "duracao": 72.3333,
+ "cores": {
+  "texto": "#FFFFFF",
+  "destaque": "#FFFFFF",
+  "destaque_escuro": "#FFFFFF",
+  "brilho": false,
+  "vazamento": "#FF7A2E"
+ },
+ "legendas": [],
+ "fotos": [],
+ "transicoes": [],
+ "extras": [
+  {
+   "id": "clipes-br",
+   "src": "compositions/clipes-br.html",
+   "z": 6
+  },
+  {
+   "id": "legendas-br",
+   "src": "compositions/legendas-br.html",
+   "z": 7
+  },
+  {
+   "id": "motion-fim",
+   "src": "compositions/motion-fim.html",
+   "z": 9
+  }
+ ],
+ "js_raiz": [
+  "tl.fromTo(\".cam\", {y:140}, {y:140, duration:0.001}, 0);",
+  "tl.fromTo(\".cam\", {x:0, filter:\"blur(0px)\"}, {x:-1080, filter:\"blur(20px)\", duration:0.3, ease:\"power3.inOut\", immediateRender:false}, 8.113);",
+  "tl.set(\".cam\", {y:0}, 11.213);",
+  "tl.fromTo(\".cam\", {x:1080, filter:\"blur(20px)\"}, {x:0, filter:\"blur(0px)\", duration:0.34, ease:\"power3.inOut\", immediateRender:false}, 11.233);"
+ ],
+ "sfx_extra": [
+  {
+   "t": 1.46,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 3.2666666666666666,
+   "som": "click",
+   "vol": 0.5
+  },
+  {
+   "t": 5.366666666666666,
+   "som": "click",
+   "vol": 0.5
+  },
+  {
+   "t": 8.063,
+   "som": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "t": 8.817,
+   "som": "click-agudo",
+   "vol": 0.5
+  },
+  {
+   "t": 9.158,
+   "som": "whoosh-rapido",
+   "vol": 0.55
+  },
+  {
+   "t": 11.183,
+   "som": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "t": 13.856,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 15.476,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 18.166666666666668,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 19.343333333333334,
+   "som": "impacto",
+   "vol": 0.9
+  },
+  {
+   "t": 20.4,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 22.3,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 23.889,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 25.94,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 26.4,
+   "som": "click-agudo",
+   "vol": 0.6
+  },
+  {
+   "t": 27.0,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 29.78,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 32.796,
+   "som": "whoosh-rapido",
+   "vol": 0.6
+  },
+  {
+   "t": 34.08,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 34.98,
+   "som": "click",
+   "vol": 0.6
+  },
+  {
+   "t": 36.212,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 36.789,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 38.56,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 42.08,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 42.576,
+   "som": "whoosh-rapido",
+   "vol": 0.6
+  },
+  {
+   "t": 48.16,
+   "som": "brilho",
+   "vol": 0.6
+  },
+  {
+   "t": 48.656,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 53.14,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 54.71,
+   "som": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "t": 60.06,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 62.189,
+   "som": "whoosh-rapido",
+   "vol": 0.45
+  },
+  {
+   "t": 63.572,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 66.3,
+   "som": "click-agudo",
+   "vol": 0.7
+  },
+  {
+   "t": 66.89666666666666,
+   "som": "motion-final",
+   "vol": 2.0
+  }
+ ],
+ "volume_efeitos": 0.5,
+ "trilha": {
+  "src": "assets/musica/ES_World-of-Magic-Duckmaw.mp3",
+  "inicio_trilha": 7.1039,
+  "fade_in": 0.3,
+  "fade_out": 2.0,
+  "abaixo_da_voz_db": 15,
+  "sobe_nas_pausas_db": 6
+ }
+}
