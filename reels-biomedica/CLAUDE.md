@@ -55,6 +55,10 @@ O arquivo 4d6a4a4f5d0fe08f0dde5c780d1f8cdb (19 MiB, sem envio) fica: ele recusou
 originais do Caso de paciente e do Verão ficaram soltos (os documentos já diziam que tinham saído). Em 21/12, quando
 ele pediu "libere espaço", eles saíram (423 MiB; a página de 1002 para 646 MiB). Antes de apagar, compare os soltos com
 a lista da limpeza aprovada (`apagar.txt` no rascunho da sessão, se ainda existir).
+**Originais também podem sair, quando ele escolhe:** em 29/12 ("libere espaço") só sobrava um editado (Flacidez v2,
+sem cópia local depois do reinício do ambiente) e cinco originais. Perguntei o que apagar e ele escolheu os originais do
+"Menos é mais" e do "Bioestimulador" (já entregues); o editado do Flacidez ficou. A página foi de 978 para 727 MiB. Nos
+documentos, `partes: []` no arquivo e a nota dizendo que o original saiu.
 **Página cheia no meio de uma reentrega** (27/11, "Verão" v2: 1 GB batido na 4ª parte): o `upload_asset` guarda as
 partes antes da que falhou. Tire `entrega` do documento (status `editando` e uma nota "2ª versão sendo enviada"), apague
 as partes da versão anterior (só as que nenhum outro documento cita), suba o resto, confira o sha256 de cada parte e
