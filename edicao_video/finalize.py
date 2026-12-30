@@ -20,6 +20,7 @@ EDL (alem do que o render_video usa):
   STACK_DY_BY_INDEX  {i: dy}     centro do stack = STACK_C0 (1085) + dy
   STACK_EM_BY_INDEX  {i: em}     tamanho da palavra grande
   SMALL_DY_BY_INDEX  {i: dy}     aproxima/afasta a linha pequena da palavra grande (padrao -75)
+  STACK_X_BY_INDEX   {i: x}      centro horizontal do stack (padrao 540); para por o destaque em cima da cabeca de quem fala
   SMALL2_DY_BY_INDEX {i: dy}     desloca a linha pequena de baixo (small2); negativo aproxima da palavra grande
   TBOX_Y (centro do bloco), TBOX_EM (46)
   STACK_SFX {"small": "click", "big": "pop", "small2": "click"}; SFX [(t_timeline, nome, ganho_dB)]; SFX_MUTE {i: True}
@@ -131,6 +132,7 @@ def main():
     SEM = getattr(edl, "STACK_EM_BY_INDEX", {}); C0 = getattr(edl, "STACK_C0", 1085)
     SMALL_DY = getattr(edl, "SMALL_DY_BY_INDEX", {})  # centro da linha pequena em relacao ao centro do stack (padrao -75)
     SMALL2_DY = getattr(edl, "SMALL2_DY_BY_INDEX", {})  # deslocamento da linha pequena de baixo (padrao 0)
+    SX = getattr(edl, "STACK_X_BY_INDEX", {})  # centro horizontal do stack (padrao 540, centro da tela)
     STACK_SFX = getattr(edl, "STACK_SFX", {"small": "click", "big": "pop", "small2": "click"})
     MUTE = getattr(edl, "SFX_MUTE", {}) or {}
     TBOX_Y = getattr(edl, "TBOX_Y", 1130); TBOX_EM = getattr(edl, "TBOX_EM", 46)
@@ -162,25 +164,26 @@ def main():
                              w=round(fb.width(c[4], base_em))))
         elif kind == "stack":
             items = c[4]; lead = c[5] if len(c) > 5 else 0.0
-            C = C0 + SDY.get(i, 0); em = SEM.get(i, BIG_EM)
+            C = C0 + SDY.get(i, 0); em = SEM.get(i, BIG_EM); X = SX.get(i, 540)
             big = [x for x in items if x[2] == "big"]
             bigtxt = big[0][1] if big else ""
             if bigtxt and fg.width(bigtxt, em) > BIG_MAXW:
                 em = em * BIG_MAXW / fg.width(bigtxt, em)
             has_small = any(x[2] == "small" for x in items)
             b_base = C + 100 * em / BIG_EM if has_small else C + fg.xh * em / fg.upm / 2
-            d = dict(i=i, kind="stack", st=round(st, 3), en=round(en, 3), C=C, em=round(em, 1), big=bigtxt)
+            d = dict(i=i, kind="stack", st=round(st, 3), en=round(en, 3), C=C, em=round(em, 1), big=bigtxt,
+                     x=X, small_dy=SMALL_DY.get(i, -75))
             for (w, txt, role) in items:
                 ta = max(st, t_of(take, w) - lead)
                 if role in ("small", "small2"):
                     capm = fs.cap * SMALL_EM / fs.upm
                     sb = (C + SMALL_DY.get(i, -75) + capm / 2) if role == "small" else (b_base + fg.desc * em / fg.upm + 40 + capm + SMALL2_DY.get(i, 0))
-                    ev.append((ta, en, "Small", f"{{\\an5\\pos(540,{fs.an5_y(sb, SMALL_EM):.1f})\\fsp{SMALL_SP:g}\\fad(80,0)}}{esc(txt)}"))
+                    ev.append((ta, en, "Small", f"{{\\an5\\pos({X},{fs.an5_y(sb, SMALL_EM):.1f})\\fsp{SMALL_SP:g}\\fad(80,0)}}{esc(txt)}"))
                     d["small" if role == "small" else "small2"] = txt
                     d["small_w"] = round(fs.width(txt, SMALL_EM, SMALL_SP))
                 else:
                     size = fg.size_for_em(em)
-                    ev.append((ta, en, "Big", f"{{\\an5\\pos(540,{fg.an5_y(b_base, em):.1f})\\fs{size:.1f}\\fad(90,0)"
+                    ev.append((ta, en, "Big", f"{{\\an5\\pos({X},{fg.an5_y(b_base, em):.1f})\\fs{size:.1f}\\fad(90,0)"
                                               f"\\fscx94\\fscy94\\t(0,160,\\fscx100\\fscy100)}}{esc(txt)}"))
                     d["big_w"] = round(fg.width(txt, em))
                 if not MUTE.get(i) and STACK_SFX.get(role):
@@ -241,9 +244,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         f.write(hdr)
         for (a, b, sty, txt) in sorted(ev, key=lambda e: e[0]):
             if SOFT_SHADOW:
-                m = re.match(r"\{\\an5\\pos\(540,([0-9.]+)\)", txt)
+                m = re.match(r"\{\\an5\\pos\(([0-9.]+),([0-9.]+)\)", txt)
                 al, bl = (SMALL_SHADOW_ALPHA, SMALL_SHADOW_BLUR) if sty == "Small" else (SHADOW_ALPHA, SHADOW_BLUR)
-                sh = txt.replace(m.group(0), "{\\an5\\pos(540,%.1f)\\1c&H000000&\\alpha&H%s&\\blur%s" % (float(m.group(1)) + 3, al, bl), 1)
+                sh = txt.replace(m.group(0), "{\\an5\\pos(%s,%.1f)\\1c&H000000&\\alpha&H%s&\\blur%s" % (m.group(1), float(m.group(2)) + 3, al, bl), 1)
                 f.write(f"Dialogue: 0,{ts(a)},{ts(b)},{sty},,0,0,0,,{sh}\n")
             f.write(f"Dialogue: 1,{ts(a)},{ts(b)},{sty},,0,0,0,,{txt}\n")
     json.dump(info, open(stem + "_caps.json", "w"), ensure_ascii=False, indent=1)

@@ -15,7 +15,8 @@ def boxes(c):
         w = c["w"] + 40; return [(-35, 35, w)]
     if c["kind"] == "stack":
         out = []
-        if c.get("small"): out.append((-100, -50, c["small_w"] + 40))
+        if c.get("small"):
+            sd = c.get("small_dy", -75); out.append((sd - 25, sd + 25, c["small_w"] + 40))
         out.append(((-20, 110) if c.get("small") else (-75, 45)) + (c["big_w"] + 40,))
         return out
     return []
@@ -24,7 +25,8 @@ def boxes(c):
 def score(c, C, f0, f1):
     s = 0
     for a, b, w in boxes(c):
-        x0, x1 = max(0, 540 - w // 2) // 4, min(1080, 540 + w // 2) // 4
+        cx = c.get("x", 540)
+        x0, x1 = max(0, cx - w // 2) // 4, min(1080, cx + w // 2) // 4
         y0, y1 = max(0, C + a) // 4, min(1920, C + b) // 4
         s = max(s, float(np.percentile(V[f0:f1, y0:y1, x0:x1].mean(axis=(1, 2)), 90)))
     return s

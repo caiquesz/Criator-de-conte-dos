@@ -57,7 +57,8 @@ CAPTION_Y_BY_INDEX = {0: 1000, 1: 1000, 2: 1000,             # gancho: sobre a a
                       10: 420, 11: 420,                          # 9245: so o alto da prateleira fica escuro
                       12: 1300, 13: 1300,                        # 9246: faixa escura embaixo
                       14: 960, 15: 960}                          # CTA: sobre a almofada laranja, abaixo do rosto
-_SY = {3: 1000}
+_SY = {3: 375}   # "CAPA DE ALMOFADA / favo de mel" em cima da cabeca dela (pedido do cliente no v1)
 STACK_DY_BY_INDEX = {i: y - STACK_C0 for i, y in _SY.items()}
 SMALL_DY_BY_INDEX = {3: -48}
+STACK_X_BY_INDEX = {3: 710}   # centrado na cabeca dela (ela fica a direita do centro); a esquerda e parede clara
 SMALL2_DY_BY_INDEX = {}

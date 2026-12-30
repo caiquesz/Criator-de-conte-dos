@@ -62,6 +62,7 @@ As pastas `fonts/` e `sfx/` são geradas pelo `setup.sh` e não vão para o git.
 
 **Posicionamento**
 - Nunca cobrir rosto.
+- Destaque em cima da cabeça de quem fala: `STACK_X_BY_INDEX` desloca o stack na horizontal para centrar na cabeça (no favo de mel ela fica à direita do centro e o lado esquerdo é parede clara). O topo do stack fica em y ≥ 285.
 - Ficar dentro da área segura: y entre 285 e ~1400. Abaixo disso a legenda do Instagram (perfil e texto do post) cobre a legenda do vídeo: legenda base com centro até ~1340, destaque com a palavra grande terminando até ~1360 (pedido do cliente no beira cama).
 - Sobre fundo escuro, com nota de legibilidade ≤ 0.03.
 
