@@ -38,17 +38,18 @@ As pastas `fonts/` e `sfx/` são geradas pelo `setup.sh` e não vão para o git.
 - Narração a 1.1x com o tom mantido. Orgânicos minimalistas ficam em 1.0x.
 - Sem processar a voz: só ganho fixo, com o alvo perto de −24 LUFS.
 - Corte dos "pode ir" e das respirações. Nunca cortar frase ou informação.
+- Início de cada take: conferir se a fala já começa no primeiro frame (envelope em −10 dB logo no 0 s). Se começar, procurar outro take com silêncio antes da primeira palavra (no favo de mel o gancho saiu do 9243 por isso). Fade de entrada curto (5 a 10 ms) para não comer o ataque.
 
 **B-roll**
 - Sempre mudo e em tempo real (`RT`).
 - Sem zoom exagerado.
 
 **Legendas**
-- Brancas, centralizadas, sem borda e sem sombra.
-- Exceção: a sombra suave (`SOFT_SHADOW=1 SHADOW_ALPHA=40 SHADOW_BLUR=9 SMALL_SHADOW_ALPHA=20 SMALL_SHADOW_BLUR=4`) foi aprovada só para o vídeo beira cama, que tem cenas muito claras. A linha pequena usa uma sombra mais justa porque a letra é fina.
+- Brancas, centralizadas, sem borda e sem sombra. O cliente recusou a sombra suave no favo de mel ("borda preta"): em vez dela, cada legenda vai para onde o fundo é escuro o tempo todo, e o b-roll pode ficar um pouco mais lento para isso (0,8x a 0,9x).
+- A sombra suave (`SOFT_SHADOW=1 SHADOW_ALPHA=40 SHADOW_BLUR=9 SMALL_SHADOW_ALPHA=20 SMALL_SHADOW_BLUR=4`) só saiu no beira cama; não usar sem pedir.
 - Base: Manrope ExtraBold, tamanho 64.
-- Destaque: linha pequena em caixa alta Manrope SemiBold, espaçada, sobre palavra grande Instrument Serif (`BIG_EM` 160).
-- Poucos destaques.
+- Destaque: palavra grande Instrument Serif (`BIG_EM` 160) com a linha pequena em caixa alta, espaçada. A partir do favo de mel a linha pequena é a Lora SemiBold (serifada, mais cheia e delicada): `SMALL_FONT = "Lora SemiBold"`, `SMALL_EM = 34`, `SMALL_SP = 6` na EDL. Antes era Manrope SemiBold 31.
+- Poucos destaques; o destaque do nome do produto fica no centro da tela.
 
 **SFX**
 - Click na linha pequena.

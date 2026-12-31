@@ -60,7 +60,7 @@ FONT_FILES = {"Manrope ExtraBold": "ManropeExtraBold.ttf", "Manrope SemiBold": "
 class FM:
     """metricas da fonte para converter em px exatamente como o libass faz"""
     def __init__(self, name):
-        f = TTFont(os.path.join(FONTS, FONT_FILES[name]))
+        f = TTFont(os.path.join(FONTS, FONT_FILES.get(name, name.replace(" ", "") + ".ttf")))
         self.upm = f["head"].unitsPerEm; o = f["OS/2"]; hh = f["hhea"]
         self.win = (o.usWinAscent + o.usWinDescent) or (hh.ascent - hh.descent)
         self.asc, self.desc = hh.ascent, -hh.descent
@@ -119,7 +119,12 @@ def load_wav(name):
 
 
 def main():
+    global SMALL_FONT, SMALL_EM, SMALL_SP
     edl = load_edl(sys.argv[1]); base = sys.argv[2]
+    # a EDL pode trocar a fonte da linha pequena (SMALL_FONT/SMALL_EM/SMALL_SP); variavel de ambiente tem prioridade
+    for k in ("SMALL_FONT", "SMALL_EM", "SMALL_SP"):
+        if k not in os.environ and hasattr(edl, k):
+            globals()[k] = getattr(edl, k) if k == "SMALL_FONT" else float(getattr(edl, k))
     tl = Timeline(json.load(open(sys.argv[3]))); WORDS = json.load(open(sys.argv[4]))
     clean, out = sys.argv[5], sys.argv[6]
     tlj = json.load(open(sys.argv[3]))
